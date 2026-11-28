@@ -39,7 +39,7 @@ Se a personagem precisar receber uma nova consequência de Overdose e não possu
 | **5** | Reviver uma personagem, Criar uma zona de anti-magia, Ampliar a gravidade de um local. |
 
 > [!warning]
-> Para mais informações de como criar consumíveis, visite [[Talentos|Talentos de Fabricação]].
+> Para mais informações de como criar consumíveis, visite [[Categorias de Talentos#Talentos de Fabricação (Alquimia e Forja)|Talentos de Fabricação]].
 
 ---
 

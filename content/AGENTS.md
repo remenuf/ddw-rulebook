@@ -32,7 +32,7 @@ The system is inspired by *Fate*, *Chuubo’s Marvelous Wish-Granting Engine*, a
 - **`Sistema de Títulos.md`**: Rules of use, conditional Causality titles, progression, and customization of titles.
 - **`Equipamentos.md`**: Equipment levels, durability/wear, consecutive use and overload, equipment in held actions, and maintenance.
 - **`Consumíveis.md`**: Consumables and their effects.
-- **`Aprofundando Talentos.md`**: Summons, healing (beats the rest-gate), buffs, curses, area of effect, teleportation, and copying.
+- **`Aprofundando Talentos.md`**: Summons, healing (beats the rest-gate), buffs, curses, the **range scale** (Toque → Curto → Médio → Longo → Extremo), area of effect, teleportation, and copying.
 - **`Categorias de Talentos.md`**: Magic, Martial, Miraculous, Contractual (Medium, Entities), and Craft.
 - **`Inimigos e NPCs.md`**: Companion rules for antagonists — fixed statblocks (no PA economy), Causalidade boxes, EC/tiers, boss phases, and encounter budget.
 
@@ -41,10 +41,12 @@ The system is inspired by *Fate*, *Chuubo’s Marvelous Wish-Granting Engine*, a
 
 ### Raças (`racas/`)
 - **`Índice de Raças.md`**: Index of the 10 playable races, with links to the race notes.
-- **`Vampiro.md`**: The Vampiro race note (Old Blood, Blue Blood, Pure Blood, Thrall, Half-Blood).
+- **`Vampiro.md`**: The Vampiro race note (Old Blood, Blue Blood, Pure Blood, Thrall, Half-Blood), including its pool of 16 caste-filtered racial talents with full mechanics written in the note.
 
 ### Meta (`meta/`)
+- **`Índice de Efeitos.md`**: Porta de entrada da biblioteca de efeitos finais — os módulos que servem de referência para criar Talentos. Cada efeito ganha uma nota própria em `meta/efeitos/`, nomeada `<ID> - <Nome>.md`. A lista é um retrato do catálogo atual; efeitos podem sair e novos IDs podem entrar.
 - **`decisions.md`**: Design log recording the **why** behind mechanics — decisions, rationale, and removed/on-hold rules. Consult it alongside the `sistema/` notes (the source of truth) when changing mechanics.
+- **`Criando Raças.md`**: Internal guide for writing race notes — the note's anatomy, what a race grants (abilities at +0, racial talents, a drawback; never attribute points), and the rules for racial talents: one effect per talent, levels scale potency only, mechanics written inline, and no `meta/` links in player-facing text.
 - **`TODO.md`**: Persistent task list for the DDW review/rewrite. Keep it in sync with the session todo list and check off items as they finish.
 
 ### Assets
@@ -62,6 +64,7 @@ The system is inspired by *Fate*, *Chuubo’s Marvelous Wish-Granting Engine*, a
 ## Maintenance Directives
 - **Keep the Hub in Sync:** Whenever a note is added, renamed, moved, or removed, update the links in `DDW.md` and the **Key Files** list above.
 - **Keep Notes Linked:** New rules go into the matching `sistema/` note (create one if needed). Add YAML frontmatter and cross-link related notes with wikilinks instead of duplicating content.
+- **Effect modules are recipes, not copies:** before opening a new `E##` in `meta/efeitos/`, check whether the chassis exists. An adjustment (penalty, escape, range axis, material) becomes a **Variantes** section inside the parent module, never a near-duplicate ID. A merged effect keeps its ID as **Fundido** pointing to the parent. Full method: `meta/Índice de Efeitos.md#Como manter a biblioteca`.
 
 ## Usage
 This directory serves as the central repository for the DDW 2ª Edição ruleset. Use the `sistema/` notes as the source of truth for all game mechanics, character creation, and world-building guidelines. When interacting with this project, ensure that any additions or modifications to the rules remain consistent with the established narrative-first philosophy.

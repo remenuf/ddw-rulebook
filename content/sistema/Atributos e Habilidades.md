@@ -55,7 +55,11 @@ Cada atributo tem um foco de roleplay diferente, os **5 atributos** são:
 
 ## Distribuindo Atributos
 
-Cada personagem inicia com **um ponto** para investir entre *Arcanismo*, *Proeza Marcial, Fé* e *Genialidade,* estes atributos determinam o foco da sua personagem.
+Cada personagem distribui seus pontos iniciais de Atributo entre *Arcanismo*, *Proeza Marcial*, *Fé* e *Genialidade* — estes atributos determinam o foco da sua personagem. Na criação de ficha, escolha uma das três distribuições abaixo:
+
+- 1/0/0/0
+- 1/1/0/-1
+- 2/0/0/-1
 
 É possível aumentar seus atributos (exceto Causalidade) nos níveis 4 e 8. Também é possível “treinar” dentro do próprio jogo e ganhar títulos que aumentam seus atributos enquanto equipados. Para mais detalhes confira [[Progressão de Personagem]].
 

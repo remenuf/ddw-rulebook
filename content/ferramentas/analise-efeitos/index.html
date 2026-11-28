@@ -1,0 +1,1100 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d1117">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Análise Cega — Banco de Efeitos DDW</title>
+<style>
+:root{
+  --bg:#0d1117;
+  --panel:#151b23;
+  --panel-2:#1b232d;
+  --panel-3:#202a36;
+  --line:#2b3745;
+  --line-soft:#222c38;
+  --text:#e9e3d6;
+  --muted:#9aa8b6;
+  --faint:#6f7d8c;
+  --gold:#d9b56b;
+  --teal:#61d2c6;
+  --good:#50c27c;
+  --warn:#e0aa4e;
+  --bad:#d96d6d;
+  --radius:16px;
+  --shadow:0 12px 40px rgba(0,0,0,.35);
+  --ui:"Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --serif:"Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --bottom: calc(72px + env(safe-area-inset-bottom));
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{
+  margin:0;
+  background:
+    radial-gradient(700px 420px at 10% -6%, rgba(97,210,198,.10), transparent 62%),
+    radial-gradient(700px 420px at 92% -10%, rgba(217,181,107,.08), transparent 62%),
+    var(--bg);
+  color:var(--text);
+  font-family:var(--ui);
+  font-size:16px;
+  line-height:1.55;
+  padding-bottom:var(--bottom);
+  overscroll-behavior-y:none;
+}
+button, input, select, textarea{font:inherit; color:inherit}
+button{cursor:pointer}
+::selection{background:rgba(217,181,107,.28)}
+
+/* top bar */
+.appbar{
+  position:sticky; top:0; z-index:50;
+  background:rgba(13,17,23,.88);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--line-soft);
+}
+.appbar-inner{
+  max-width:1040px; margin:0 auto; padding:10px 12px 8px;
+  display:flex; align-items:center; gap:10px;
+}
+.brand{display:flex; align-items:center; gap:10px; min-width:0; flex:1}
+.mark{
+  width:36px; height:36px; flex:0 0 auto; border-radius:11px;
+  display:grid; place-items:center;
+  background:linear-gradient(145deg, rgba(217,181,107,.22), rgba(97,210,198,.12));
+  border:1px solid rgba(217,181,107,.35);
+  color:var(--gold); font-family:var(--serif); font-size:18px;
+}
+.brand h1{
+  margin:0; font-family:var(--serif); font-size:16px; font-weight:600;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.brand p{margin:0; font-size:10px; color:var(--muted); letter-spacing:.35px}
+.head-right{display:flex; align-items:center; gap:7px; flex:0 0 auto}
+.sync{
+  font-size:10px; padding:4px 7px; border-radius:999px;
+  border:1px solid var(--line); color:var(--faint); background:var(--panel);
+  white-space:nowrap;
+}
+.sync.on{border-color:rgba(97,210,198,.35); color:var(--teal)}
+.icon-btn{
+  width:42px; height:42px; border-radius:12px;
+  border:1px solid var(--line); background:var(--panel-2); color:var(--text);
+  font-size:18px; display:grid; place-items:center;
+}
+.icon-btn:active{background:var(--panel-3)}
+.progress-wrap{max-width:1040px; margin:0 auto; padding:0 12px 9px}
+.progress{display:flex; gap:5px}
+.progress::-webkit-scrollbar{display:none}
+.pchip{
+  flex:1 1 0; min-width:0; display:flex; align-items:center; gap:5px;
+  padding:6px 6px; border-radius:9px; background:var(--panel);
+  border:1px solid var(--line-soft); font-size:10px; color:var(--muted);
+  white-space:nowrap; overflow:hidden;
+}
+.pchip b{color:var(--text); font-weight:650; font-size:11px; font-variant-numeric:tabular-nums}
+.pchip .d{width:6px; height:6px; border-radius:50%; background:var(--faint); flex:0 0 auto}
+.pchip.done .d{background:var(--good)}
+.pchip.todo .d{background:var(--warn)}
+
+/* main */
+.screen{
+  max-width:1040px; margin:0 auto; padding:12px 12px 22px;
+  display:grid; gap:12px;
+}
+.card{
+  border:1px solid var(--line-soft); border-radius:var(--radius);
+  background:linear-gradient(180deg, rgba(24,31,40,.98), rgba(18,24,31,.98));
+  box-shadow:var(--shadow);
+}
+.effect-card{padding:16px 15px 8px; overflow:hidden}
+.effect-top{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:5px}
+.eid{
+  color:var(--gold); font-size:11px; letter-spacing:1.4px;
+  font-variant-numeric:tabular-nums; flex:0 0 auto;
+}
+.tags{display:flex; gap:5px; flex-wrap:wrap; justify-content:flex-end; min-width:0}
+.tag{
+  font-size:9.5px; padding:3px 7px; border-radius:999px;
+  border:1px solid var(--line); color:var(--muted);
+  background:rgba(255,255,255,.02); white-space:nowrap; flex:0 0 auto;
+}
+.tag.gold{border-color:rgba(217,181,107,.35); color:#e3c98e}
+.tag.teal{border-color:rgba(97,210,198,.32); color:#9fe4dc}
+.effect-card h1{
+  margin:0 0 9px; font-family:var(--serif); font-weight:600;
+  font-size:24px; line-height:1.18; letter-spacing:.1px;
+}
+.pills{display:flex; gap:5px; flex-wrap:wrap; margin-bottom:7px}
+.pill{
+  font-size:10.5px; padding:4px 8px; border-radius:8px;
+  background:rgba(255,255,255,.035); border:1px solid var(--line-soft);
+  color:var(--muted);
+}
+.fold{border-top:1px solid var(--line-soft)}
+.fold summary{
+  list-style:none; min-height:46px; display:flex; align-items:center; justify-content:space-between;
+  gap:10px; cursor:pointer; color:var(--muted);
+  font-size:10.5px; font-weight:600; letter-spacing:.85px; text-transform:uppercase;
+}
+.fold summary::-webkit-details-marker{display:none}
+.fold summary::after{content:"+"; color:var(--faint); font-size:17px; font-weight:400; line-height:1}
+.fold[open] summary::after{content:"−"}
+.fold .body{padding:0 0 13px; color:#d8d2c5; font-size:14px; line-height:1.65; white-space:pre-wrap}
+.fold.highlight summary{color:var(--gold)}
+.fold.highlight .body{font-size:14.5px; color:#eee6d7}
+.kv{display:grid; grid-template-columns:1fr 1fr; gap:8px; padding:0 0 13px; margin:0}
+.kv div{min-width:0; padding:8px 9px; border-radius:10px; background:rgba(255,255,255,.025); border:1px solid var(--line-soft)}
+.kv dt{font-size:9px; text-transform:uppercase; letter-spacing:.65px; color:var(--faint); margin-bottom:1px}
+.kv dd{margin:0; font-size:12px; color:var(--text); line-height:1.4}
+
+/* review */
+.review-card{padding:14px 14px 13px; border-color:rgba(97,210,198,.2)}
+.review-top{display:flex; align-items:flex-start; justify-content:space-between; gap:10px; margin-bottom:9px}
+.eyebrow{font-size:9.5px; text-transform:uppercase; letter-spacing:1px; color:var(--teal); font-weight:650}
+.lens-title{font-family:var(--serif); font-size:18px; line-height:1.2; margin-top:1px}
+.lens-dots{display:flex; gap:4px; padding-top:5px}
+.lens-dots .d{width:7px; height:7px; border-radius:50%; background:#384453}
+.lens-dots .d.r1{background:var(--good)} .lens-dots .d.r2{background:var(--warn)} .lens-dots .d.r3{background:var(--bad)}
+.lens-row{display:grid; grid-template-columns:repeat(4,1fr); gap:5px; margin-bottom:10px}
+.lens-btn{
+  min-height:44px; border:1px solid var(--line); background:var(--panel);
+  color:var(--muted); border-radius:10px; font-size:10.5px; font-weight:600;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
+  padding:4px 2px;
+}
+.lens-btn .dot{width:6px; height:6px; border-radius:50%; background:#384453}
+.lens-btn .dot.r1{background:var(--good)} .lens-btn .dot.r2{background:var(--warn)} .lens-btn .dot.r3{background:var(--bad)}
+.lens-btn.active{border-color:rgba(97,210,198,.6); background:rgba(97,210,198,.1); color:#c9f2ee}
+.con-summary{
+  display:none; gap:6px; flex-wrap:wrap; margin-bottom:10px;
+  padding:8px 9px; border-radius:10px; border:1px dashed var(--line);
+  color:var(--muted); font-size:11px; background:rgba(255,255,255,.015);
+}
+.con-summary.show{display:flex}
+.con-summary b{color:var(--text)}
+.verdict-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-bottom:11px}
+.verdict{
+  min-height:82px; border:1px solid var(--line); background:var(--panel);
+  color:var(--text); border-radius:12px; padding:8px 6px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px;
+  transition:border-color .15s, background .15s, transform .1s;
+}
+.verdict:active{transform:scale(.98)}
+.verdict .num{font-family:var(--serif); font-size:24px; line-height:1}
+.verdict .lbl{font-size:12px; font-weight:650; line-height:1.2}
+.verdict .sub{font-size:9px; color:var(--faint); line-height:1.2; text-align:center}
+.verdict[data-v="1"] .num{color:var(--good)}
+.verdict[data-v="2"] .num{color:var(--warn)}
+.verdict[data-v="3"] .num{color:var(--bad)}
+.verdict[data-v="1"].active{border-color:rgba(80,194,124,.7); background:rgba(80,194,124,.12)}
+.verdict[data-v="2"].active{border-color:rgba(224,170,78,.7); background:rgba(224,170,78,.12)}
+.verdict[data-v="3"].active{border-color:rgba(217,109,109,.7); background:rgba(217,109,109,.12)}
+.note-label{display:flex; align-items:baseline; justify-content:space-between; gap:8px; font-size:10.5px; color:var(--muted); margin-bottom:5px; text-transform:uppercase; letter-spacing:.5px}
+.note-label span{color:var(--faint); font-size:9.5px; text-transform:none; letter-spacing:0}
+.note-label span.req{color:var(--warn); font-weight:650}
+textarea{
+  width:100%; resize:vertical; min-height:86px;
+  padding:10px 11px; border-radius:11px;
+  border:1px solid var(--line); background:var(--bg); color:var(--text);
+  outline:none; font-size:16px; line-height:1.5;
+}
+textarea:focus{border-color:rgba(97,210,198,.5)}
+.review-foot{display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:6px}
+.save-note{font-size:10px; color:var(--faint)}
+.save-note.flash{color:var(--teal)}
+.linkbtn{
+  border:0; background:none; color:var(--faint); font-size:10.5px;
+  padding:6px 0; text-decoration:underline; text-underline-offset:2px;
+}
+
+/* bottom nav */
+.bottom{
+  position:fixed; left:0; right:0; bottom:0; z-index:60;
+  background:rgba(13,17,23,.9);
+  backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
+  border-top:1px solid var(--line-soft);
+  padding:7px 10px calc(7px + env(safe-area-inset-bottom));
+}
+.bottom-inner{max-width:1040px; margin:0 auto; display:grid; grid-template-columns:1fr 1fr 1fr 1fr; gap:6px}
+.navbtn{
+  min-height:50px; border:1px solid var(--line); background:var(--panel-2);
+  color:var(--text); border-radius:12px; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; gap:1px; padding:4px;
+}
+.navbtn:active{background:var(--panel-3)}
+.navbtn span{font-size:17px; line-height:1}
+.navbtn small{font-size:9.5px; color:var(--muted)}
+.navbtn.primary{border-color:rgba(217,181,107,.45); background:rgba(217,181,107,.1)}
+
+/* drawer */
+.overlay{
+  position:fixed; inset:0; z-index:70; background:rgba(4,7,11,.62);
+  opacity:0; pointer-events:none; transition:opacity .22s;
+}
+.overlay.open{opacity:1; pointer-events:auto}
+.drawer{
+  position:fixed; top:0; right:0; bottom:0; z-index:71;
+  width:min(92vw, 410px); background:#121820;
+  border-left:1px solid var(--line);
+  transform:translateX(102%); transition:transform .24s ease;
+  display:flex; flex-direction:column;
+  padding:12px 12px calc(12px + env(safe-area-inset-bottom));
+}
+.drawer.open{transform:translateX(0)}
+.drawer-head{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px}
+.drawer-head h2{font-family:var(--serif); font-size:19px; margin:0; font-weight:600}
+.filters{display:flex; flex-direction:column; gap:7px}
+.search{
+  width:100%; padding:10px 11px; border-radius:11px;
+  border:1px solid var(--line); background:var(--bg); color:var(--text);
+  outline:none; font-size:16px;
+}
+.search:focus{border-color:rgba(217,181,107,.55)}
+.select-row{display:grid; grid-template-columns:1fr 1fr; gap:6px}
+.select{
+  width:100%; padding:9px 8px; border-radius:10px;
+  border:1px solid var(--line); background:var(--bg); color:var(--text);
+  outline:none; font-size:16px;
+}
+.check{display:flex; align-items:center; gap:8px; min-height:34px; color:var(--muted); font-size:12px; user-select:none}
+.check input{width:18px; height:18px; accent-color:var(--gold)}
+.dist{display:none; padding:9px; border-radius:10px; border:1px solid var(--line-soft); background:rgba(0,0,0,.16)}
+.dist.show{display:block}
+.dist-row{display:grid; grid-template-columns:76px 1fr 28px; gap:7px; align-items:center; font-size:10px; color:var(--muted); margin:5px 0}
+.bar{height:6px; border-radius:4px; background:#2a3542; overflow:hidden; display:flex}
+.bar i{display:block; height:100%}
+.bar .b1{background:var(--good)} .bar .b2{background:var(--warn)} .bar .b3{background:var(--bad)}
+.list-head{
+  display:flex; align-items:center; justify-content:space-between;
+  padding:9px 2px 6px; margin-top:4px; border-bottom:1px solid var(--line-soft);
+  color:var(--muted); font-size:9.5px; letter-spacing:.8px; text-transform:uppercase;
+}
+.list{flex:1; overflow-y:auto; overflow-x:hidden; display:flex; flex-direction:column; gap:4px; padding:6px 1px 10px; overscroll-behavior:contain}
+.list::-webkit-scrollbar{width:7px}
+.list::-webkit-scrollbar-thumb{background:#2a3542; border-radius:8px}
+.item{
+  width:100%; text-align:left; border:1px solid transparent; background:transparent;
+  color:var(--text); border-radius:11px; padding:9px 8px;
+  display:grid; grid-template-columns:auto 1fr auto; gap:7px; align-items:center;
+  min-height:48px;
+}
+.item:active{background:rgba(255,255,255,.04)}
+.item.active{background:rgba(217,181,107,.09); border-color:rgba(217,181,107,.32)}
+.item-id{font-size:9.5px; color:var(--gold); font-variant-numeric:tabular-nums; letter-spacing:.3px}
+.item-body{min-width:0; display:flex; flex-direction:column; gap:0; line-height:1.25}
+.item-name{display:block; font-size:12px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.item-fam{display:block; font-size:9.5px; color:var(--faint); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.dots{display:flex; gap:3px}
+.dots .d{width:5.5px; height:5.5px; border-radius:50%; background:#384453}
+.dots .d.r1{background:var(--good)} .dots .d.r2{background:var(--warn)} .dots .d.r3{background:var(--bad)}
+.drawer-actions{display:grid; grid-template-columns:1fr 1fr; gap:6px; padding-top:9px; border-top:1px solid var(--line-soft)}
+.btn{
+  border:1px solid var(--line); background:var(--panel-2); color:var(--text);
+  padding:10px 11px; border-radius:11px; font-size:12px; min-height:44px;
+  display:inline-flex; align-items:center; justify-content:center; gap:5px;
+}
+.btn:active{background:var(--panel-3)}
+.btn.primary{border-color:rgba(217,181,107,.5); background:rgba(217,181,107,.12); color:#f3dfb4}
+.btn.danger{color:#e6a1a1}
+.filebtn{position:relative; overflow:hidden}
+.filebtn input{position:absolute; inset:0; opacity:0; cursor:pointer}
+
+/* modal / toast */
+.modal{
+  position:fixed; inset:0; z-index:80; display:none; align-items:flex-end; justify-content:center;
+  background:rgba(4,7,11,.68); backdrop-filter:blur(5px);
+}
+.modal.open{display:flex}
+.modal-card{
+  width:100%; max-width:640px; max-height:88vh; overflow:auto;
+  padding:18px 17px calc(18px + env(safe-area-inset-bottom));
+  border-radius:18px 18px 0 0; border:1px solid var(--line);
+  background:var(--panel); box-shadow:0 -18px 60px rgba(0,0,0,.5);
+}
+.modal-card h2{font-family:var(--serif); margin:0 0 5px; font-size:22px}
+.modal-card h3{margin:15px 0 4px; font-size:10px; text-transform:uppercase; letter-spacing:.8px; color:var(--teal)}
+.modal-card p, .modal-card li{color:#cfc9bd; font-size:13px}
+.modal-card ul{padding-left:18px; margin:4px 0}
+.modal-card a{color:var(--teal); text-underline-offset:2px}
+.modal-card kbd{display:inline-block; padding:1px 5px; border-radius:4px; border:1px solid var(--line); background:var(--bg); font-size:10px}
+.modal-close{margin-top:15px}
+.modal-close .btn{width:100%}
+.toast{
+  position:fixed; left:50%; bottom:calc(84px + env(safe-area-inset-bottom)); transform:translate(-50%, 12px);
+  z-index:90; padding:9px 13px; border-radius:10px; max-width:88vw;
+  background:#1d2732; border:1px solid var(--line); color:var(--text);
+  font-size:12px; box-shadow:var(--shadow); opacity:0; pointer-events:none;
+  transition:opacity .2s, transform .2s; text-align:center;
+}
+.toast.show{opacity:1; transform:translate(-50%,0)}
+.empty{padding:24px 8px; text-align:center; color:var(--faint); font-size:12px}
+
+@media(min-width:980px){
+  .screen{grid-template-columns:minmax(0,1fr) 400px; align-items:start; padding:18px; gap:16px}
+  .review-card{position:sticky; top:96px}
+  .effect-card h1{font-size:28px}
+  .modal{align-items:center}
+  .modal-card{border-radius:18px; padding:22px 24px}
+  .bottom-inner{grid-template-columns:1fr 1fr 1fr 1fr}
+}
+@media(max-width:360px){
+  .verdict .sub{display:none}
+  .lens-btn{font-size:9.5px}
+  .effect-card h1{font-size:21px}
+}
+@media(prefers-reduced-motion:reduce){
+  *{transition:none !important; scroll-behavior:auto !important}
+}
+</style>
+</head>
+<body>
+
+<header class="appbar">
+  <div class="appbar-inner">
+    <div class="brand">
+      <div class="mark">D</div>
+      <div>
+        <h1>Análise Cega</h1>
+        <p>Banco de Efeitos · DDW 2ª Edição</p>
+      </div>
+    </div>
+    <div class="head-right">
+      <span class="sync" id="syncBadge">local</span>
+      <button class="icon-btn" id="btnHelp" aria-label="Ajuda">?</button>
+      <button class="icon-btn" id="btnMenu" aria-label="Abrir lista">☰</button>
+    </div>
+  </div>
+  <div class="progress-wrap"><div class="progress" id="progress"></div></div>
+</header>
+
+<main class="screen" id="screen">
+  <section class="card effect-card" aria-labelledby="eName">
+    <div class="effect-top">
+      <span class="eid" id="eId">E01</span>
+      <div class="tags" id="eTags"></div>
+    </div>
+    <h1 id="eName">—</h1>
+    <div class="pills" id="ePills"></div>
+
+    <details class="fold highlight" open>
+      <summary>Mecânica base</summary>
+      <div class="body" id="eMecanica"></div>
+    </details>
+
+    <details class="fold">
+      <summary>Ficha rápida</summary>
+      <dl class="kv">
+        <div><dt>Família</dt><dd id="eFamilia"></dd></div>
+        <div><dt>Tipo</dt><dd id="eTipo"></dd></div>
+        <div><dt>Gatilho</dt><dd id="eGatilho"></dd></div>
+        <div><dt>Alvo / escala</dt><dd id="eAlvo"></dd></div>
+        <div><dt>Custo base</dt><dd id="eCusto"></dd></div>
+        <div><dt>Duração</dt><dd id="eDuracao"></dd></div>
+        <div style="grid-column:1 / -1"><dt>Categorias compatíveis</dt><dd id="eCategorias"></dd></div>
+      </dl>
+    </details>
+
+    <details class="fold">
+      <summary>Variáveis de nível</summary>
+      <div class="body" id="eEscala"></div>
+    </details>
+
+    <details class="fold">
+      <summary>Sinergias e conflitos</summary>
+      <div class="body" id="eSinergias"></div>
+    </details>
+
+    <details class="fold">
+      <summary>Exemplo de talento</summary>
+      <div class="body" id="eExemplo"></div>
+    </details>
+  </section>
+
+  <section class="card review-card" aria-label="Seu veredito">
+    <div class="review-top">
+      <div>
+        <div class="eyebrow">Seu veredito</div>
+        <div class="lens-title">Um veredito por efeito</div>
+      </div>
+    </div>
+
+    <div class="verdict-grid" id="verdictGrid">
+      <button class="verdict" data-v="1" type="button"><span class="num">1</span><span class="lbl">Bom</span><span class="sub">sem mudanças</span></button>
+      <button class="verdict" data-v="2" type="button"><span class="num">2</span><span class="lbl">Ajustar</span><span class="sub">viável com mudança</span></button>
+      <button class="verdict" data-v="3" type="button"><span class="num">3</span><span class="lbl">Descartar</span><span class="sub">não vale salvar</span></button>
+    </div>
+
+    <label class="note-label" for="note">Nota / justificativa <span id="noteHint"></span></label>
+    <textarea id="note" rows="4" placeholder="O que muda, ou por que descartar…"></textarea>
+    <div class="review-foot">
+      <span class="save-note" id="saveNote">salvo</span>
+      <button class="linkbtn" id="btnClearNote" type="button">limpar nota</button>
+    </div>
+  </section>
+</main>
+
+<nav class="bottom" aria-label="Navegação">
+  <div class="bottom-inner">
+    <button class="navbtn" id="btnPrev" type="button"><span>←</span><small>Anterior</small></button>
+    <button class="navbtn" id="btnList" type="button"><span>☰</span><small>Lista</small></button>
+    <button class="navbtn" id="btnUnrated" type="button"><span>◌</span><small>Pendente</small></button>
+    <button class="navbtn primary" id="btnNext" type="button"><span>→</span><small>Próximo</small></button>
+  </div>
+</nav>
+
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="Lista de efeitos">
+  <div class="drawer-head">
+    <h2>Efeitos</h2>
+    <button class="icon-btn" id="btnCloseDrawer" aria-label="Fechar lista">✕</button>
+  </div>
+  <div class="filters">
+    <input class="search" id="search" type="search" placeholder="Buscar ID, nome, família…" autocomplete="off">
+    <div class="select-row">
+      <select class="select" id="familyFilter" aria-label="Filtrar por família"></select>
+      <select class="select" id="statusFilter" aria-label="Filtrar por status">
+        <option value="all">Todos</option>
+        <option value="unrated">Sem veredito</option>
+        <option value="incomplete">Ajustar sem nota</option>
+        <option value="1">Veredito 1</option>
+        <option value="2">Veredito 2</option>
+        <option value="3">Veredito 3</option>
+      </select>
+    </div>
+    <label class="check"><input type="checkbox" id="showDist"> Mostrar distribuição</label>
+    <div class="dist" id="dist"></div>
+  </div>
+  <div class="list-head"><span>Lista</span><span id="listCount">—</span></div>
+  <div class="list" id="list" role="listbox" aria-label="Efeitos"></div>
+  <div class="drawer-actions">
+    <button class="btn primary" id="btnExport" type="button">Exportar CSV</button>
+    <button class="btn" id="btnBackup" type="button">Backup JSON</button>
+    <label class="btn filebtn">Importar<input type="file" id="importFile" accept=".json,application/json"></label>
+    <button class="btn danger" id="btnReset" type="button">Resetar</button>
+  </div>
+</aside>
+
+<div class="modal" id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+  <div class="modal-card">
+    <h2 id="helpTitle">Como usar</h2>
+    <p>Esta ferramenta contém <b>apenas o catálogo original</b> de efeitos. Nenhuma avaliação, nota ou conclusão externa foi embutida. O objetivo é julgar cada módulo sem âncora.</p>
+
+    <h3>Fluxo</h3>
+    <ul>
+      <li>Leia a <b>Mecânica base</b> e as <b>Variáveis de nível</b> antes do nome ou do exemplo.</li>
+      <li>Dê <b>um único veredito</b> por efeito, do seu ponto de vista. Não há lentes separadas.</li>
+      <li>Use a nota para escrever a mudança mínima (caso 2) ou o motivo do descarte (caso 3).</li>
+    </ul>
+
+    <h3>Vereditos</h3>
+    <ul>
+      <li><b>1 — Bom:</b> funciona como está.</li>
+      <li><b>2 — Ajustar:</b> tem valor, mas precisa de limite, custo, gatilho, duração ou redação diferente. <b>Exige nota.</b></li>
+      <li><b>3 — Descartar:</b> não vale salvar com ajuste pequeno, ou viola um pilar sem preço narrativo.</li>
+    </ul>
+
+    <h3>Salvamento</h3>
+    <p>Com o servidor ligado, o estado é salvo em <code>estado.json</code> na máquina que hospeda. Sem servidor, cai no <code>localStorage</code> do navegador. Use <b>Backup JSON</b> para levar seus dados de um aparelho a outro.</p>
+    <p id="csvInfo" hidden>No computador que hospeda, o CSV é reescrito a cada mudança em <code></code>.</p>
+    <p id="jsonInfo" hidden>Versão JSON para scripts: <a href="/api/export.json" download>baixar avaliacao-efeitos.json</a>.</p>
+    <p>O botão <b>Exportar CSV</b> baixa uma cópia no próprio celular; o arquivo do computador é atualizado sozinho a cada veredito.</p>
+
+    <h3>Atalhos (teclado)</h3>
+    <p><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> dão o veredito · <kbd>←</kbd> <kbd>→</kbd> navegam.</p>
+
+    <div class="modal-close"><button class="btn primary" id="btnCloseHelp" type="button">Entendi</button></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* Catálogo original — dados puros, sem avaliação. */
+const EFFECTS = [{"id":"E01","nome":"Conversão de Estresse em PA","familia":"Economia de Ação","tipo":"Meta-regra / Ativo","gatilho":"Início do turno","alvo":"Self","custo":"0 PA + 1 caixa de Estresse (sugerido)","duracao":"Turno","mecanica":"Marque uma caixa de Estresse para recuperar +2 PA, respeitando o teto máximo − PA comprometidos. O PA entra na reserva disponível e pode ser gasto no mesmo turno.","escala":"+1 PA por nível acima de 1; Nv 5 permite 2 usos por turno, mas o segundo custa uma caixa de valor maior.","sinergias":"Não empilha com outros efeitos que convertem Estresse em PA no mesmo turno. Combina com banco de PA.","categorias":"Inato/Racial; Marcial","exemplo":"Talento de metabolismo acelerado, corpo que queima vitalidade, fúria bioquímica."},{"id":"E02","nome":"Banco de PA","familia":"Economia de Ação","tipo":"Meta-regra / Passivo","gatilho":"Fim do turno","alvo":"Self","custo":"—","duracao":"Permanente (reserva)","mecanica":"Converta até Nível PA não gastos em uma reserva separada (máx. Nível × 2). A reserva pode ser gasta como PA em turnos ou cenas futuras, mas não regenera sozinha.","escala":"Aumenta o teto da reserva e permite guardar entre cenas a partir do Nv 3; Nv 5 permite gastar 2 PA da reserva como 1 PA livre.","sinergias":"Esvazia se você for nocauteado. Não conta como PA comprometido. Combina com conversão de Estresse em PA.","categorias":"Inato/Racial; Contratual","exemplo":"Talento de fôlego armazenado, pulmão mágico, bateria arcana."},{"id":"E03","nome":"Empréstimo de PA","familia":"Economia de Ação","tipo":"Meta-regra / Ativo","gatilho":"Seu turno","alvo":"Aliado ao alcance","custo":"1 ação livre","duracao":"Cena","mecanica":"Transfira até Nível PA seus para um aliado voluntário, ou receba PA dele. O PA transferido não pode exceder o máximo de quem recebe.","escala":"Nv 1: 1 PA por cena; Nv 3: 3 PA; Nv 5: transferência livre entre todos os aliados vinculados.","sinergias":"Exige consentimento. Não funciona entre cenas. Combina com banco de PA e vínculo de grupo.","categorias":"Inato/Racial; Contratual","exemplo":"Talento de colmeia, pacto de irmandade, simbiose de mana."},{"id":"E04","nome":"Ação Extra","familia":"Economia de Ação","tipo":"Meta-regra / Ativo","gatilho":"Seu turno","alvo":"Self","custo":"0 PA + 1 caixa de Estresse","duracao":"1×/cena (ou 1×/turno)","mecanica":"Realize uma terceira ação no seu turno. Ela deve ser de ataque, movimento ou uso de item; não pode ser segurada nem iniciar invocação.","escala":"Nv 1: 1×/cena; Nv 3: 2×/cena com custo maior; Nv 5: o primeiro uso não custa Estresse.","sinergias":"Não acumula com outros efeitos que concedem ações. Sinergiza com buffs de dano.","categorias":"Inato/Racial; Marcial","exemplo":"Talento de glândula de combate, surto de adrenalina, reflexo sobrenatural."},{"id":"E05","nome":"Concessão de Ação","familia":"Economia de Ação","tipo":"Meta-regra / Ativo","gatilho":"Seu turno","alvo":"1 aliado ao alcance","custo":"1 ação + 1 PA","duracao":"1×/cena","mecanica":"Um aliado que ainda não agiu nesta rodada realiza imediatamente uma ação extra usando os próprios recursos. Você não paga os PA da ação dele.","escala":"Nv 1: 1 aliado; Nv 3: 2 aliados; Nv 5: todos ao alcance, mas cada um marca 1 Estresse.","sinergias":"O aliado precisa ouvir e obedecer; não funciona sob controle mental. Combina com ação extra do próprio aliado.","categorias":"Inato/Racial; Contratual","exemplo":"Talento de voz de comando, rainha de colmeia, oficial de guerra."},{"id":"E06","nome":"Desconto em Ação Segurada","familia":"Economia de Ação","tipo":"Meta-regra / Passivo","gatilho":"Ao iniciar ação segurada","alvo":"Self","custo":"—","duracao":"Enquanto segurada","mecanica":"Reduza em Nível o custo de PA para iniciar e/ou manter uma ação segurada, com mínimo de 1 PA.","escala":"Nv 1: reduz 1; Nv 3: reduz 2; Nv 5: reduz 3 e permite manter uma segunda ação segurada com o mesmo PA.","sinergias":"Não reduz o custo de equipamentos nem de invocações contratuais. Combina com Guarda e buffs.","categorias":"Inato/Racial; Mágico","exemplo":"Talento de eficiência arcana, corpo que canaliza sem esforço."},{"id":"E07","nome":"PA ao Causar Dano","familia":"Economia de Ação","tipo":"Passivo / Gatilho","gatilho":"Ao acertar dano efetivo","alvo":"Self","custo":"—","duracao":"Instantâneo","mecanica":"Ao causar dano a um alvo vivo, recupere 1 PA (até o máximo). O dano precisa ser maior que 0 e vir de ataque corpo a corpo ou natural.","escala":"Nv 1: 1 PA; Nv 3: 2 PA; Nv 5: 2 PA e o alvo perde 1 PA de regeneração no próximo turno.","sinergias":"Não funciona contra construtos, mortos-vivos ou alvos sem sangue/seiva. 1×/turno.","categorias":"Inato/Racial; Marcial","exemplo":"Talento de predador, drenagem vital, fome ancestral."},{"id":"E08","nome":"PA ao Sofrer Dano","familia":"Economia de Ação","tipo":"Passivo / Gatilho","gatilho":"Ao sofrer dano efetivo","alvo":"Self","custo":"—","duracao":"Instantâneo","mecanica":"Ao sofrer dano, recupere 1 PA. Se o dano preencher uma caixa de Estresse, recupere 2 PA.","escala":"Nv 1: 1 PA; Nv 3: 1 PA por caixa marcada; Nv 5: 2 PA por caixa e +1 no próximo ataque.","sinergias":"1×/turno. Não funciona com dano de ambiente sem oponente. Combina com retaliação.","categorias":"Inato/Racial; Marcial","exemplo":"Talento de indignação, corpo que se alimenta de dor."},{"id":"E09","nome":"Isenção de Estresse","familia":"Economia de Ação","tipo":"Meta-regra / Ativo","gatilho":"Ao usar ação de 0 PA","alvo":"Self","custo":"—","duracao":"1×/cena","mecanica":"Uma ação de 0 PA não consome caixa de Estresse. O efeito pode ser aplicado depois de ver o resultado da ação.","escala":"Nv 1: 1×/cena; Nv 3: 2×/cena; Nv 5: todas as ações de 0 PA da cena.","sinergias":"Não isenta o custo de ataques em área. Combina com talentos que exigem 0 PA para ativar.","categorias":"Inato/Racial; Mágico","exemplo":"Talento de disciplina perfeita, corpo que não sente o esforço."},{"id":"E10","nome":"Teto de PA Ampliado","familia":"Economia de Ação","tipo":"Meta-regra / Passivo","gatilho":"Início da cena","alvo":"Self","custo":"—","duracao":"Permanente","mecanica":"Seu máximo de PA aumenta em Nível (8 → 8 + Nível). A regeneração por turno continua +2, mas o teto maior permite acumular mais.","escala":"Nv 1: +1; Nv 3: +3; Nv 5: +5 e a regeneração por turno passa a +3.","sinergias":"O teto extra não ignora PA comprometido. Combina com banco de PA.","categorias":"Inato/Racial; Contratual","exemplo":"Talento de reserva colossal, coração de mana, reator."},{"id":"E11","nome":"Escudo de Durabilidade Pessoal","familia":"Defesa e Sobrevivência","tipo":"Passivo / Defesa","gatilho":"Início de cena","alvo":"Self","custo":"—","duracao":"Cena","mecanica":"Ganhe um escudo de durabilidade igual ao Nível, que absorve dano antes das caixas de Estresse. Ele não conta como equipamento para Uso Consecutivo.","escala":"Nv 1: 1; Nv 3: 3; Nv 5: 5 e regenera 1 por turno fora de combate.","sinergias":"Não acumula com armadura ou escudo de item. Não protege contra dano mental/espiritual.","categorias":"Inato/Racial; Fabricação","exemplo":"Talento de carapaça viva, pele mineral, campo de força biológico."},{"id":"E12","nome":"Guarda sem PA","familia":"Defesa e Sobrevivência","tipo":"Defesa / Ativo","gatilho":"Seu turno","alvo":"Self ou 1 aliado adjacente","custo":"1 ação","duracao":"1 turno","mecanica":"Erga uma Guarda sem comprometer PA. O valor é igual ao Nível do efeito. Dura até o fim do seu próximo turno.","escala":"Nv 1: Guarda 1; Nv 3: Guarda 3; Nv 5: Guarda 5 e cobre um aliado adjacente.","sinergias":"Não combina com Guarda normal ou de equipamento. Se o ataque exceder, o dano passa.","categorias":"Inato/Racial; Marcial","exemplo":"Talento de casca endurecida, postura de pedra, escudo espiritual."},{"id":"E13","nome":"Resistência Elemental Adaptativa","familia":"Defesa e Sobrevivência","tipo":"Passivo / Reação","gatilho":"Ao sofrer dano elemental","alvo":"Self","custo":"1 PA ao adaptar","duracao":"Cena","mecanica":"Ao sofrer dano de um elemento, reduza em Nível o dano daquele elemento até o fim da cena. A adaptação é única por cena.","escala":"Nv 1: reduz 1; Nv 3: reduz 3; Nv 5: reduz 5 e pode conceder a um aliado ao toque.","sinergias":"Não reduz dano físico comum. Não empilha com escudo de durabilidade contra o mesmo dano.","categorias":"Inato/Racial; Mágico","exemplo":"Talento de pele elemental, salamandra, mutação reativa."},{"id":"E14","nome":"Espaço Extra de Consequência","familia":"Defesa e Sobrevivência","tipo":"Passivo","gatilho":"Passivo","alvo":"Self","custo":"—","duracao":"Cena","mecanica":"Ganhe um espaço de Consequência extra que só aceita Consequências Leves. Ele é limpo ao fim de cada cena.","escala":"Nv 1: espaço extra; Nv 3: aceita uma Maldição Leve; Nv 5: limpa automaticamente no início do turno.","sinergias":"Não aceita Médias/Graves. Não evita Nocaute se os três espaços normais estiverem cheios.","categorias":"Inato/Racial","exemplo":"Talento de órgãos redundantes, corpo reserva, biologia insetoide."},{"id":"E15","nome":"Conversão de Consequência em Estresse","familia":"Defesa e Sobrevivência","tipo":"Meta-regra / Reação","gatilho":"Ao receber Consequência mental/social","alvo":"Self","custo":"—","duracao":"1×/cena","mecanica":"Converta uma Consequência mental ou social em uma caixa de Estresse equivalente, se houver disponível.","escala":"Nv 1: 1×/cena; Nv 3: 2×/cena; Nv 5: também converte Maldições mentais.","sinergias":"Não funciona para dano físico. Se não houver caixa, a Consequência acontece normalmente.","categorias":"Inato/Racial; Milagroso","exemplo":"Talento de ego inabalável, mente de ferro, fé que absorve o golpe."},{"id":"E16","nome":"Lotação Adiada","familia":"Defesa e Sobrevivência","tipo":"Meta-regra / Passivo","gatilho":"Ao preencher o último espaço","alvo":"Self","custo":"—","duracao":"1×/cena","mecanica":"A primeira vez na cena em que você preencheria o último espaço de Consequência, ele não é preenchido. Você sofre a penalidade por um turno, mas não entra em Nocaute.","escala":"Nv 1: 1×/cena; Nv 3: 2×/cena; Nv 5: 1×/aventura, ignora completamente a lotação por uma cena.","sinergias":"Não impede Golpe de Misericórdia nem Maldições. A penalidade volta após o turno.","categorias":"Inato/Racial","exemplo":"Talento de órgão reserva, segunda vida, colmeia de corpos."},{"id":"E17","nome":"Retaliação ao Bloquear","familia":"Defesa e Sobrevivência","tipo":"Passivo / Reação","gatilho":"Ao bloquear ataque corpo a corpo","alvo":"Atacante","custo":"—","duracao":"1×/turno","mecanica":"Quando sua Guarda bloqueia um ataque corpo a corpo, o atacante marca 1 caixa de Estresse (espinhos, choque, ácido).","escala":"Nv 1: 1 Estresse; Nv 3: 2; Nv 5: 2 e -1 na próxima ação do atacante.","sinergias":"Não ativa contra ataques à distância, em área ou que não sejam bloqueados pela Guarda.","categorias":"Inato/Racial; Marcial","exemplo":"Talento de espinhos retráteis, carapaça eletrificada, aura de repulsa."},{"id":"E18","nome":"Reflexão de Ataque","familia":"Defesa e Sobrevivência","tipo":"Defesa / Reação","gatilho":"Ao ser atingido à distância","alvo":"Self","custo":"1 ação + 1 PA","duracao":"1×/cena","mecanica":"Faça uma defesa com +Nível contra o ataque. Se vencer, o ataque atinge o atacante ou outro alvo à sua escolha.","escala":"Nv 1: projéteis; Nv 3: magias de alvo único; Nv 5: qualquer ataque direto, inclusive em área, contra um alvo.","sinergias":"Não reflete corpo a corpo. Ataques de nível superior não podem ser refletidos.","categorias":"Inato/Racial; Mágico","exemplo":"Talento de escamas espelhadas, contra-mágica, carapaça prismática."},{"id":"E19","nome":"Divisão de Dano","familia":"Defesa e Sobrevivência","tipo":"Reforço / Reação","gatilho":"Ao sofrer dano","alvo":"Aliados vinculados","custo":"1 ação + 1 PA por vínculo","duracao":"Cena","mecanica":"Quando um aliado vinculado sofreria dano, divida o dano entre vocês em caixas inteiras, como desejar. O dano é alocado normalmente por cada um.","escala":"Nv 1: 1 vínculo; Nv 3: 3 vínculos; Nv 5: grupo inteiro, mas o dano não pode ser reduzido, apenas redistribuído.","sinergias":"Ninguém pode assumir mais do que seus espaços permitem. Se um cair, o vínculo quebra.","categorias":"Inato/Racial; Contratual","exemplo":"Talento de colmeia, pacto de sangue, simbiose defensiva."},{"id":"E20","nome":"Retorno Após Nocaute","familia":"Defesa e Sobrevivência","tipo":"Meta-regra / Passivo","gatilho":"Ao ser nocauteado ou morto","alvo":"Self","custo":"—","duracao":"1×/aventura","mecanica":"Ao cair, sua consciência retorna a uma âncora (objeto, local ou aliado). Após uma cena, você reconstrói o corpo com 1 caixa de Estresse e sem Consequências.","escala":"Nv 1: retorna com 1 Consequência Leve; Nv 3: sem Consequências; Nv 5: retorna imediatamente no turno seguinte.","sinergias":"Se a âncora for destruída, o efeito falha e a morte é real. O narrador pode cobrar um preço narrativo.","categorias":"Inato/Racial; Milagroso","exemplo":"Talento de âncora de alma, filactério, juramento que prende ao mundo."},{"id":"E21","nome":"Dano Seletivo","familia":"Dano e Ofensa","tipo":"Ativo / Passivo","gatilho":"Ao atacar","alvo":"1 alvo ou área","custo":"PA normal","duracao":"Instantâneo","mecanica":"Escolha o que o efeito afeta: apenas criaturas vivas, apenas espíritos, apenas objetos, ou ignore armaduras. O dano passa por uma categoria de proteção específica.","escala":"Nv 1: uma categoria; Nv 3: duas; Nv 5: escolhe por ataque, sem custo extra.","sinergias":"Não ignora Guarda ativa, apenas proteções passivas/armaduras. Construtos e mortos-vivos podem ser imunes conforme a escolha.","categorias":"Mágico; Inato/Racial","exemplo":"Talento de fogo que queima só almas, lâmina que atravessa armadura, veneno seletivo."},{"id":"E22","nome":"Dano Recorrente (Veneno/DoT)","familia":"Dano e Ofensa","tipo":"Maldição / Ativo","gatilho":"Ao acertar","alvo":"1 alvo","custo":"PA normal","duracao":"Cena ou até cura","mecanica":"Troque o dano imediato por uma condição: o alvo marca 1 caixa de Estresse no início de cada turno seu. Ele pode gastar 1 ação e vencer Obstáculo = Nível para encerrar.","escala":"Nv 1: 1 turno; Nv 3: 3 turnos; Nv 5: até o fim da cena e -1 em ações físicas.","sinergias":"Um alvo só pode estar sob um efeito recorrente seu por vez. Causalidade alta soma ao Obstáculo.","categorias":"Mágico; Inato/Racial","exemplo":"Talento de presas venenosas, praga, ferida que não fecha."},{"id":"E23","nome":"Ferida que Impede Descanso","familia":"Dano e Ofensa","tipo":"Maldição / Passivo","gatilho":"Ao causar dano","alvo":"1 alvo","custo":"PA normal","duracao":"Cena","mecanica":"O Estresse causado por este efeito só pode ser limpo por Cura ou Descanso Longo; Descanso Curto não o remove.","escala":"Nv 1: 1 caixa; Nv 3: todas as caixas causadas na cena; Nv 5: também impede a cura de 1 Consequência Leve.","sinergias":"Não afeta construtos. Não acumula no mesmo alvo.","categorias":"Mágico; Milagroso","exemplo":"Talento de toque gélido, ferida amaldiçoada, lâmina que rouba descanso."},{"id":"E24","nome":"Projétil Natural","familia":"Dano e Ofensa","tipo":"Ativo / Produção","gatilho":"Seu turno","alvo":"1 alvo à distância","custo":"PA normal","duracao":"Instantâneo","mecanica":"Realize um ataque à distância sem arma, usando o efeito como bônus. O alcance é definido pelo nível e o dano segue a escala normal.","escala":"Nv 1: curto; Nv 3: médio; Nv 5: longo e pode dividir em 2 projéteis.","sinergias":"Não funciona em ambientes sem matéria/energia para o projétil. Sofre penalidade contra cobertura total.","categorias":"Mágico; Marcial","exemplo":"Talento de vento cortante, espinho ósseo, dardo de mana."},{"id":"E25","nome":"Área sem Estresse","familia":"Dano e Ofensa","tipo":"Meta-regra / Passivo","gatilho":"Ao atacar em área","alvo":"Área","custo":"—","duracao":"Instantâneo","mecanica":"O ataque em área não exige marcar caixa de Estresse. O bônus de Atributo continua sendo dividido normalmente entre os alvos.","escala":"Nv 1: 1×/cena; Nv 3: 2×/cena; Nv 5: todos os ataques em área da cena.","sinergias":"Não isenta o custo de PA do ataque. Não aumenta o número de alvos.","categorias":"Mágico; Marcial","exemplo":"Talento de controle perfeito, explosão contida, mestre de área."},{"id":"E26","nome":"Agravar Consequência","familia":"Dano e Ofensa","tipo":"Maldição / Ativo","gatilho":"Ao vencer a Defesa","alvo":"1 alvo","custo":"1 ação + 1 PA","duracao":"Cena","mecanica":"Marque o alvo. A próxima Consequência que ele receber sobe um grau (Leve → Média → Grave). Se não receber nenhuma até o fim da cena, sofre 1 Estresse.","escala":"Nv 1: sobe 1 grau; Nv 3: a marca dura até ser usada; Nv 5: pode marcar 2 alvos.","sinergias":"Uma marca por alvo. Alvos de Causalidade maior resistem. Não afeta construtos.","categorias":"Mágico; Milagroso","exemplo":"Talento de marca do ceifador, ponto vital, maldição de agravamento."},{"id":"E27","nome":"Dano à Durabilidade","familia":"Dano e Ofensa","tipo":"Ativo / Utilitário","gatilho":"Ao acertar","alvo":"1 objeto ou equipamento","custo":"PA normal","duracao":"Instantâneo","mecanica":"Em vez de dano físico, reduza a durabilidade do equipamento em Nível (ou Nível + PA gasto). Se a durabilidade chegar a 0, o item quebra.","escala":"Nv 1: 1; Nv 3: 3; Nv 5: 5 e o item não pode ser reparado na mesma cena.","sinergias":"Não afeta itens mágicos de nível superior. Exige contato ou ataque preciso.","categorias":"Mágico; Fabricação","exemplo":"Talento de decomposição acelerada, ácido, ferrugem sobrenatural."},{"id":"E28","nome":"Explosão de Dano Recebido","familia":"Dano e Ofensa","tipo":"Ativo / Reação","gatilho":"Após sofrer dano","alvo":"Área ao redor","custo":"1 ação + 1 PA","duracao":"Instantâneo","mecanica":"Libere uma explosão cujo bônus é igual ao dano que você acabou de sofrer (limitado ao Nível × 2). Ataca todos ao alcance curto, incluindo aliados.","escala":"Nv 1: metade do dano; Nv 3: dano total; Nv 5: dano total + Nível e pode excluir 1 aliado.","sinergias":"Exige ter sofrido dano no turno. Você também marca 1 Estresse se a explosão atingir um aliado.","categorias":"Inato/Racial; Mágico","exemplo":"Talento de sangue explosivo, represália arcana, corpo instável."},{"id":"E29","nome":"Perfurar Guarda","familia":"Dano e Ofensa","tipo":"Ativo / Passivo","gatilho":"Ao atacar","alvo":"1 alvo","custo":"PA normal","duracao":"Instantâneo","mecanica":"Trate a Guarda do alvo como metade do valor (arredondado para baixo) para este ataque. A Defesa Passiva (Causalidade) continua inteira.","escala":"Nv 1: metade; Nv 3: metade e +1 no ataque; Nv 5: ignora a Guarda completamente, mas não a Causalidade.","sinergias":"Não afeta Guarda de equipamento mágico de nível superior. Combina com dano seletivo.","categorias":"Marcial; Inato/Racial","exemplo":"Talento de lâmina fantasma, ataque ao ponto fraco, perfuração absoluta."},{"id":"E30","nome":"Bônus contra Alvo Caído","familia":"Dano e Ofensa","tipo":"Passivo / Ativo","gatilho":"Ao atacar alvo nocauteado/indefeso","alvo":"1 alvo","custo":"—","duracao":"Instantâneo","mecanica":"+Nível para acertar e +Nível de dano contra alvos indefesos, agarrados ou caídos. Não substitui a regra de Golpe de Misericórdia.","escala":"Nv 1: +1; Nv 3: +3; Nv 5: +5 e o alvo não pode ser socorrido no mesmo turno.","sinergias":"Não funciona contra alvos que não podem ser vistos ou que sejam imunes a críticos.","categorias":"Marcial; Inato/Racial","exemplo":"Talento de predador, execução, instinto de matilha."},{"id":"E31","nome":"Teleporte Curto","familia":"Movimento e Posicionamento","tipo":"Teleporte / Ativo","gatilho":"Seu turno","alvo":"Self","custo":"1 PA","duracao":"Instantâneo","mecanica":"Mova-se instantaneamente entre dois pontos à vista, até alcance médio. O Obstáculo é Moderado (−2) para curto, Restritivo (−4) para médio.","escala":"Nv 1: curto; Nv 3: médio; Nv 5: longo e pode levar 1 passageiro.","sinergias":"Precisa de linha de visão ou de um meio (sombra, reflexo, chama). Não atravessa barreiras mágicas de nível superior.","categorias":"Mágico","exemplo":"Talento de passo sombrio, salto de fenda, teleporte de combate."},{"id":"E32","nome":"Dash","familia":"Movimento e Posicionamento","tipo":"Ativo / Passivo","gatilho":"Seu turno","alvo":"Self","custo":"—","duracao":"Turno","mecanica":"Mova-se até longe como parte de uma ação, sem gastar PA adicional. 1×/turno, pode mover antes e depois de atacar.","escala":"Nv 1: curto; Nv 3: médio; Nv 5: longo e ignora terreno difícil.","sinergias":"Não atravessa obstáculos sólidos. Baixa a Guarda se você se mover.","categorias":"Inato/Racial; Marcial","exemplo":"Talento de passo relâmpago, felino, velocidade sobre-humana."},{"id":"E33","nome":"Adesão e Escalada","familia":"Movimento e Posicionamento","tipo":"Passivo","gatilho":"Passivo","alvo":"Self","custo":"—","duracao":"Permanente","mecanica":"Escale qualquer superfície sem teste e não possa ser derrubado por meios mundanos. +Nível para agarrar, escalar e se manter preso.","escala":"Nv 1: paredes; Nv 3: tetos e superfícies invertidas; Nv 5: superfícies em movimento.","sinergias":"Mãos livres são necessárias. Superfícies lisas/mágicas anulam.","categorias":"Inato/Racial; Marcial","exemplo":"Talento de garras de escalada, aranha, gárgula."},{"id":"E34","nome":"Queda Segura","familia":"Movimento e Posicionamento","tipo":"Passivo / Ativo","gatilho":"Ao cair ou pisar em superfície frágil","alvo":"Self","custo":"—","duracao":"Permanente","mecanica":"Não sofra dano de queda e possa caminhar sobre superfícies frágeis (água, galhos, telhados) sem quebrá-las. +Nível em acrobacia.","escala":"Nv 1: quedas curtas; Nv 3: qualquer queda; Nv 5: corre sobre líquidos e paredes por um turno.","sinergias":"Não concede voo. Carga pesada anula o efeito sobre superfícies frágeis.","categorias":"Inato/Racial; Mágico","exemplo":"Talento de queda de pena, leveza espiritual, passo de vento."},{"id":"E35","nome":"Fase","familia":"Movimento e Posicionamento","tipo":"Ativo / Defesa","gatilho":"Seu turno","alvo":"Self","custo":"2 PA + ação segurada","duracao":"1 turno","mecanica":"Torne-se intangível: não pode ser atingido por ataques físicos nem agarrado, atravessa frestas e paredes finas, mas não pode atacar ou usar itens.","escala":"Nv 1: 1 turno; Nv 3: 2 turnos; Nv 5: pode levar um aliado ao toque.","sinergias":"Luz mágica ou dano de energia ainda afetam. Não pode terminar dentro de um objeto sólido.","categorias":"Mágico; Inato/Racial","exemplo":"Talento de fantasma, corpo de sombra, deslocamento dimensional."},{"id":"E36","nome":"Forma de Névoa","familia":"Movimento e Posicionamento","tipo":"Transformação / Defesa","gatilho":"Seu turno","alvo":"Self","custo":"2 PA + ação segurada","duracao":"Enquanto segurada","mecanica":"Seu corpo vira névoa: imune a dano físico, atravessa frestas, não pode atacar nem falar. Termina se você entrar em luz solar direta ou sofrer dano mágico.","escala":"Nv 1: 1 cena; Nv 3: resiste a vento; Nv 5: pode envolver um alvo e cegá-lo.","sinergias":"Vento forte causa 1 Estresse e força o retorno. Não pode usar equipamentos.","categorias":"Mágico; Inato/Racial","exemplo":"Talento de névoa vampírica, elemental de ar, corpo gasoso."},{"id":"E37","nome":"Marca de Retorno","familia":"Movimento e Posicionamento","tipo":"Teleporte / Utilitário","gatilho":"Seu turno","alvo":"Self","custo":"1 PA","duracao":"Cena","mecanica":"Marque uma posição. Gaste 1 PA para retornar instantaneamente a ela, sem consumir ação, desde que esteja na mesma cena.","escala":"Nv 1: uma marca; Nv 3: duas marcas; Nv 5: retorno imediato mesmo após ser movido à força.","sinergias":"Se a posição for ocupada/destruída, você aparece no ponto livre mais próximo.","categorias":"Mágico","exemplo":"Talento de passo entre passos, âncora de eco, retorno de fada."},{"id":"E38","nome":"Imobilidade Espacial","familia":"Movimento e Posicionamento","tipo":"Defesa / Passivo","gatilho":"Passivo","alvo":"Self","custo":"—","duracao":"Permanente","mecanica":"Não possa ser movido contra a vontade (empurrão, teleporte, queda) sem que o oponente vença Obstáculo = Nível + sua Causalidade.","escala":"Nv 1: empurrões; Nv 3: teleportes; Nv 5: efeitos de área que arrastam.","sinergias":"Não impede dano, apenas movimento. Uma âncora destruída libera o efeito.","categorias":"Inato/Racial; Mágico","exemplo":"Talento de âncora espacial, peso de montanha, raiz profunda."},{"id":"E39","nome":"Voo","familia":"Movimento e Posicionamento","tipo":"Passivo / Ativo","gatilho":"Seu turno","alvo":"Self","custo":"1 ação para decolar","duracao":"Cena","mecanica":"Voe até alcance médio por turno, pairando no ar. Enquanto voa, ataques corpo a corpo contra você sofrem -Nível se o atacante não alcançar.","escala":"Nv 1: planar/curto; Nv 3: médio; Nv 5: longo e pode carregar 1 aliado.","sinergias":"Não funciona com armadura pesada. Vento forte ou teto baixo limitam.","categorias":"Inato/Racial; Mágico","exemplo":"Talento de asas, levitação, forma de morcego."},{"id":"E40","nome":"Redirecionar Alcance","familia":"Movimento e Posicionamento","tipo":"Meta-regra / Ativo","gatilho":"Ao usar uma ação","alvo":"1 efeito","custo":"1 PA","duracao":"Instantâneo","mecanica":"Altere o alcance de uma ação: corpo a corpo vira curto, curto vira médio, ou dobre o alcance de uma área. Não permite atacar além de longo.","escala":"Nv 1: uma categoria; Nv 3: duas; Nv 5: qualquer alcance até longo, inclusive através de cobertura parcial.","sinergias":"1×/turno. Não afeta invocações contratuais. Combina com projéteis e teleportes.","categorias":"Mágico; Marcial","exemplo":"Talento de dobra de distância, braço alongado, arco infinito."},{"id":"E41","nome":"Visão no Escuro / Ecolocalização","familia":"Percepção e Informação","tipo":"Passivo / Sensorial","gatilho":"Passivo","alvo":"Self","custo":"—","duracao":"Permanente","mecanica":"Perceba o ambiente sem luz: ignore penalidades por escuridão, fumaça ou cegueira temporária e detecte sólidos em alcance curto. +Nível contra invisíveis.","escala":"Nv 1: curto; Nv 3: médio; Nv 5: longo e identifica a forma exata.","sinergias":"Não distingue cores/detalhes finos. Superfícies que absorvem som bloqueiam.","categorias":"Inato/Racial; Mágico","exemplo":"Talento de ecolocalização, olhos de caverna, sentido sísmico."},{"id":"E42","nome":"Ver o Invisível","familia":"Percepção e Informação","tipo":"Passivo / Sensorial","gatilho":"Passivo","alvo":"Self","custo":"1 PA para revelar","duracao":"Permanente","mecanica":"Veja espíritos, auras mágicas, criaturas invisíveis e ilusões. +Nível para detectar ilusões, possessões e Maldições.","escala":"Nv 1: auras; Nv 3: espíritos/invisíveis; Nv 5: vê o passado recente de um objeto.","sinergias":"Luz/aura intensa pode ofuscar (1 Estresse). Não vê através de paredes.","categorias":"Inato/Racial; Mágico; Milagroso","exemplo":"Talento de visão do véu, terceiro olho, olhar de médium."},{"id":"E43","nome":"Rastreamento","familia":"Percepção e Informação","tipo":"Passivo / Utilitário","gatilho":"Passivo","alvo":"Self","custo":"—","duracao":"Permanente","mecanica":"Rastreie uma criatura por cheiro, sangue, calor ou vibração através de cenas. +Nível para seguir o rastro e identificar o alvo.","escala":"Nv 1: rastro recente; Nv 3: um dia; Nv 5: uma semana e identifica indivíduo.","sinergias":"Chuva, odores mascarados ou magia de ocultamento impõem -Nível.","categorias":"Inato/Racial; Marcial","exemplo":"Talento de olfato de caçador, chamado do sangue, faro de matilha."},{"id":"E44","nome":"Sentido Sísmico","familia":"Percepção e Informação","tipo":"Passivo / Sensorial","gatilho":"Passivo","alvo":"Self","custo":"—","duracao":"Permanente","mecanica":"Sinta qualquer criatura que toque o chão em alcance médio, mesmo invisível ou atrás de paredes. Não pode ser surpreendido por movimento terrestre.","escala":"Nv 1: curto; Nv 3: médio; Nv 5: longo e distingue número/tamanho.","sinergias":"Inútil contra voadores, nadadores e incorpóreos. Areia/água reduzem o alcance.","categorias":"Inato/Racial; Mágico","exemplo":"Talento de sentido de terra, verme, elemental de pedra."},{"id":"E45","nome":"Visão 360°","familia":"Percepção e Informação","tipo":"Passivo / Sensorial","gatilho":"Passivo","alvo":"Self","custo":"—","duracao":"Permanente","mecanica":"Não possa ser flanqueado ou surpreendido por ataques vindos de trás. +Nível contra emboscadas.","escala":"Nv 1: 180°; Nv 3: 360°; Nv 5: 360° e detecta invisíveis em alcance curto.","sinergias":"Luz forte causa 1 Estresse/turno. -1 em detalhes finos.","categorias":"Inato/Racial","exemplo":"Talento de olhos compostos, cabeça giratória, percepção panorâmica."},{"id":"E46","nome":"Audição Ampliada","familia":"Percepção e Informação","tipo":"Passivo / Sensorial","gatilho":"Passivo","alvo":"Self","custo":"—","duracao":"Permanente","mecanica":"Ouça batimentos, respirações e conversas através de paredes finas. +Nível para detectar mentiras, ouvir através de obstáculos e perceber emboscadas.","escala":"Nv 1: mesma sala; Nv 3: paredes; Nv 5: quarteirão inteiro com foco.","sinergias":"Sons altos causam 1 Estresse e anulam o bônus por um turno.","categorias":"Inato/Racial","exemplo":"Talento de audição absoluta, morcego, espião."},{"id":"E47","nome":"Premonição de Perigo","familia":"Percepção e Informação","tipo":"Meta-regra / Passivo","gatilho":"Início de cena de conflito","alvo":"Self","custo":"—","duracao":"1 pergunta por cena","mecanica":"Pergunte ao narrador qual é a maior ameaça imediata (resposta honesta e curta). +Nível na primeira defesa ou iniciativa da cena.","escala":"Nv 1: ameaça óbvia; Nv 3: oculta; Nv 5: também revela a intenção do inimigo.","sinergias":"Não revela futuro distante. Ignorar o aviso perde o bônus.","categorias":"Inato/Racial; Mágico","exemplo":"Talento de instinto de sobrevivência, oráculo, gato sorte."},{"id":"E48","nome":"Ler Memória","familia":"Percepção e Informação","tipo":"Utilitário","gatilho":"Ao tocar/provar","alvo":"1 criatura/objeto","custo":"1 ação + 1 PA","duracao":"Cena","mecanica":"Acesse uma memória recente do alvo (sangue, objeto ou toque). Obstáculo = Causalidade do alvo + 2; sucesso revela uma cena, local ou emoção.","escala":"Nv 1: imagem; Nv 3: cena curta; Nv 5: sequência completa e identidade de quem feriu o alvo.","sinergias":"Uma memória por alvo por aventura. Não funciona em construtos.","categorias":"Mágico; Inato/Racial","exemplo":"Talento de memória do sangue, psicometria, toque de médium."},{"id":"E49","nome":"Visão do Passado","familia":"Percepção e Informação","tipo":"Utilitário","gatilho":"Ao tocar um objeto/local","alvo":"1 objeto/local","custo":"1 ação + 1 PA","duracao":"Instantâneo","mecanica":"Veja o último evento relevante ocorrido no objeto ou local. Obstáculo = 4 + Causalidade do evento; sucesso mostra uma cena curta.","escala":"Nv 1: última hora; Nv 3: último dia; Nv 5: última semana.","sinergias":"Não mostra o futuro. Eventos mágicos de nível superior podem estar ocultos.","categorias":"Mágico; Milagroso","exemplo":"Talento de eco do tempo, leitura de cena, olhos do passado."},{"id":"E50","nome":"Comunicação à Distância","familia":"Percepção e Informação","tipo":"Utilitário / Passivo","gatilho":"Passivo","alvo":"Aliados vinculados","custo":"—","duracao":"Cena","mecanica":"Comunique-se telepaticamente ou através de um meio (sombras, vento, água) com aliados vinculados em alcance regional. +Nível contra interceptação.","escala":"Nv 1: curto; Nv 3: região; Nv 5: continente, mas apenas mensagens curtas.","sinergias":"Bloqueado por magia de nível superior. Não transmite imagens sem outro efeito.","categorias":"Inato/Racial; Mágico","exemplo":"Talento de colmeia, sussurros na escuridão, fio de mana."},{"id":"E51","nome":"Imobilizar","familia":"Controle e Debuffs","tipo":"Maldição / Ativo","gatilho":"Seu turno","alvo":"1 alvo","custo":"1 ação + 2 PA","duracao":"Cena","mecanica":"Prenda o alvo (raízes, gravidade, gelo). Ele gasta 1 ação e vence Obstáculo = Nível para se libertar; enquanto preso, sofre -Nível em ações físicas.","escala":"Nv 1: 1 turno; Nv 3: cena; Nv 5: área e o alvo também não pode ser movido.","sinergias":"Alvos incorpóreos ou voadores podem ignorar conforme o meio. Causalidade alta soma ao Obstáculo.","categorias":"Mágico; Marcial","exemplo":"Talento de raízes aprisionadoras, âncora de gravidade, selo de gelo."},{"id":"E52","nome":"Cegueira / Surdez","familia":"Controle e Debuffs","tipo":"Maldição","gatilho":"Ao vencer a Defesa","alvo":"1 alvo","custo":"1 ação + 1 PA","duracao":"Cena","mecanica":"O alvo fica cego ou surdo: sofre -Nível em ações que dependam do sentido e não pode usar magias verbais (se surdo) ou ataques à distância precisos (se cego).","escala":"Nv 1: 1 turno; Nv 3: cena; Nv 5: permanente até cura mágica.","sinergias":"Pode ser anulada por purificação de nível igual ou superior. Não afeta criaturas sem o sentido.","categorias":"Mágico; Milagroso","exemplo":"Talento de maldição sensorial, flash, grito ensurdecedor."},{"id":"E53","nome":"Aura de Medo","familia":"Controle e Debuffs","tipo":"Passivo / Maldição","gatilho":"Passivo","alvo":"Inimigos ao alcance","custo":"—","duracao":"Cena","mecanica":"Inimigos com Causalidade menor que a sua gastam +1 PA para atacar você e sofrem -Nível em aproximação. Causalidade igual ou maior ignora.","escala":"Nv 1: 1 alvo; Nv 3: grupo; Nv 5: área e os afetados não se aproximam sem teste.","sinergias":"Não afeta construtos ou mortos-vivos. Recuar encerra o efeito.","categorias":"Inato/Racial; Mágico; Milagroso","exemplo":"Talento de aura de pavor, presença demoníaca, dread."},{"id":"E54","nome":"Silêncio","familia":"Controle e Debuffs","tipo":"Maldição / Área","gatilho":"Seu turno","alvo":"Área","custo":"2 PA + ação segurada","duracao":"Enquanto segurada","mecanica":"Suprima todo som em uma área. Ninguém ouve nada, magias verbais falham e alarmes não disparam. +Nível em Furtividade para o grupo.","escala":"Nv 1: sala; Nv 3: casa; Nv 5: vila, mas também impede sua audição.","sinergias":"Também impede que você ouça. Comunicação exige sinais.","categorias":"Mágico; Inato/Racial","exemplo":"Talento de silêncio absoluto, zona de vácuo, assassinato perfeito."},{"id":"E55","nome":"Escuridão","familia":"Controle e Debuffs","tipo":"Produção / Área","gatilho":"Seu turno","alvo":"Área","custo":"2 PA + ação segurada","duracao":"Enquanto segurada","mecanica":"Crie uma área de escuridão mágica. Ataques para dentro/fora sofrem -Nível; visão no escuro ignora.","escala":"Nv 1: sala; Nv 3: casa; Nv 5: vila, mas afeta todos.","sinergias":"Aliados sem visão no escuro também sofrem. Luz mágica superior dissipa.","categorias":"Mágico; Inato/Racial","exemplo":"Talento de manto de escuridão, noite eterna, domínio sombrio."},{"id":"E56","nome":"Roubo de Habilidade","familia":"Controle e Debuffs","tipo":"Maldição / Cópia","gatilho":"Ao tocar","alvo":"1 alvo","custo":"1 ação + 1 PA","duracao":"Cena","mecanica":"Roube temporariamente o bônus de uma Habilidade do alvo (ou um Talento, se o narrador permitir). Você pode usá-lo como se fosse seu, limitado ao Nível deste efeito.","escala":"Nv 1: 1 Habilidade; Nv 3: 1 Talento; Nv 5: todas as Habilidades de um Atributo.","sinergias":"Alvos de Causalidade maior resistem. O alvo recupera ao fim da cena. Não copia Talentos Raciais/Inatos.","categorias":"Mágico; Inato/Racial","exemplo":"Talento de ladrão de memória, mímico, maldição de esquecimento."},{"id":"E57","nome":"Sugestão","familia":"Controle e Debuffs","tipo":"Maldição / Social","gatilho":"Ao vencer ação social","alvo":"1 alvo","custo":"1 ação + 1 PA","duracao":"Cena ou gatilho","mecanica":"Plante uma ordem simples (durma, fuja, não ataque, diga a verdade). Ela dispara na próxima vez que uma condição escolhida ocorrer.","escala":"Nv 1: uma palavra; Nv 3: uma frase; Nv 5: ordem condicional complexa.","sinergias":"Uma ordem por alvo. Não pode forçar algo suicida. Causalidade alta resiste.","categorias":"Mágico; Inato/Racial; Contratual","exemplo":"Talento de sugestão pós-hipnótica, voz de comando, pacto feérico."},{"id":"E58","nome":"Provocação","familia":"Controle e Debuffs","tipo":"Maldição / Social","gatilho":"Ao vencer a Defesa","alvo":"1 alvo","custo":"1 ação + 1 PA","duracao":"Cena","mecanica":"Force o alvo a focar em você: se ele atacar outra criatura, sofre -Nível no ataque e você ganha +1 de Guarda contra ele até o próximo turno. Se atacar você, age normal.","escala":"Nv 1: 1 alvo; Nv 3: 2 alvos; Nv 5: área curta e os afetados não podem usar ações seguradas contra aliados.","sinergias":"Não funciona em construtos ou criaturas sem instinto de combate. Causalidade alta resiste. Repetir no mesmo alvo concede +2 ao Obstáculo.","categorias":"Marcial; Mágico; Inato/Racial","exemplo":"Talento de provocação, desafio de honra, feromônio de duelo."},{"id":"E59","nome":"Vínculo de Dano","familia":"Controle e Debuffs","tipo":"Maldição / Vínculo","gatilho":"Ao vencer Defesa de 2 alvos","alvo":"2 inimigos","custo":"1 ação + 2 PA","duracao":"Cena","mecanica":"Ligue dois inimigos: sempre que um sofrer dano, o outro marca 1 caixa de Estresse (1×/turno). A ligação dura até um cair.","escala":"Nv 1: 1 turno; Nv 3: cena; Nv 5: 3 alvos em cadeia.","sinergias":"Exige vencer a Defesa dos dois. Não funciona em construtos. Você sofre 1 Estresse se ambos caírem.","categorias":"Mágico; Contratual","exemplo":"Talento de rede de dor, pacto de sofrimento, bruxaria de boneca."},{"id":"E60","nome":"Atraso / Lentidão","familia":"Controle e Debuffs","tipo":"Maldição / Meta-regra","gatilho":"Ao vencer a Defesa","alvo":"1 alvo","custo":"1 ação + 1 PA","duracao":"Cena","mecanica":"Aumente em Nível o cooldown das combinações do alvo ou reduza em Nível a regeneração de PA dele no próximo turno (escolha um).","escala":"Nv 1: +1 cooldown; Nv 3: +3 ou -1 PA; Nv 5: +5 e o alvo não regenera PA por um turno.","sinergias":"Não afeta NPCs sem economia de PA (use a versão de cooldown ou -1 ação). Causalidade alta resiste.","categorias":"Mágico; Inato/Racial","exemplo":"Talento de lentidão temporal, névoa pesada, maldição de atraso."},{"id":"E61","nome":"Cura por Obstáculo","familia":"Buffs, Cura e Suporte","tipo":"Cura","gatilho":"Seu turno","alvo":"1 alvo","custo":"1+ PA","duracao":"Instantâneo","mecanica":"Ação de Cura cujo Obstáculo é igual ao dano a curar (caixa [3] = Obstáculo −3). Resultado 2+ cura; resultado 1 reduz a cura em um patamar.","escala":"Nv 1: cura 1 caixa; Nv 3: cura até [3]; Nv 5: cura 1 Consequência Leve em combate.","sinergias":"Só Talentos Milagrosos podem curar. Exige mínimo 1 PA. Não limpa Consequências Médias/Graves em combate.","categorias":"Milagroso","exemplo":"Talento de cura sagrada, seiva curativa, milagre de restauração."},{"id":"E62","nome":"Transferência de Ferimento","familia":"Buffs, Cura e Suporte","tipo":"Cura / Transferência","gatilho":"Seu turno","alvo":"1 aliado","custo":"1 ação + 1 caixa de Estresse","duracao":"Instantâneo","mecanica":"Um aliado limpa uma caixa de Estresse de valor igual ou menor; você marca uma caixa equivalente. O ferimento é transferido, não curado.","escala":"Nv 1: 1 caixa; Nv 3: 2 caixas ou 1 Leve; Nv 5: 1 Média, mas você fica com ela por uma cena.","sinergias":"Não funciona em construtos. Exige contato. Não pode ser usado em si mesmo.","categorias":"Milagroso; Inato/Racial","exemplo":"Talento de seiva vital, mártir, simbiose curativa."},{"id":"E63","nome":"Purificação","familia":"Buffs, Cura e Suporte","tipo":"Cura / Utilitário","gatilho":"Seu turno","alvo":"1 alvo","custo":"1 ação + 1 PA","duracao":"Instantâneo","mecanica":"Remova uma condição ativa (veneno, doença, cegueira, surdez, medo, Maldição) com Obstáculo = nível do efeito. Não remove Consequências.","escala":"Nv 1: condições comuns; Nv 3: maldições; Nv 5: possessão e maldições de sangue.","sinergias":"Não cura dano. Efeitos de nível superior exigem teste maior.","categorias":"Milagroso; Mágico","exemplo":"Talento de purga sanguínea, exorcismo, antídoto milagroso."},{"id":"E64","nome":"Buff de Atributo","familia":"Buffs, Cura e Suporte","tipo":"Reforço","gatilho":"Seu turno","alvo":"1 alvo","custo":"1 PA por alvo","duracao":"Cena","mecanica":"Conceda +1 em ações de um Atributo escolhido. Se gastar 2 PA no alvo, o bônus é +2 (limitado ao Nível).","escala":"Nv 1: +1; Nv 3: +2; Nv 5: +3 e 8 PA torna o buff ilimitado em alvos.","sinergias":"Respeita o limite de reforços ativos (Proeza Marcial + 1). Não afeta Causalidade.","categorias":"Milagroso; Mágico; Marcial","exemplo":"Talento de bênção, grito de guerra, reforço arcano."},{"id":"E65","nome":"Guarda Compartilhada","familia":"Buffs, Cura e Suporte","tipo":"Reforço / Defesa","gatilho":"Seu turno","alvo":"1+ aliados","custo":"1 PA por aliado","duracao":"Enquanto segurada","mecanica":"Estenda sua Guarda a um aliado ao alcance. O aliado usa o seu valor de Guarda; o dano que passar cai sobre ele.","escala":"Nv 1: 1 aliado; Nv 3: 2 aliados; Nv 5: grupo ao alcance, mas a Guarda cai 2.","sinergias":"Exige 1 ação para estender. Não acumula com a Guarda própria do aliado.","categorias":"Marcial; Milagroso","exemplo":"Talento de guarda-costas, muralha, escudo espiritual."},{"id":"E66","nome":"Resistência Elemental","familia":"Buffs, Cura e Suporte","tipo":"Reforço","gatilho":"Seu turno","alvo":"1 alvo","custo":"1 PA por alvo","duracao":"Cena","mecanica":"O alvo reduz em Nível o dano de um elemento. A reserva de redução é igual ao Nível e é consumida proporcionalmente.","escala":"Nv 1: reserva 1; Nv 3: 3; Nv 5: 5 e pode dividir entre dois elementos.","sinergias":"Não acumula com resistência natural do mesmo elemento. Respeita o limite de reforços.","categorias":"Milagroso; Mágico","exemplo":"Talento de bênção elemental, pele de pedra, ward."},{"id":"E67","nome":"Buff de Dano","familia":"Buffs, Cura e Suporte","tipo":"Reforço","gatilho":"Seu turno","alvo":"1 arma/aliado","custo":"1 PA por alvo","duracao":"Cena","mecanica":"Conceda +Nível de dano a uma arma ou a um aliado. O bônus não pode exceder o Nível do efeito.","escala":"Nv 1: +1; Nv 3: +3; Nv 5: +5 e o dano conta como mágico.","sinergias":"Respeita o limite de reforços. Não empilha com outro buff de dano no mesmo alvo.","categorias":"Marcial; Mágico; Milagroso","exemplo":"Talento de arma flamejante, unção sagrada, encantamento temporário."},{"id":"E68","nome":"Buff de Mobilidade","familia":"Buffs, Cura e Suporte","tipo":"Reforço","gatilho":"Seu turno","alvo":"1 alvo","custo":"1 PA por alvo","duracao":"Cena","mecanica":"Conceda um modo de movimento: voo curto, andar sobre água, escalada, ou +Nível em deslocamento.","escala":"Nv 1: um modo curto; Nv 3: médio; Nv 5: longo e ignora terreno difícil.","sinergias":"Respeita o limite de reforços. Não concede ações extras.","categorias":"Mágico; Milagroso","exemplo":"Talento de asas emprestadas, bênção de vento, passo aquático."},{"id":"E69","nome":"Ampliar Capacidade de Reforços","familia":"Buffs, Cura e Suporte","tipo":"Meta-regra / Passivo","gatilho":"Passivo","alvo":"Aliados vinculados","custo":"—","duracao":"Cena","mecanica":"Aliados ao alcance podem sustentar um reforço adicional além do limite de Proeza Marcial + 1 (até Nível aliados extras).","escala":"Nv 1: +1 aliado; Nv 3: +3; Nv 5: todos ao alcance.","sinergias":"Só vale para reforços aplicados por você. Se soltar a ação, os extras caem.","categorias":"Milagroso; Inato/Racial","exemplo":"Talento de feromônio de união, colmeia, comunhão."},{"id":"E70","nome":"Regeneração Passiva","familia":"Buffs, Cura e Suporte","tipo":"Cura / Passivo","gatilho":"Fim de cena","alvo":"Self","custo":"—","duracao":"Passivo","mecanica":"Ao fim de qualquer cena, mesmo sem Descanso Curto, recupere 1 caixa de Estresse de menor valor. Não cura Consequências.","escala":"Nv 1: 1 caixa; Nv 3: 2; Nv 5: 3 ou 1 Leve por aventura.","sinergias":"Não funciona sob dano contínuo ou nocaute. O narrador decide se houve tempo.","categorias":"Inato/Racial; Milagroso","exemplo":"Talento de regeneração lenta, troll, bênção de vitalidade."},{"id":"E71","nome":"Construto Durável","familia":"Invocação, Construtos e Cópia","tipo":"Invocação / Construto","gatilho":"Seu turno","alvo":"1 construto","custo":"1 ação + PA segurado","duracao":"Ação segurada","mecanica":"Invoque um construto com durabilidade = Nível + PA gastos. Ele age 1×/turno com bônus igual ao Nível e obedece comandos simples.","escala":"Nv 1: pequeno; Nv 3: médio; Nv 5: grande e 2 ações por turno.","sinergias":"Sofre Uso Consecutivo como equipamento. Se destruído, o PA comprometido não volta imediatamente.","categorias":"Mágico; Fabricação","exemplo":"Talento de golem, elemental, arma etérea, servo de osso."},{"id":"E72","nome":"Invocação de Enxame","familia":"Invocação, Construtos e Cópia","tipo":"Invocação","gatilho":"Seu turno","alvo":"Área","custo":"1 ação + PA segurado","duracao":"Ação segurada","mecanica":"Invoque um enxame que ocupa uma área curta: causa 1 Estresse a quem terminar o turno dentro, ou concede +Nível de Furtividade/distração.","escala":"Nv 1: 1 área; Nv 3: 2 áreas; Nv 5: área média e o enxame pode perseguir.","sinergias":"Vento/fogo dispersam. Não diferencia aliados de inimigos sem controle.","categorias":"Mágico; Inato/Racial","exemplo":"Talento de chamado da matilha, colmeia, praga de insetos."},{"id":"E73","nome":"Servo com Habilidade","familia":"Invocação, Construtos e Cópia","tipo":"Invocação","gatilho":"Seu turno","alvo":"1 servo","custo":"1 ação + PA segurado","duracao":"Ação segurada","mecanica":"Reanime um corpo/espírito como servo com durabilidade = Nível + PA. Ele mantém uma Habilidade que tinha em vida, limitada ao Nível.","escala":"Nv 1: Habilidade +1; Nv 3: +3; Nv 5: +5 e 2 Habilidades.","sinergias":"Um servo por vez. Não funciona em corpos destruídos. O servo pode ser purificado.","categorias":"Mágico; Milagroso","exemplo":"Talento de reanimar morto, servo espiritual, boneco de vodu."},{"id":"E74","nome":"Sombra/Reflexo Autônomo","familia":"Invocação, Construtos e Cópia","tipo":"Invocação / Utilitário","gatilho":"Seu turno","alvo":"1 cópia","custo":"1 ação + PA segurado","duracao":"Ação segurada","mecanica":"Destaque sua sombra/reflexo como um segundo corpo: durabilidade = Nível, 1 ação/turno, você vê e ouve através dele.","escala":"Nv 1: alcance curto; Nv 3: médio; Nv 5: pode atacar com o Nível.","sinergias":"Enquanto ativo, você não tem sombra/reflexo (dedo-duro social). Se destruído, 1 Estresse.","categorias":"Mágico; Inato/Racial","exemplo":"Talento de sombra autônoma, eco fantasma, duplicata de espelho."},{"id":"E75","nome":"Simbionte Destacável","familia":"Invocação, Construtos e Cópia","tipo":"Invocação / Utilitário","gatilho":"Seu turno","alvo":"1 batedor","custo":"1 ação","duracao":"Cena","mecanica":"Destaque um simbionte/scout com durabilidade = Nível. Ele vê, ouve e pode entregar um item; não luta bem (dano 1).","escala":"Nv 1: curto; Nv 3: médio; Nv 5: longo e pode carregar 1 item pequeno.","sinergias":"Enquanto destacado, você perde 1 PA de regeneração por turno. Se morrer, 1 Consequência Leve.","categorias":"Inato/Racial; Contratual","exemplo":"Talento de nicho vivo, familiar, olho remoto."},{"id":"E76","nome":"Cópia de Talento","familia":"Invocação, Construtos e Cópia","tipo":"Cópia","gatilho":"Ao presenciar","alvo":"Self","custo":"PA igual ao nível copiado","duracao":"Ação segurada","mecanica":"Copie um Talento visto no turno anterior. O potencial é limitado pelo Nível deste efeito. A cópia fica ativa enquanto o PA estiver comprometido.","escala":"Nv 1: copia nível 1; Nv 3: nível 3; Nv 5: nível 5, mas não copia Raciais/Inatos.","sinergias":"Exige 1 ponto no Atributo do talento copiado. Não copia Talentos Raciais ou Inatos.","categorias":"Inato/Racial; Mágico","exemplo":"Talento de mimetismo, espelho arcano, aprendizado instantâneo."},{"id":"E77","nome":"Cópia de Habilidade","familia":"Invocação, Construtos e Cópia","tipo":"Cópia","gatilho":"Ao presenciar","alvo":"Self","custo":"1 ação + 1 PA","duracao":"Cena","mecanica":"Copie o bônus de uma Habilidade vista em uso, limitado ao Nível. Você a usa como se fosse sua até o fim da cena.","escala":"Nv 1: +1; Nv 3: +3; Nv 5: +5 e mantém por uma aventura.","sinergias":"Não copia Habilidades raciais gratuitas nem Talentos. Exige ter visto a Habilidade em ação.","categorias":"Inato/Racial; Mágico","exemplo":"Talento de imitação perfeita, olho de artista marcial, parasita de técnica."},{"id":"E78","nome":"Roubo de Forma","familia":"Invocação, Construtos e Cópia","tipo":"Cópia / Transformação","gatilho":"Seu turno","alvo":"Self","custo":"1 ação + 1 PA","duracao":"Cena","mecanica":"Assuma a aparência de uma criatura que você tocou (ou de sua sombra). Ganha +Nível para se passar por ela, mas não ganha Habilidades.","escala":"Nv 1: aparência geral; Nv 3: voz e cheiro; Nv 5: copia uma Habilidade racial simples.","sinergias":"Não copia Talentos. Falhas sociais podem revelar a farsa. Aparência não altera Causalidade.","categorias":"Mágico; Inato/Racial","exemplo":"Talento de metamorfose, pele roubada, disfarce de fae."},{"id":"E79","nome":"Montaria/Construto de Transporte","familia":"Invocação, Construtos e Cópia","tipo":"Invocação","gatilho":"Seu turno","alvo":"1 montaria","custo":"1 ação + PA segurado","duracao":"Ação segurada","mecanica":"Invoque uma montaria/construto com durabilidade = Nível + PA. Ele se move até longo por turno e pode carregar Nível aliados.","escala":"Nv 1: 1 passageiro; Nv 3: 3; Nv 5: 6 e voa ou anda sobre água.","sinergias":"Sofre desgaste como equipamento. Não luta sem outro efeito.","categorias":"Mágico; Fabricação; Inato/Racial","exemplo":"Talento de corcel espectral, besta de carga, veículo rúnico."},{"id":"E80","nome":"Arma Etérea","familia":"Invocação, Construtos e Cópia","tipo":"Invocação / Equipamento","gatilho":"Seu turno","alvo":"Self","custo":"1 ação + 1 PA","duracao":"Cena","mecanica":"Crie uma arma etérea que usa o Nível como equipamento (substitui PA) e não pode ser desarmada. Durabilidade = Nível.","escala":"Nv 1: arma leve; Nv 3: arma média; Nv 5: arma grande e pode ser arremessada/retornar.","sinergias":"Não acumula com arma física. Se destruída, 1 Estresse.","categorias":"Mágico; Marcial; Fabricação","exemplo":"Talento de lâmina de mana, arma de sangue, espada espiritual."},{"id":"E81","nome":"Autoridade sobre Linhagem","familia":"Social, Identidade e Território","tipo":"Passivo / Social","gatilho":"Passivo","alvo":"Criaturas da mesma linhagem/grupo","custo":"—","duracao":"Cena","mecanica":"Criaturas da sua linhagem ou grupo reconhecem sua autoridade: +Nível para comandá-las/intimidá-las, e elas gastam +1 PA para atacar você pela primeira vez.","escala":"Nv 1: 1 criatura; Nv 3: grupo; Nv 5: horda, enquanto mantiver compostura.","sinergias":"Não afeta linhagens superiores ou Causalidade maior. Atacar primeiro quebra o efeito.","categorias":"Inato/Racial; Contratual","exemplo":"Talento de feromônio de casta, nobreza de colmeia, presença de rainha."},{"id":"E82","nome":"Detectar Mentira","familia":"Social, Identidade e Território","tipo":"Passivo / Social","gatilho":"Passivo","alvo":"1 interlocutor","custo":"—","duracao":"Cena","mecanica":"+Nível para detectar mentiras, intenções hostis e disfarces em interações sociais. O narrador deve indicar quando alguém está ocultando algo.","escala":"Nv 1: mentiras óbvias; Nv 3: omissões; Nv 5: intenção profunda.","sinergias":"Não lê pensamentos nem revela a verdade exata. Magia de ocultamento superior resiste.","categorias":"Inato/Racial; Mágico","exemplo":"Talento de olfato social, olhos de fae, juiz de almas."},{"id":"E83","nome":"Disfarce / Aparência Roubada","familia":"Social, Identidade e Território","tipo":"Utilitário / Social","gatilho":"Seu turno","alvo":"Self","custo":"1 ação + 1 PA","duracao":"Cena","mecanica":"Altere sua aparência (ou use a de alguém tocado) para se passar por outra pessoa. +Nível para enganar; falhas sociais podem revelar a farsa.","escala":"Nv 1: aparência geral; Nv 3: voz/cheiro; Nv 5: copia uma Habilidade racial simples.","sinergias":"Não copia Talentos nem Causalidade. Não engana sentidos mágicos de nível superior.","categorias":"Mágico; Inato/Racial","exemplo":"Talento de metamorfose, pele emprestada, ilusão de identidade."},{"id":"E84","nome":"Pacto com Consequência","familia":"Social, Identidade e Território","tipo":"Contratual / Maldição","gatilho":"Ao selar acordo","alvo":"1 criatura","custo":"1 ação + 1 Estresse","duracao":"Aventura","mecanica":"Selar um acordo voluntário: quem quebrar recebe uma Consequência Média (ou Maldição de nível igual) e -Nível em ações contra você até o fim da aventura.","escala":"Nv 1: acordo simples; Nv 3: com testemunhas; Nv 5: pacto de grupo/aventura.","sinergias":"O alvo precisa aceitar ou ser derrotado. O narrador define o que é quebra. Não afeta criaturas sem vontade.","categorias":"Contratual; Inato/Racial","exemplo":"Talento de selo de sangue, juramento feérico, contrato demoníaco."},{"id":"E85","nome":"Domínio Territorial","familia":"Social, Identidade e Território","tipo":"Passivo / Reforço","gatilho":"Dentro do território","alvo":"Self e aliados","custo":"1 ação para marcar","duracao":"Cena","mecanica":"Marque um território (sala, clareira, casa). Dentro dele, você e aliados recebem +Nível em defesa e +1 PA de regeneração por turno.","escala":"Nv 1: uma sala; Nv 3: uma casa; Nv 5: uma vila, mas o bônus cai para +1.","sinergias":"Precisa de tempo para marcar. Inimigos de Causalidade maior ignoram o bônus de defesa.","categorias":"Inato/Racial; Mágico; Contratual","exemplo":"Talento de território de caçador, solo sagrado, domínio de fae."},{"id":"E86","nome":"Reputação Temporária","familia":"Social, Identidade e Território","tipo":"Utilitário / Social","gatilho":"Ao interagir","alvo":"Grupo social","custo":"1 ação","duracao":"Cena","mecanica":"Assuma uma reputação/título temporário (nobre, médico, caçador). +Nível em ações sociais com quem reconhece o título; falhas podem expor a farsa.","escala":"Nv 1: um grupo; Nv 3: uma cidade; Nv 5: uma região.","sinergias":"Não concede autoridade real nem recursos. Títulos permanentes são recompensa de aventura.","categorias":"Inato/Racial; Contratual","exemplo":"Talento de máscara social, renome roubado, aura de nobreza."},{"id":"E87","nome":"Intimidação Paralisante","familia":"Social, Identidade e Território","tipo":"Maldição / Social","gatilho":"Seu turno","alvo":"1 alvo","custo":"1 ação + 1 PA","duracao":"1 turno","mecanica":"O alvo hesita: perde a próxima ação ou gasta +2 PA para agir, se falhar em resistir (Obstáculo = Nível + Causalidade).","escala":"Nv 1: 1 turno; Nv 3: 2 turnos; Nv 5: área curta.","sinergias":"Não afeta criaturas sem medo. Repetir no mesmo alvo concede +2 ao Obstáculo.","categorias":"Inato/Racial; Marcial; Mágico","exemplo":"Talento de olhar de pavor, presença do predador, voz de comando."},{"id":"E88","nome":"Ler Intenções","familia":"Social, Identidade e Território","tipo":"Passivo / Social","gatilho":"Passivo","alvo":"1 criatura ao alcance","custo":"—","duracao":"Cena","mecanica":"Leia emoções e intenções superficiais: +Nível para prever a próxima ação de um alvo em conflito social ou negociação.","escala":"Nv 1: emoção; Nv 3: intenção imediata; Nv 5: próxima ação em combate.","sinergias":"Não lê pensamentos. Mente Férrea ou magia superior bloqueiam.","categorias":"Inato/Racial; Mágico","exemplo":"Talento de empatia sobrenatural, olhos de fae, instinto de corte."},{"id":"E89","nome":"Rede de Informação","familia":"Social, Identidade e Território","tipo":"Utilitário / Passivo","gatilho":"Passivo","alvo":"Região","custo":"—","duracao":"Cena","mecanica":"Você tem uma rede de informantes (animais, espíritos, sombras, mercadores). 1×/cena, faça uma pergunta sobre um local/pessoa e receba uma informação verdadeira, mas incompleta.","escala":"Nv 1: um bairro; Nv 3: uma cidade; Nv 5: uma região.","sinergias":"A informação nunca é completa nem imediata. Pode custar um favor narrativo.","categorias":"Inato/Racial; Contratual","exemplo":"Talento de sussurros na escuridão, olhos do mercado, rede de colmeia."},{"id":"E90","nome":"Nome Verdadeiro","familia":"Social, Identidade e Território","tipo":"Contratual / Maldição","gatilho":"Ao descobrir o nome","alvo":"1 criatura","custo":"1 ação + 2 PA","duracao":"Cena","mecanica":"Se você conhece o nome verdadeiro de uma criatura, pode compelir uma ação simples ou impor -Nível em ações contra você. A criatura resiste com Causalidade.","escala":"Nv 1: 1 ordem; Nv 3: 1 cena; Nv 5: vínculo permanente até ser libertado.","sinergias":"Só funciona com o nome verdadeiro. Criaturas de Causalidade 5 podem ignorar. Quebra o vínculo se você abusar.","categorias":"Contratual; Inato/Racial; Mágico","exemplo":"Talento de domínio feérico, selo de nome, contrato de alma."},{"id":"E91","nome":"Converter Categoria de Consequência","familia":"Meta-regras e Transformação","tipo":"Meta-regra / Reação","gatilho":"Ao receber Consequência","alvo":"Self","custo":"—","duracao":"1×/cena","mecanica":"Troque o tipo de uma Consequência: física vira mental/social, ou vice-versa. A gravidade e a recuperação não mudam.","escala":"Nv 1: 1×/cena; Nv 3: 2×/cena; Nv 5: também troca o Atributo afetado.","sinergias":"O narrador pode vetar trocas incoerentes. Não remove a Consequência.","categorias":"Inato/Racial; Milagroso","exemplo":"Talento de anatomía impossível, mente sobre corpo, fé que redireciona a dor."},{"id":"E92","nome":"Descanso Acelerado","familia":"Meta-regras e Transformação","tipo":"Meta-regra / Cura","gatilho":"Fim de cena","alvo":"Self","custo":"1 cena de inação","duracao":"1×/aventura","mecanica":"Entre em hibernação/transe: conta como Descanso Longo (limpa Estresse e cura 1 Média), mas você fica indefeso.","escala":"Nv 1: 1 cena; Nv 3: cura 1 Grave; Nv 5: pode hibernar em combate, mas continua indefeso.","sinergias":"Interrompido por ataque: acorda com 1 Estresse e sem benefícios. O narrador decide se há tempo.","categorias":"Inato/Racial; Milagroso","exemplo":"Talento de hibernação, torpor vampírico, meditação profunda."},{"id":"E93","nome":"Forçar Destino","familia":"Meta-regras e Transformação","tipo":"Meta-regra / Ativo","gatilho":"Ao ver um resultado","alvo":"Self ou aliado","custo":"1 ação","duracao":"1×/cena","mecanica":"Force a rerrolagem de uma ação (sua ou de um aliado). Ao fazer isso, contraia uma Dívida: o narrador pode impor uma Complicação automática em uma ação sua até o fim da aventura.","escala":"Nv 1: 1 rerrolagem; Nv 3: 2; Nv 5: pode declarar um resultado 2 automaticamente, mas a Dívida vira Consequência Média.","sinergias":"Uma Dívida por vez. Não afeta rolagens de NPCs chefes sem consentimento narrativo.","categorias":"Inato/Racial; Mágico","exemplo":"Talento de dívida de destino, sorte feérica, bênção arriscada."},{"id":"E94","nome":"Antecipar Iniciativa","familia":"Meta-regras e Transformação","tipo":"Meta-regra / Passivo","gatilho":"Início de combate","alvo":"Self","custo":"—","duracao":"Cena","mecanica":"Você age antes de todos na primeira rodada, ou concede essa prioridade a um aliado. +Nível na primeira ação.","escala":"Nv 1: 1×/combate; Nv 3: também move antes; Nv 5: pode reorganizar a ordem dos aliados.","sinergias":"Não funciona contra emboscada perfeita ou inimigo com efeito equivalente.","categorias":"Inato/Racial; Mágico","exemplo":"Talento de premonição, reflexo absoluto, percepção temporal."},{"id":"E95","nome":"Escala de Produção Variável","familia":"Meta-regras e Transformação","tipo":"Meta-regra / Produção","gatilho":"Ao usar efeito de produção","alvo":"Área","custo":"—","duracao":"Instantâneo","mecanica":"Você manifesta um efeito de produção em escala menor do que o nível permite, sem reduzir o bônus da ação. Permite precisão e economia.","escala":"Nv 1: reduz 1 escala; Nv 3: reduz 2; Nv 5: qualquer escala, sem penalidade.","sinergias":"Não aumenta a escala máxima. O efeito ainda afeta tudo na área escolhida.","categorias":"Mágico; Fabricação","exemplo":"Talento de controle de chamas, escultor de gelo, artífice preciso."},{"id":"E96","nome":"Esticar Duração","familia":"Meta-regras e Transformação","tipo":"Meta-regra / Ativo","gatilho":"Ao ativar efeito","alvo":"1 efeito","custo":"1 PA por turno extra","duracao":"Variável","mecanica":"Prolongue por Nível turnos um efeito que normalmente duraria instantâneo ou uma cena, mantendo o custo de PA comprometido.","escala":"Nv 1: +1 turno; Nv 3: +3; Nv 5: +5 ou até o fim da aventura com custo narrativo.","sinergias":"Não funciona em efeitos instantâneos de dano. O narrador pode limitar abusos.","categorias":"Mágico; Milagroso; Inato/Racial","exemplo":"Talento de selo duradouro, maldição persistente, bênção prolongada."},{"id":"E97","nome":"Redirecionar Alvo","familia":"Meta-regras e Transformação","tipo":"Meta-regra / Ativo","gatilho":"Ao usar efeito","alvo":"1 efeito","custo":"1 PA","duracao":"Instantâneo","mecanica":"Redirecione um efeito seu de um alvo para outro à vista, ou de si mesmo para um aliado voluntário. O novo alvo sofre o efeito normalmente.","escala":"Nv 1: 1 redirecionamento; Nv 3: 2; Nv 5: pode redirecionar efeitos de inimigos com teste.","sinergias":"Não redireciona efeitos de área. Efeitos de nível superior exigem teste.","categorias":"Mágico; Inato/Racial","exemplo":"Talento de espelho, pacto de redirecionamento, mão que desvia."},{"id":"E98","nome":"Gatilho Condicional","familia":"Meta-regras e Transformação","tipo":"Meta-regra / Passivo","gatilho":"Ao definir condição","alvo":"1 efeito","custo":"—","duracao":"Até disparar","mecanica":"Defina uma condição (ser atacado, ouvir uma palavra, entrar em um local). Quando ela ocorrer, o efeito se ativa sem gastar ação, uma vez.","escala":"Nv 1: 1 gatilho; Nv 3: 2; Nv 5: gatilho complexo com duas condições.","sinergias":"Só um efeito preparado por vez. O narrador deve saber a condição.","categorias":"Mágico; Contratual; Inato/Racial","exemplo":"Talento de selo preparado, armadilha mágica, juramento que desperta."},{"id":"E99","nome":"Custo Alternativo","familia":"Meta-regras e Transformação","tipo":"Meta-regra / Passivo","gatilho":"Ao pagar custo","alvo":"Self","custo":"—","duracao":"Permanente","mecanica":"Pague o custo de uma ação com outro recurso: durabilidade de equipamento, 1 Consequência Leve, memória, ou 1 ponto de Causalidade temporário (não permanente).","escala":"Nv 1: 1 recurso; Nv 3: 2 recursos; Nv 5: qualquer recurso, mas o narrador aprova.","sinergias":"Não permite pagar com recursos que você não possui. Causalidade temporária volta ao fim da cena.","categorias":"Inato/Racial; Contratual; Fabricação","exemplo":"Talento de magia de sangue, sacrifício de memória, queima de equipamento."},{"id":"E100","nome":"Efeito Adiado","familia":"Meta-regras e Transformação","tipo":"Meta-regra / Ativo","gatilho":"Ao usar efeito","alvo":"1 alvo/área","custo":"1 ação + 1 PA","duracao":"Até disparar","mecanica":"Adie um efeito por até Nível turnos. No início do turno escolhido, ele se resolve com o bônus original. Pode ser percebido com sentidos mágicos.","escala":"Nv 1: 1 turno; Nv 3: 3; Nv 5: cena inteira e pode adiar dois efeitos.","sinergias":"Se você for nocauteado, o efeito se resolve imediatamente no seu corpo. Um efeito adiado por vez.","categorias":"Mágico; Inato/Racial","exemplo":"Talento de bomba arcana, maldição com contagem, flor que desabrocha."}];
+/* ============================================================
+   Análise Cega — lógica do app
+   Um veredito por efeito. Nenhum dado de avaliação externa
+   é carregado aqui.
+   ============================================================ */
+
+const STORAGE_KEY = "ddw-efeitos-cego-v3";
+const LEGACY_KEYS = ["ddw-efeitos-cego-v2"];
+const API = "/api/state";
+const RATING_VALUES = ["1", "2", "3"];
+
+const byId = Object.fromEntries(EFFECTS.map(e => [e.id, e]));
+const $ = (sel) => document.querySelector(sel);
+
+let state = defaultState();
+let saveTimer = null;
+let toastTimer = null;
+let saveNoteTimer = null;
+let apiOnline = false;
+
+function defaultState() {
+  return {
+    ratings: {},
+    notes: {},
+    order: EFFECTS.map(e => e.id),
+    selectedId: EFFECTS[0] ? EFFECTS[0].id : "",
+    showDist: false,
+    updatedAt: null
+  };
+}
+
+/* ---------- migração / normalização ---------- */
+
+function migrateRating(value) {
+  // versões antigas guardavam um objeto por lente: {bal, fun, opt, con}
+  if (value && typeof value === "object") {
+    value = value.con || value.bal || value.fun || value.opt || "";
+  }
+  return RATING_VALUES.includes(value) ? value : "";
+}
+
+function migrateNote(value) {
+  if (value && typeof value === "object") {
+    value = [value.con, value.bal, value.fun, value.opt]
+      .filter(v => typeof v === "string" && v.trim())
+      .join("\n\n");
+  }
+  return typeof value === "string" ? value : "";
+}
+
+function normalize(raw) {
+  const src = (raw && typeof raw === "object") ? raw : {};
+  const rawRatings = (src.ratings && typeof src.ratings === "object") ? src.ratings : {};
+  const rawNotes = (src.notes && typeof src.notes === "object") ? src.notes : {};
+
+  const s = { ...src, ratings: {}, notes: {} };
+  const ids = EFFECTS.map(e => e.id);
+
+  s.order = Array.isArray(src.order) ? src.order.filter(id => byId[id]) : [];
+  for (const id of ids) {
+    if (!s.order.includes(id)) s.order.push(id);
+    s.ratings[id] = migrateRating(rawRatings[id]);
+    s.notes[id] = migrateNote(rawNotes[id]);
+  }
+  if (!byId[s.selectedId]) s.selectedId = ids[0] || "";
+  s.showDist = !!s.showDist;
+  return s;
+}
+
+function hasData(s) {
+  if (!s || typeof s !== "object") return false;
+  const rated = s.ratings && Object.values(s.ratings).some(v => v && (typeof v === "object" ? Object.values(v).some(Boolean) : true));
+  const notes = s.notes && Object.values(s.notes).some(n => n && (typeof n === "object" ? Object.values(n).some(v => typeof v === "string" && v.trim()) : String(n).trim()));
+  return !!(rated || notes);
+}
+
+async function init() {
+  let serverState = null;
+  let localState = null;
+
+  try {
+    const res = await fetch(API, { cache: "no-store" });
+    if (res.ok) {
+      serverState = await res.json();
+      apiOnline = true;
+    }
+  } catch (e) { apiOnline = false; }
+
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY) ||
+      LEGACY_KEYS.map(k => localStorage.getItem(k)).find(Boolean);
+    if (raw) localState = JSON.parse(raw);
+  } catch (e) { localState = null; }
+
+  let chosen = null;
+  if (hasData(serverState)) chosen = serverState;
+  else if (hasData(localState)) chosen = localState;
+  else chosen = serverState || localState || defaultState();
+
+  state = normalize(chosen);
+  bind();
+  renderAll();
+  setSync(apiOnline ? "servidor" : "local");
+  if (apiOnline) {
+    loadStatus();
+    // estado antigo (ou vazio) no servidor, dados novos no navegador: sobe
+    if (!hasData(serverState) && hasData(state)) save();
+  }
+}
+
+async function loadStatus() {
+  try {
+    const res = await fetch("/api/status", { cache: "no-store" });
+    if (!res.ok) return;
+    const info = await res.json();
+    if (!info || !info.csv) return;
+    const el = $("#csvInfo");
+    el.querySelector("code").textContent = info.csv;
+    el.hidden = false;
+    $("#jsonInfo").hidden = false;
+  } catch (e) { /* sem servidor: o help fica sem essa linha */ }
+}
+
+function bind() {
+  $("#btnMenu").addEventListener("click", openDrawer);
+  $("#btnList").addEventListener("click", openDrawer);
+  $("#btnCloseDrawer").addEventListener("click", closeDrawer);
+  $("#overlay").addEventListener("click", closeDrawer);
+
+  $("#btnPrev").addEventListener("click", () => go(-1));
+  $("#btnNext").addEventListener("click", () => go(1));
+  $("#btnUnrated").addEventListener("click", nextUnrated);
+
+  $("#verdictGrid").addEventListener("click", (ev) => {
+    const btn = ev.target.closest("button[data-v]");
+    if (btn) setRating(btn.dataset.v);
+  });
+
+  $("#note").addEventListener("input", (ev) => {
+    state.notes[state.selectedId] = ev.target.value;
+    save();
+    updateNoteHint();
+  });
+
+  $("#btnClearNote").addEventListener("click", () => {
+    state.notes[state.selectedId] = "";
+    $("#note").value = "";
+    save();
+    updateNoteHint();
+    toast("Nota limpa.");
+  });
+
+  $("#search").addEventListener("input", renderList);
+  $("#familyFilter").addEventListener("change", renderList);
+  $("#statusFilter").addEventListener("change", renderList);
+  $("#showDist").addEventListener("change", (ev) => {
+    state.showDist = ev.target.checked;
+    save();
+    renderDist();
+  });
+
+  $("#btnExport").addEventListener("click", exportCSV);
+  $("#btnBackup").addEventListener("click", backupJSON);
+  $("#importFile").addEventListener("change", importJSON);
+  $("#btnReset").addEventListener("click", resetAll);
+
+  $("#btnHelp").addEventListener("click", openHelp);
+  $("#btnCloseHelp").addEventListener("click", closeHelp);
+  $("#helpModal").addEventListener("click", (ev) => {
+    if (ev.target === $("#helpModal")) closeHelp();
+  });
+
+  document.addEventListener("keydown", (ev) => {
+    const t = ev.target;
+    if (t && t.matches && (t.matches("input, textarea, select") || t.isContentEditable)) return;
+    if (RATING_VALUES.includes(ev.key)) {
+      setRating(ev.key);
+      ev.preventDefault();
+      return;
+    }
+    if (ev.key === "ArrowLeft" || ev.key === "k" || ev.key === "K") { go(-1); ev.preventDefault(); }
+    if (ev.key === "ArrowRight" || ev.key === "j" || ev.key === "J") { go(1); ev.preventDefault(); }
+    if (ev.key === "Escape") { closeDrawer(); closeHelp(); }
+  });
+
+  // swipe horizontal no card principal
+  let tx = 0, ty = 0, tracking = false;
+  const screen = $("#screen");
+  screen.addEventListener("touchstart", (ev) => {
+    if (ev.target.closest("textarea, input, select, button, summary, .drawer, .modal")) { tracking = false; return; }
+    const t = ev.changedTouches[0];
+    tx = t.clientX; ty = t.clientY; tracking = true;
+  }, { passive: true });
+  screen.addEventListener("touchend", (ev) => {
+    if (!tracking) return;
+    tracking = false;
+    const t = ev.changedTouches[0];
+    const dx = t.clientX - tx;
+    const dy = t.clientY - ty;
+    if (Math.abs(dx) > 72 && Math.abs(dx) > Math.abs(dy) * 1.6) {
+      if (dx < 0) go(1); else go(-1);
+    }
+  }, { passive: true });
+
+  window.addEventListener("beforeunload", () => {
+    if (!apiOnline) return;
+    try {
+      navigator.sendBeacon(API, new Blob([JSON.stringify(state)], { type: "application/json" }));
+    } catch (e) { /* noop */ }
+  });
+}
+
+/* ---------- navegação ---------- */
+
+function choose(id) {
+  if (!byId[id]) return;
+  state.selectedId = id;
+  save();
+  renderList();
+  renderEffect();
+  renderReview();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  closeDrawer();
+}
+
+function visibleEffects() {
+  const q = ($("#search").value || "").trim().toLowerCase();
+  const fam = $("#familyFilter").value;
+  const st = $("#statusFilter").value;
+  return state.order.map(id => byId[id]).filter(e => {
+    if (!e) return false;
+    if (fam && e.familia !== fam) return false;
+    if (q) {
+      const hay = `${e.id} ${e.nome} ${e.familia} ${e.tipo} ${e.mecanica}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    const r = state.ratings[e.id];
+    const n = state.notes[e.id] || "";
+    if (st === "unrated" && r) return false;
+    if (st === "incomplete" && !(r === "2" && !n.trim())) return false;
+    if (RATING_VALUES.includes(st) && r !== st) return false;
+    return true;
+  });
+}
+
+function go(delta) {
+  const vis = visibleEffects();
+  if (!vis.length) { toast("Nenhum efeito neste filtro."); return; }
+  let idx = vis.findIndex(e => e.id === state.selectedId);
+  if (idx < 0) idx = delta > 0 ? -1 : 0;
+  const next = vis[(idx + delta + vis.length) % vis.length];
+  choose(next.id);
+}
+
+function nextUnrated() {
+  const vis = visibleEffects();
+  if (!vis.length) { toast("Nenhum efeito neste filtro."); return; }
+  const start = Math.max(0, vis.findIndex(e => e.id === state.selectedId));
+  const ordered = vis.slice(start + 1).concat(vis.slice(0, start + 1));
+  const target = ordered.find(e => !state.ratings[e.id]);
+  if (target) choose(target.id);
+  else toast("Todos os efeitos visíveis já têm veredito.");
+}
+
+function setRating(value) {
+  if (!RATING_VALUES.includes(value)) return;
+  const id = state.selectedId;
+  state.ratings[id] = state.ratings[id] === value ? "" : value;
+  save();
+  vibrate(8);
+  renderAll();
+}
+
+function ratingClass(v) {
+  return v === "1" ? "r1" : v === "2" ? "r2" : v === "3" ? "r3" : "";
+}
+
+/* ---------- render ---------- */
+
+function renderAll() {
+  renderProgress();
+  renderFamilyFilter();
+  renderList();
+  renderEffect();
+  renderReview();
+  renderDist();
+  $("#showDist").checked = state.showDist;
+}
+
+function renderProgress() {
+  const rated = EFFECTS.filter(e => state.ratings[e.id]).length;
+  const pending = EFFECTS.length - rated;
+  $("#progress").innerHTML =
+    `<span class="pchip done"><i class="d"></i>Avaliados <b>${rated}</b>/${EFFECTS.length}</span>` +
+    `<span class="pchip todo"><i class="d"></i>Pendentes <b>${pending}</b></span>`;
+}
+
+function renderFamilyFilter() {
+  const sel = $("#familyFilter");
+  const current = sel.value;
+  const fams = [...new Set(EFFECTS.map(e => e.familia).filter(Boolean))].sort((a, b) => a.localeCompare(b, "pt-BR"));
+  sel.innerHTML = `<option value="">Todas as famílias</option>` +
+    fams.map(f => `<option value="${esc(f)}">${esc(f)}</option>`).join("");
+  if (fams.includes(current)) sel.value = current;
+}
+
+function renderList() {
+  const vis = visibleEffects();
+  const list = $("#list");
+  $("#listCount").textContent = `${vis.length}/${EFFECTS.length}`;
+  if (!vis.length) {
+    list.innerHTML = `<div class="empty">Nenhum efeito com esses filtros.</div>`;
+    return;
+  }
+  list.innerHTML = vis.map(e => {
+    const r = state.ratings[e.id];
+    const active = e.id === state.selectedId ? " active" : "";
+    return `<button class="item${active}" data-id="${e.id}" role="option" aria-selected="${e.id === state.selectedId}">
+      <span class="item-id">${e.id}</span>
+      <span class="item-body"><span class="item-name">${esc(e.nome)}</span><span class="item-fam">${esc(e.familia)}</span></span>
+      <span class="dots"><span class="d ${ratingClass(r)}"></span></span>
+    </button>`;
+  }).join("");
+  list.querySelectorAll("button[data-id]").forEach(btn => {
+    btn.addEventListener("click", () => choose(btn.dataset.id));
+  });
+}
+
+function renderEffect() {
+  const e = byId[state.selectedId];
+  if (!e) return;
+  $("#eId").textContent = e.id;
+  $("#eName").textContent = e.nome;
+  $("#eMecanica").textContent = e.mecanica;
+  $("#eFamilia").textContent = e.familia;
+  $("#eTipo").textContent = e.tipo;
+  $("#eGatilho").textContent = e.gatilho;
+  $("#eAlvo").textContent = e.alvo;
+  $("#eCusto").textContent = e.custo;
+  $("#eDuracao").textContent = e.duracao;
+  $("#eEscala").textContent = e.escala;
+  $("#eSinergias").textContent = e.sinergias;
+  $("#eExemplo").textContent = e.exemplo;
+  $("#eCategorias").textContent = e.categorias || "—";
+
+  $("#eTags").innerHTML =
+    `<span class="tag gold">${esc(e.familia)}</span>` +
+    `<span class="tag teal">${esc(e.tipo)}</span>`;
+
+  $("#ePills").innerHTML = [
+    ["Custo", e.custo],
+    ["Duração", e.duracao],
+    ["Alvo", e.alvo]
+  ].map(([k, v]) => `<span class="pill">${esc(k)}: ${esc(v)}</span>`).join("");
+}
+
+function renderReview() {
+  const id = state.selectedId;
+  if (!byId[id]) return;
+
+  document.querySelectorAll("#verdictGrid .verdict").forEach(btn => {
+    btn.classList.toggle("active", state.ratings[id] === btn.dataset.v);
+  });
+
+  $("#note").placeholder = "O que muda, ou por que descartar…";
+  $("#note").value = state.notes[id] || "";
+  updateNoteHint();
+}
+
+function updateNoteHint() {
+  const id = state.selectedId;
+  const missing = state.ratings[id] === "2" && !(state.notes[id] || "").trim();
+  const hint = $("#noteHint");
+  hint.textContent = missing ? "obrigatória para “Ajustar”" : "opcional, mas ajuda a lembrar por quê";
+  hint.classList.toggle("req", missing);
+}
+
+function renderDist() {
+  const dist = $("#dist");
+  if (!state.showDist) {
+    dist.classList.remove("show");
+    dist.innerHTML = "";
+    return;
+  }
+  dist.classList.add("show");
+  const total = EFFECTS.filter(e => state.ratings[e.id]).length;
+  const labels = { "1": "Bom", "2": "Ajustar", "3": "Descartar" };
+  dist.innerHTML = RATING_VALUES.map(v => {
+    const count = EFFECTS.filter(e => state.ratings[e.id] === v).length;
+    const pct = total ? Math.round((count / total) * 100) : 0;
+    return `<div class="dist-row">
+      <span>${v}. ${labels[v]}</span>
+      <div class="bar" title="${count} de ${total}"><i class="b${v}" style="width:${pct}%"></i></div>
+      <span>${count}</span>
+    </div>`;
+  }).join("");
+}
+
+/* ---------- persistência ---------- */
+
+function save() {
+  state.updatedAt = new Date().toISOString();
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) { /* storage bloqueado */ }
+  flashSaved();
+
+  if (apiOnline) {
+    setSync("salvando…");
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(async () => {
+      try {
+        const res = await fetch(API, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(state)
+        });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        setSync("servidor");
+      } catch (e) {
+        apiOnline = false;
+        setSync("local");
+        toast("Servidor indisponível; mantendo no navegador.");
+      }
+    }, 350);
+  } else {
+    setSync("local");
+  }
+}
+
+function setSync(text) {
+  const el = $("#syncBadge");
+  el.textContent = text;
+  el.classList.toggle("on", text === "servidor");
+}
+
+function flashSaved() {
+  const el = $("#saveNote");
+  el.textContent = "salvo agora";
+  el.classList.add("flash");
+  clearTimeout(saveNoteTimer);
+  saveNoteTimer = setTimeout(() => {
+    el.textContent = "salvo local";
+    el.classList.remove("flash");
+  }, 1200);
+}
+
+/* ---------- export / import ---------- */
+
+function csvCell(v) {
+  return '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"';
+}
+
+function pendingNotes() {
+  return EFFECTS.filter(e => state.ratings[e.id] === "2" && !(state.notes[e.id] || "").trim()).length;
+}
+
+function exportCSV() {
+  const header = ["ID", "Efeito", "Familia", "Tipo", "Avaliacao", "Nota"];
+  const lines = [header.map(csvCell).join(",")];
+  for (const e of EFFECTS) {
+    lines.push([
+      e.id, e.nome, e.familia, e.tipo,
+      state.ratings[e.id] || "",
+      state.notes[e.id] || ""
+    ].map(csvCell).join(","));
+  }
+  const blob = new Blob(["\ufeff" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" });
+  download(blob, `minha-avaliacao-efeitos-${today()}.csv`);
+  const pending = pendingNotes();
+  toast(pending
+    ? `CSV exportado — ${pending} veredito(s) 2 sem nota.`
+    : "CSV exportado.");
+}
+
+function backupJSON() {
+  const data = {
+    version: 3,
+    exportedAt: new Date().toISOString(),
+    ratings: state.ratings,
+    notes: state.notes,
+    order: state.order
+  };
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+  download(blob, `backup-avaliacao-efeitos-${today()}.json`);
+  toast("Backup JSON exportado.");
+}
+
+async function importJSON(ev) {
+  const file = ev.target.files && ev.target.files[0];
+  if (!file) return;
+  try {
+    const text = await file.text();
+    const data = JSON.parse(text);
+    if (!data || (!data.ratings && !data.notes)) throw new Error("Formato não reconhecido");
+    if (!confirm("Substituir a avaliação atual por este backup?")) return;
+    state = normalize({
+      ...state,
+      ratings: data.ratings || {},
+      notes: data.notes || {},
+      order: Array.isArray(data.order) ? data.order : state.order
+    });
+    save();
+    renderAll();
+    closeDrawer();
+    toast("Backup importado.");
+  } catch (err) {
+    toast("Não consegui importar: " + err.message);
+  } finally {
+    ev.target.value = "";
+  }
+}
+
+function resetAll() {
+  if (!confirm("Apagar todos os vereditos e notas deste navegador e do servidor?")) return;
+  state = normalize(defaultState());
+  save();
+  renderAll();
+  closeDrawer();
+  toast("Tudo limpo.");
+}
+
+function download(blob, filename) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1500);
+}
+
+function today() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+
+/* ---------- ui helpers ---------- */
+
+function openDrawer() {
+  $("#overlay").classList.add("open");
+  $("#drawer").classList.add("open");
+  document.body.style.overflow = "hidden";
+  $("#search").focus({ preventScroll: true });
+}
+
+function closeDrawer() {
+  $("#overlay").classList.remove("open");
+  $("#drawer").classList.remove("open");
+  document.body.style.overflow = "";
+}
+
+function openHelp() {
+  $("#helpModal").classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+
+function closeHelp() {
+  $("#helpModal").classList.remove("open");
+  document.body.style.overflow = "";
+}
+
+function toast(msg) {
+  const el = $("#toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
+}
+
+function vibrate(ms) {
+  try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) { /* noop */ }
+}
+
+function esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[c]));
+}
+
+init();
+</script>
+</body>
+</html>

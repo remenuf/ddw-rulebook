@@ -85,7 +85,7 @@ O acesso a equipamentos de qualidade superior é limitado pelo prestígio e pelo
 | **5** | Relíquia | Clímax Narrativo / Durante uma aventura que resulte em Convergência |
 
 > [!warning]
-> Para mais informações de como forjar equipamentos, visite [[Talentos|Talentos de Fabricação]].
+> Para mais informações de como forjar equipamentos, visite [[Categorias de Talentos#Talentos de Fabricação (Alquimia e Forja)|Talentos de Fabricação]].
 
 ---
 

@@ -21,7 +21,15 @@ tags:
 
 > [!info] O que mudou nas regras
 > Resumo das mudanças desta edição para quem já conhece as versões anteriores. Detalhes nas notas ligadas.
->
+> 
+> ---
+> (28/11/2026)
+> - Criado um banco de efeitos para futura referência na criação de talentos: [[Índice de Efeitos]]
+> - **Alcance:** nova escala única de distância — **Toque → Curto → Médio → Longo → Extremo** — ancorada na cena, em [[Aprofundando Talentos#Alcance|Aprofundando Talentos]]. Talentos, sentidos e módulos de efeito passam a usar esses termos.
+> - **Controle mental (Selos de Controle):** Talentos de domínio — como o **Nome Verdadeiro** — agora funcionam por **catalisador + selo**. O catalisador (nome, sangue, olhar, marca) apenas permite a tentativa; o selo tem **nível e durabilidade** como um equipamento, e o alvo o quebra marcando Estresse. Veja [[Aprofundando Talentos]].
+> - **Vampiro:** a raça está pronta — **16 talentos** filtrados por casta, com mecânica completa e agora em cards colapsáveis. Veja [[Vampiro]].
+> 
+> ---
 > - **Defesa (Guarda):** a proteção ativa agora é a **Guarda** — postura mantida com PA comprometido que defende contra **todos** os ataques. Sem Guarda, sobra só a defesa passiva da Causalidade. Veja [[Combate]].
 > - **Nocaute, morte e descanso:** o nocaute deixa a personagem **indefesa**; a morte só ocorre por **Golpe de Misericórdia** ou narrativa, com a **Última Resistência** como válvula de justiça. Novos **Descansos** (Curto/Longo) e o **Tom da Mesa** (Heroico/Sombrio/Brutal). Veja [[Combate]].
 > - **Equipamentos:** itens agora sofrem **desgaste** ao sustentar ações seguradas. Veja [[Equipamentos]].
@@ -57,5 +65,8 @@ tags:
 
 ## Meta
 
-- [[decisions|Development Decisions]]
+- [[Índice de Efeitos]] — o catálogo, as convenções e o método de manutenção da biblioteca.
+- `meta/efeitos/` — as notas de módulo, uma por efeito (`E01`, `E02`…), com as variantes dentro do módulo pai.
+- [[Criando Raças]] — como escrever as notas de raça e seus talentos.
+- [[decisions|Decisões de Design]]
 - [[TODO]]

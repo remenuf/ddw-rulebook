@@ -83,11 +83,75 @@ Se o autor libertar a ação ou for nocauteado, a maldição cessa e a caixa de 
 
 Os efeitos possíveis de Maldições são similares aos Reforços, porém de cunho inverso.
 
+### **Selos de Controle**
+
+Talentos de controle mental — dominar, comandar, possuir — marcam o alvo com um selo através de um **catalisador**.
+
+**O catalisador** é a condição sem a qual o Talento não existe: o nome verdadeiro, o sangue, um objeto pessoal, o olhar, uma marca desenhada. Ele **permite tentar** o controle — e define onde o selo alcança.
+
+**Exemplos de Catalisador:**
+- Nome verdadeiro;
+- Sangue, cabelo, objeto pessoal;
+- Efeito visual ou sonoro;
+- Armadilhas mágicas;
+
+> [!note]
+> Catalisadores mais difíceis de se obter podem dar vantagens ao *caster* na ação de aplicação.
+
+**O catalisador define o teto.** Quanto mais barato de obter, menos Causalidade alheia ele alcança:
+
+| Catalisador | Alcança |
+| --- | --- |
+| **Trivial** — o olhar, um gesto, a voz | Causalidade **igual ou menor** que a sua |
+| **Difícil** — nome verdadeiro, sangue, objeto pessoal | **qualquer** Causalidade |
+
+Um olhar não dobra quem já é maior que você: a ordem não encontra onde se prender. O nome verdadeiro não tem esse teto — mas o alvo grande continua quebrando o selo no Estresse, e o preço aparece por outro lado.
+
+**Aplicar o selo** funciona como qualquer Maldição: faça uma ação segurada com **N PA** e **vença a Defesa do alvo** com a jogada de ação.
+
+`N PA + Habilidade ou Talento ≥ Defesa do alvo`
+
+| Propriedade                                            | Regra                             |
+| ------------------------------------------------------ | --------------------------------- |
+| **Nível do selo**                                      | **N PA comprometidos** (1, 2, 4 ou 8) |
+| **Durabilidade**                                       | **Nível × 2**                     |
+| **Comando simples** — "pare", "solte a arma"           | 1 ação, **2 de durabilidade**     |
+| **Comando composto** — "abra o portão"                 | 1 ação, **4 de durabilidade**     |
+| **Contra o instinto** — "não ataque", "diga a verdade" | 1 ação, **6 de durabilidade**     |
+
+Cada comando é uma ação sua e queima durabilidade em vez de PA; o alvo cumpre gastando a ação dele. Nenhum selo força nada contra a natureza profunda do alvo.
+
+O selo de comando se desfaz quando sua durabilidade chega a zero, ou o *caster* libera sua ação segurada. O alvo também pode, com uma ação livre, marcar uma caixa de **Estresse** para reduzir a durabilidade (`[1]`, `[2]`, `[3]`).
+
+Após uma cena, a durabilidade começa a cair em 1 por turno.
+
+## Alcance
+
+Alcance é a distância que uma ação, um sentido ou um talento alcança. O sistema usa **cinco faixas** ancoradas na cena — não em metros — para que a mesa não precise medir nada:
+
+| Faixa | O que alcança | Exemplo |
+| --- | --- | --- |
+| **Toque** | contato direto | agarrar, curar ao toque, marcar com a mão |
+| **Curto** | o espaço imediato | o mesmo cômodo, quem está ao seu lado, um arremesso |
+| **Médio** | a cena | o salão inteiro, a rua, o telhado em frente |
+| **Longo** | a linha do horizonte | o campo aberto, a muralha distante, o outro lado do vale |
+| **Extremo** | além do horizonte | só com talentos específicos (sentidos, teleporte, magia) |
+
+**Médio é a cena; Longo é o que está além dela**, até onde a vista alcança.
+
+> [!warning] Alcance não é visão
+> Obstáculo no caminho continua valendo: parede bloqueia, fumaça cobre, escuridão esconde. Alcançar não é o mesmo que perceber, e perceber não é o mesmo que acertar.
+
+> [!info] Alcance não é esquiva
+> Ataque que **não alcança** o alvo simplesmente não acontece — não é penalidade, é impossibilidade. Quem quiser acertar alguém fora do próprio alcance precisa de mobilidade, arma adequada ou talento.
+
+Quando a ficção não deixar claro em que faixa a ação cai, use a **faixa mais próxima** e siga a cena.
+
 ## **Efeitos de Produção e Área de Efeito**
 
 Talentos que geram matéria, energia ou elementos seguem uma escala de magnitude baseada em seu nível. Esta escala define o volume de produção e a área máxima que o efeito pode abranger de uma só vez.
 
-| Nível | Escala de Produção / Alcance | Exemplo (Fogo/Energia) | Exemplo (Criação/Artifício) |
+| Nível | Escala de Produção / Área | Exemplo (Fogo/Energia) | Exemplo (Criação/Artifício) |
 | --- | --- | --- | --- |
 | **0** | Dimensão de uma palma. | Uma vela ou fagulha. | Um prego ou uma moeda. |
 | **1** | Dimensão de uma bola de basquete. | Uma tocha ou projétil focado. | Uma adaga ou ferramenta simples. |

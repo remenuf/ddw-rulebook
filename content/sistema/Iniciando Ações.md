@@ -76,6 +76,9 @@ Os níveis de dificuldade subtraem em sua ação e seguem a seguinte tabela:
 > [!warning]
 > A *Causalidade* do alvo que você está tentando afetar também se soma ao Obstáculo, como uma espécie de defesa passiva.
 
+> [!info] Alcance
+> A distância que uma ação, um sentido ou um talento alcança tem escala própria — veja [[Aprofundando Talentos#Alcance|Aprofundando Talentos]].
+
 ## Mitigando Obstáculos
 
 ### Utilizando duas ou mais habilidades por ação

@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d1117">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Análise Cega — Banco de Efeitos DDW</title>
+<style>
+:root{
+  --bg:#0d1117;
+  --panel:#151b23;
+  --panel-2:#1b232d;
+  --panel-3:#202a36;
+  --line:#2b3745;
+  --line-soft:#222c38;
+  --text:#e9e3d6;
+  --muted:#9aa8b6;
+  --faint:#6f7d8c;
+  --gold:#d9b56b;
+  --teal:#61d2c6;
+  --good:#50c27c;
+  --warn:#e0aa4e;
+  --bad:#d96d6d;
+  --radius:16px;
+  --shadow:0 12px 40px rgba(0,0,0,.35);
+  --ui:"Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --serif:"Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --bottom: calc(72px + env(safe-area-inset-bottom));
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{
+  margin:0;
+  background:
+    radial-gradient(700px 420px at 10% -6%, rgba(97,210,198,.10), transparent 62%),
+    radial-gradient(700px 420px at 92% -10%, rgba(217,181,107,.08), transparent 62%),
+    var(--bg);
+  color:var(--text);
+  font-family:var(--ui);
+  font-size:16px;
+  line-height:1.55;
+  padding-bottom:var(--bottom);
+  overscroll-behavior-y:none;
+}
+button, input, select, textarea{font:inherit; color:inherit}
+button{cursor:pointer}
+::selection{background:rgba(217,181,107,.28)}
+
+/* top bar */
+.appbar{
+  position:sticky; top:0; z-index:50;
+  background:rgba(13,17,23,.88);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--line-soft);
+}
+.appbar-inner{
+  max-width:1040px; margin:0 auto; padding:10px 12px 8px;
+  display:flex; align-items:center; gap:10px;
+}
+.brand{display:flex; align-items:center; gap:10px; min-width:0; flex:1}
+.mark{
+  width:36px; height:36px; flex:0 0 auto; border-radius:11px;
+  display:grid; place-items:center;
+  background:linear-gradient(145deg, rgba(217,181,107,.22), rgba(97,210,198,.12));
+  border:1px solid rgba(217,181,107,.35);
+  color:var(--gold); font-family:var(--serif); font-size:18px;
+}
+.brand h1{
+  margin:0; font-family:var(--serif); font-size:16px; font-weight:600;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.brand p{margin:0; font-size:10px; color:var(--muted); letter-spacing:.35px}
+.head-right{display:flex; align-items:center; gap:7px; flex:0 0 auto}
+.sync{
+  font-size:10px; padding:4px 7px; border-radius:999px;
+  border:1px solid var(--line); color:var(--faint); background:var(--panel);
+  white-space:nowrap;
+}
+.sync.on{border-color:rgba(97,210,198,.35); color:var(--teal)}
+.icon-btn{
+  width:42px; height:42px; border-radius:12px;
+  border:1px solid var(--line); background:var(--panel-2); color:var(--text);
+  font-size:18px; display:grid; place-items:center;
+}
+.icon-btn:active{background:var(--panel-3)}
+.progress-wrap{max-width:1040px; margin:0 auto; padding:0 12px 9px}
+.progress{display:flex; gap:5px}
+.progress::-webkit-scrollbar{display:none}
+.pchip{
+  flex:1 1 0; min-width:0; display:flex; align-items:center; gap:5px;
+  padding:6px 6px; border-radius:9px; background:var(--panel);
+  border:1px solid var(--line-soft); font-size:10px; color:var(--muted);
+  white-space:nowrap; overflow:hidden;
+}
+.pchip b{color:var(--text); font-weight:650; font-size:11px; font-variant-numeric:tabular-nums}
+.pchip .d{width:6px; height:6px; border-radius:50%; background:var(--faint); flex:0 0 auto}
+.pchip.done .d{background:var(--good)}
+.pchip.todo .d{background:var(--warn)}
+
+/* main */
+.screen{
+  max-width:1040px; margin:0 auto; padding:12px 12px 22px;
+  display:grid; gap:12px;
+}
+.card{
+  border:1px solid var(--line-soft); border-radius:var(--radius);
+  background:linear-gradient(180deg, rgba(24,31,40,.98), rgba(18,24,31,.98));
+  box-shadow:var(--shadow);
+}
+.effect-card{padding:16px 15px 8px; overflow:hidden}
+.effect-top{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:5px}
+.eid{
+  color:var(--gold); font-size:11px; letter-spacing:1.4px;
+  font-variant-numeric:tabular-nums; flex:0 0 auto;
+}
+.tags{display:flex; gap:5px; flex-wrap:wrap; justify-content:flex-end; min-width:0}
+.tag{
+  font-size:9.5px; padding:3px 7px; border-radius:999px;
+  border:1px solid var(--line); color:var(--muted);
+  background:rgba(255,255,255,.02); white-space:nowrap; flex:0 0 auto;
+}
+.tag.gold{border-color:rgba(217,181,107,.35); color:#e3c98e}
+.tag.teal{border-color:rgba(97,210,198,.32); color:#9fe4dc}
+.effect-card h1{
+  margin:0 0 9px; font-family:var(--serif); font-weight:600;
+  font-size:24px; line-height:1.18; letter-spacing:.1px;
+}
+.pills{display:flex; gap:5px; flex-wrap:wrap; margin-bottom:7px}
+.pill{
+  font-size:10.5px; padding:4px 8px; border-radius:8px;
+  background:rgba(255,255,255,.035); border:1px solid var(--line-soft);
+  color:var(--muted);
+}
+.fold{border-top:1px solid var(--line-soft)}
+.fold summary{
+  list-style:none; min-height:46px; display:flex; align-items:center; justify-content:space-between;
+  gap:10px; cursor:pointer; color:var(--muted);
+  font-size:10.5px; font-weight:600; letter-spacing:.85px; text-transform:uppercase;
+}
+.fold summary::-webkit-details-marker{display:none}
+.fold summary::after{content:"+"; color:var(--faint); font-size:17px; font-weight:400; line-height:1}
+.fold[open] summary::after{content:"−"}
+.fold .body{padding:0 0 13px; color:#d8d2c5; font-size:14px; line-height:1.65; white-space:pre-wrap}
+.fold.highlight summary{color:var(--gold)}
+.fold.highlight .body{font-size:14.5px; color:#eee6d7}
+.kv{display:grid; grid-template-columns:1fr 1fr; gap:8px; padding:0 0 13px; margin:0}
+.kv div{min-width:0; padding:8px 9px; border-radius:10px; background:rgba(255,255,255,.025); border:1px solid var(--line-soft)}
+.kv dt{font-size:9px; text-transform:uppercase; letter-spacing:.65px; color:var(--faint); margin-bottom:1px}
+.kv dd{margin:0; font-size:12px; color:var(--text); line-height:1.4}
+
+/* review */
+.review-card{padding:14px 14px 13px; border-color:rgba(97,210,198,.2)}
+.review-top{display:flex; align-items:flex-start; justify-content:space-between; gap:10px; margin-bottom:9px}
+.eyebrow{font-size:9.5px; text-transform:uppercase; letter-spacing:1px; color:var(--teal); font-weight:650}
+.lens-title{font-family:var(--serif); font-size:18px; line-height:1.2; margin-top:1px}
+.lens-dots{display:flex; gap:4px; padding-top:5px}
+.lens-dots .d{width:7px; height:7px; border-radius:50%; background:#384453}
+.lens-dots .d.r1{background:var(--good)} .lens-dots .d.r2{background:var(--warn)} .lens-dots .d.r3{background:var(--bad)}
+.lens-row{display:grid; grid-template-columns:repeat(4,1fr); gap:5px; margin-bottom:10px}
+.lens-btn{
+  min-height:44px; border:1px solid var(--line); background:var(--panel);
+  color:var(--muted); border-radius:10px; font-size:10.5px; font-weight:600;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
+  padding:4px 2px;
+}
+.lens-btn .dot{width:6px; height:6px; border-radius:50%; background:#384453}
+.lens-btn .dot.r1{background:var(--good)} .lens-btn .dot.r2{background:var(--warn)} .lens-btn .dot.r3{background:var(--bad)}
+.lens-btn.active{border-color:rgba(97,210,198,.6); background:rgba(97,210,198,.1); color:#c9f2ee}
+.con-summary{
+  display:none; gap:6px; flex-wrap:wrap; margin-bottom:10px;
+  padding:8px 9px; border-radius:10px; border:1px dashed var(--line);
+  color:var(--muted); font-size:11px; background:rgba(255,255,255,.015);
+}
+.con-summary.show{display:flex}
+.con-summary b{color:var(--text)}
+.verdict-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-bottom:11px}
+.verdict{
+  min-height:82px; border:1px solid var(--line); background:var(--panel);
+  color:var(--text); border-radius:12px; padding:8px 6px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px;
+  transition:border-color .15s, background .15s, transform .1s;
+}
+.verdict:active{transform:scale(.98)}
+.verdict .num{font-family:var(--serif); font-size:24px; line-height:1}
+.verdict .lbl{font-size:12px; font-weight:650; line-height:1.2}
+.verdict .sub{font-size:9px; color:var(--faint); line-height:1.2; text-align:center}
+.verdict[data-v="1"] .num{color:var(--good)}
+.verdict[data-v="2"] .num{color:var(--warn)}
+.verdict[data-v="3"] .num{color:var(--bad)}
+.verdict[data-v="1"].active{border-color:rgba(80,194,124,.7); background:rgba(80,194,124,.12)}
+.verdict[data-v="2"].active{border-color:rgba(224,170,78,.7); background:rgba(224,170,78,.12)}
+.verdict[data-v="3"].active{border-color:rgba(217,109,109,.7); background:rgba(217,109,109,.12)}
+.note-label{display:flex; align-items:baseline; justify-content:space-between; gap:8px; font-size:10.5px; color:var(--muted); margin-bottom:5px; text-transform:uppercase; letter-spacing:.5px}
+.note-label span{color:var(--faint); font-size:9.5px; text-transform:none; letter-spacing:0}
+.note-label span.req{color:var(--warn); font-weight:650}
+textarea{
+  width:100%; resize:vertical; min-height:86px;
+  padding:10px 11px; border-radius:11px;
+  border:1px solid var(--line); background:var(--bg); color:var(--text);
+  outline:none; font-size:16px; line-height:1.5;
+}
+textarea:focus{border-color:rgba(97,210,198,.5)}
+.review-foot{display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:6px}
+.save-note{font-size:10px; color:var(--faint)}
+.save-note.flash{color:var(--teal)}
+.linkbtn{
+  border:0; background:none; color:var(--faint); font-size:10.5px;
+  padding:6px 0; text-decoration:underline; text-underline-offset:2px;
+}
+
+/* bottom nav */
+.bottom{
+  position:fixed; left:0; right:0; bottom:0; z-index:60;
+  background:rgba(13,17,23,.9);
+  backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
+  border-top:1px solid var(--line-soft);
+  padding:7px 10px calc(7px + env(safe-area-inset-bottom));
+}
+.bottom-inner{max-width:1040px; margin:0 auto; display:grid; grid-template-columns:1fr 1fr 1fr 1fr; gap:6px}
+.navbtn{
+  min-height:50px; border:1px solid var(--line); background:var(--panel-2);
+  color:var(--text); border-radius:12px; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; gap:1px; padding:4px;
+}
+.navbtn:active{background:var(--panel-3)}
+.navbtn span{font-size:17px; line-height:1}
+.navbtn small{font-size:9.5px; color:var(--muted)}
+.navbtn.primary{border-color:rgba(217,181,107,.45); background:rgba(217,181,107,.1)}
+
+/* drawer */
+.overlay{
+  position:fixed; inset:0; z-index:70; background:rgba(4,7,11,.62);
+  opacity:0; pointer-events:none; transition:opacity .22s;
+}
+.overlay.open{opacity:1; pointer-events:auto}
+.drawer{
+  position:fixed; top:0; right:0; bottom:0; z-index:71;
+  width:min(92vw, 410px); background:#121820;
+  border-left:1px solid var(--line);
+  transform:translateX(102%); transition:transform .24s ease;
+  display:flex; flex-direction:column;
+  padding:12px 12px calc(12px + env(safe-area-inset-bottom));
+}
+.drawer.open{transform:translateX(0)}
+.drawer-head{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px}
+.drawer-head h2{font-family:var(--serif); font-size:19px; margin:0; font-weight:600}
+.filters{display:flex; flex-direction:column; gap:7px}
+.search{
+  width:100%; padding:10px 11px; border-radius:11px;
+  border:1px solid var(--line); background:var(--bg); color:var(--text);
+  outline:none; font-size:16px;
+}
+.search:focus{border-color:rgba(217,181,107,.55)}
+.select-row{display:grid; grid-template-columns:1fr 1fr; gap:6px}
+.select{
+  width:100%; padding:9px 8px; border-radius:10px;
+  border:1px solid var(--line); background:var(--bg); color:var(--text);
+  outline:none; font-size:16px;
+}
+.check{display:flex; align-items:center; gap:8px; min-height:34px; color:var(--muted); font-size:12px; user-select:none}
+.check input{width:18px; height:18px; accent-color:var(--gold)}
+.dist{display:none; padding:9px; border-radius:10px; border:1px solid var(--line-soft); background:rgba(0,0,0,.16)}
+.dist.show{display:block}
+.dist-row{display:grid; grid-template-columns:76px 1fr 28px; gap:7px; align-items:center; font-size:10px; color:var(--muted); margin:5px 0}
+.bar{height:6px; border-radius:4px; background:#2a3542; overflow:hidden; display:flex}
+.bar i{display:block; height:100%}
+.bar .b1{background:var(--good)} .bar .b2{background:var(--warn)} .bar .b3{background:var(--bad)}
+.list-head{
+  display:flex; align-items:center; justify-content:space-between;
+  padding:9px 2px 6px; margin-top:4px; border-bottom:1px solid var(--line-soft);
+  color:var(--muted); font-size:9.5px; letter-spacing:.8px; text-transform:uppercase;
+}
+.list{flex:1; overflow-y:auto; overflow-x:hidden; display:flex; flex-direction:column; gap:4px; padding:6px 1px 10px; overscroll-behavior:contain}
+.list::-webkit-scrollbar{width:7px}
+.list::-webkit-scrollbar-thumb{background:#2a3542; border-radius:8px}
+.item{
+  width:100%; text-align:left; border:1px solid transparent; background:transparent;
+  color:var(--text); border-radius:11px; padding:9px 8px;
+  display:grid; grid-template-columns:auto 1fr auto; gap:7px; align-items:center;
+  min-height:48px;
+}
+.item:active{background:rgba(255,255,255,.04)}
+.item.active{background:rgba(217,181,107,.09); border-color:rgba(217,181,107,.32)}
+.item-id{font-size:9.5px; color:var(--gold); font-variant-numeric:tabular-nums; letter-spacing:.3px}
+.item-body{min-width:0; display:flex; flex-direction:column; gap:0; line-height:1.25}
+.item-name{display:block; font-size:12px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.item-fam{display:block; font-size:9.5px; color:var(--faint); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.dots{display:flex; gap:3px}
+.dots .d{width:5.5px; height:5.5px; border-radius:50%; background:#384453}
+.dots .d.r1{background:var(--good)} .dots .d.r2{background:var(--warn)} .dots .d.r3{background:var(--bad)}
+.drawer-actions{display:grid; grid-template-columns:1fr 1fr; gap:6px; padding-top:9px; border-top:1px solid var(--line-soft)}
+.btn{
+  border:1px solid var(--line); background:var(--panel-2); color:var(--text);
+  padding:10px 11px; border-radius:11px; font-size:12px; min-height:44px;
+  display:inline-flex; align-items:center; justify-content:center; gap:5px;
+}
+.btn:active{background:var(--panel-3)}
+.btn.primary{border-color:rgba(217,181,107,.5); background:rgba(217,181,107,.12); color:#f3dfb4}
+.btn.danger{color:#e6a1a1}
+.filebtn{position:relative; overflow:hidden}
+.filebtn input{position:absolute; inset:0; opacity:0; cursor:pointer}
+
+/* modal / toast */
+.modal{
+  position:fixed; inset:0; z-index:80; display:none; align-items:flex-end; justify-content:center;
+  background:rgba(4,7,11,.68); backdrop-filter:blur(5px);
+}
+.modal.open{display:flex}
+.modal-card{
+  width:100%; max-width:640px; max-height:88vh; overflow:auto;
+  padding:18px 17px calc(18px + env(safe-area-inset-bottom));
+  border-radius:18px 18px 0 0; border:1px solid var(--line);
+  background:var(--panel); box-shadow:0 -18px 60px rgba(0,0,0,.5);
+}
+.modal-card h2{font-family:var(--serif); margin:0 0 5px; font-size:22px}
+.modal-card h3{margin:15px 0 4px; font-size:10px; text-transform:uppercase; letter-spacing:.8px; color:var(--teal)}
+.modal-card p, .modal-card li{color:#cfc9bd; font-size:13px}
+.modal-card ul{padding-left:18px; margin:4px 0}
+.modal-card a{color:var(--teal); text-underline-offset:2px}
+.modal-card kbd{display:inline-block; padding:1px 5px; border-radius:4px; border:1px solid var(--line); background:var(--bg); font-size:10px}
+.modal-close{margin-top:15px}
+.modal-close .btn{width:100%}
+.toast{
+  position:fixed; left:50%; bottom:calc(84px + env(safe-area-inset-bottom)); transform:translate(-50%, 12px);
+  z-index:90; padding:9px 13px; border-radius:10px; max-width:88vw;
+  background:#1d2732; border:1px solid var(--line); color:var(--text);
+  font-size:12px; box-shadow:var(--shadow); opacity:0; pointer-events:none;
+  transition:opacity .2s, transform .2s; text-align:center;
+}
+.toast.show{opacity:1; transform:translate(-50%,0)}
+.empty{padding:24px 8px; text-align:center; color:var(--faint); font-size:12px}
+
+@media(min-width:980px){
+  .screen{grid-template-columns:minmax(0,1fr) 400px; align-items:start; padding:18px; gap:16px}
+  .review-card{position:sticky; top:96px}
+  .effect-card h1{font-size:28px}
+  .modal{align-items:center}
+  .modal-card{border-radius:18px; padding:22px 24px}
+  .bottom-inner{grid-template-columns:1fr 1fr 1fr 1fr}
+}
+@media(max-width:360px){
+  .verdict .sub{display:none}
+  .lens-btn{font-size:9.5px}
+  .effect-card h1{font-size:21px}
+}
+@media(prefers-reduced-motion:reduce){
+  *{transition:none !important; scroll-behavior:auto !important}
+}
+</style>
+</head>
+<body>
+
+<header class="appbar">
+  <div class="appbar-inner">
+    <div class="brand">
+      <div class="mark">D</div>
+      <div>
+        <h1>Análise Cega</h1>
+        <p>Banco de Efeitos · DDW 2ª Edição</p>
+      </div>
+    </div>
+    <div class="head-right">
+      <span class="sync" id="syncBadge">local</span>
+      <button class="icon-btn" id="btnHelp" aria-label="Ajuda">?</button>
+      <button class="icon-btn" id="btnMenu" aria-label="Abrir lista">☰</button>
+    </div>
+  </div>
+  <div class="progress-wrap"><div class="progress" id="progress"></div></div>
+</header>
+
+<main class="screen" id="screen">
+  <section class="card effect-card" aria-labelledby="eName">
+    <div class="effect-top">
+      <span class="eid" id="eId">E01</span>
+      <div class="tags" id="eTags"></div>
+    </div>
+    <h1 id="eName">—</h1>
+    <div class="pills" id="ePills"></div>
+
+    <details class="fold highlight" open>
+      <summary>Mecânica base</summary>
+      <div class="body" id="eMecanica"></div>
+    </details>
+
+    <details class="fold">
+      <summary>Ficha rápida</summary>
+      <dl class="kv">
+        <div><dt>Família</dt><dd id="eFamilia"></dd></div>
+        <div><dt>Tipo</dt><dd id="eTipo"></dd></div>
+        <div><dt>Gatilho</dt><dd id="eGatilho"></dd></div>
+        <div><dt>Alvo / escala</dt><dd id="eAlvo"></dd></div>
+        <div><dt>Custo base</dt><dd id="eCusto"></dd></div>
+        <div><dt>Duração</dt><dd id="eDuracao"></dd></div>
+        <div style="grid-column:1 / -1"><dt>Categorias compatíveis</dt><dd id="eCategorias"></dd></div>
+      </dl>
+    </details>
+
+    <details class="fold">
+      <summary>Variáveis de nível</summary>
+      <div class="body" id="eEscala"></div>
+    </details>
+
+    <details class="fold">
+      <summary>Sinergias e conflitos</summary>
+      <div class="body" id="eSinergias"></div>
+    </details>
+
+    <details class="fold">
+      <summary>Exemplo de talento</summary>
+      <div class="body" id="eExemplo"></div>
+    </details>
+  </section>
+
+  <section class="card review-card" aria-label="Seu veredito">
+    <div class="review-top">
+      <div>
+        <div class="eyebrow">Seu veredito</div>
+        <div class="lens-title">Um veredito por efeito</div>
+      </div>
+    </div>
+
+    <div class="verdict-grid" id="verdictGrid">
+      <button class="verdict" data-v="1" type="button"><span class="num">1</span><span class="lbl">Bom</span><span class="sub">sem mudanças</span></button>
+      <button class="verdict" data-v="2" type="button"><span class="num">2</span><span class="lbl">Ajustar</span><span class="sub">viável com mudança</span></button>
+      <button class="verdict" data-v="3" type="button"><span class="num">3</span><span class="lbl">Descartar</span><span class="sub">não vale salvar</span></button>
+    </div>
+
+    <label class="note-label" for="note">Nota / justificativa <span id="noteHint"></span></label>
+    <textarea id="note" rows="4" placeholder="O que muda, ou por que descartar…"></textarea>
+    <div class="review-foot">
+      <span class="save-note" id="saveNote">salvo</span>
+      <button class="linkbtn" id="btnClearNote" type="button">limpar nota</button>
+    </div>
+  </section>
+</main>
+
+<nav class="bottom" aria-label="Navegação">
+  <div class="bottom-inner">
+    <button class="navbtn" id="btnPrev" type="button"><span>←</span><small>Anterior</small></button>
+    <button class="navbtn" id="btnList" type="button"><span>☰</span><small>Lista</small></button>
+    <button class="navbtn" id="btnUnrated" type="button"><span>◌</span><small>Pendente</small></button>
+    <button class="navbtn primary" id="btnNext" type="button"><span>→</span><small>Próximo</small></button>
+  </div>
+</nav>
+
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="Lista de efeitos">
+  <div class="drawer-head">
+    <h2>Efeitos</h2>
+    <button class="icon-btn" id="btnCloseDrawer" aria-label="Fechar lista">✕</button>
+  </div>
+  <div class="filters">
+    <input class="search" id="search" type="search" placeholder="Buscar ID, nome, família…" autocomplete="off">
+    <div class="select-row">
+      <select class="select" id="familyFilter" aria-label="Filtrar por família"></select>
+      <select class="select" id="statusFilter" aria-label="Filtrar por status">
+        <option value="all">Todos</option>
+        <option value="unrated">Sem veredito</option>
+        <option value="incomplete">Ajustar sem nota</option>
+        <option value="1">Veredito 1</option>
+        <option value="2">Veredito 2</option>
+        <option value="3">Veredito 3</option>
+      </select>
+    </div>
+    <label class="check"><input type="checkbox" id="showDist"> Mostrar distribuição</label>
+    <div class="dist" id="dist"></div>
+  </div>
+  <div class="list-head"><span>Lista</span><span id="listCount">—</span></div>
+  <div class="list" id="list" role="listbox" aria-label="Efeitos"></div>
+  <div class="drawer-actions">
+    <button class="btn primary" id="btnExport" type="button">Exportar CSV</button>
+    <button class="btn" id="btnBackup" type="button">Backup JSON</button>
+    <label class="btn filebtn">Importar<input type="file" id="importFile" accept=".json,application/json"></label>
+    <button class="btn danger" id="btnReset" type="button">Resetar</button>
+  </div>
+</aside>
+
+<div class="modal" id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+  <div class="modal-card">
+    <h2 id="helpTitle">Como usar</h2>
+    <p>Esta ferramenta contém <b>apenas o catálogo original</b> de efeitos. Nenhuma avaliação, nota ou conclusão externa foi embutida. O objetivo é julgar cada módulo sem âncora.</p>
+
+    <h3>Fluxo</h3>
+    <ul>
+      <li>Leia a <b>Mecânica base</b> e as <b>Variáveis de nível</b> antes do nome ou do exemplo.</li>
+      <li>Dê <b>um único veredito</b> por efeito, do seu ponto de vista. Não há lentes separadas.</li>
+      <li>Use a nota para escrever a mudança mínima (caso 2) ou o motivo do descarte (caso 3).</li>
+    </ul>
+
+    <h3>Vereditos</h3>
+    <ul>
+      <li><b>1 — Bom:</b> funciona como está.</li>
+      <li><b>2 — Ajustar:</b> tem valor, mas precisa de limite, custo, gatilho, duração ou redação diferente. <b>Exige nota.</b></li>
+      <li><b>3 — Descartar:</b> não vale salvar com ajuste pequeno, ou viola um pilar sem preço narrativo.</li>
+    </ul>
+
+    <h3>Salvamento</h3>
+    <p>Com o servidor ligado, o estado é salvo em <code>estado.json</code> na máquina que hospeda. Sem servidor, cai no <code>localStorage</code> do navegador. Use <b>Backup JSON</b> para levar seus dados de um aparelho a outro.</p>
+    <p id="csvInfo" hidden>No computador que hospeda, o CSV é reescrito a cada mudança em <code></code>.</p>
+    <p id="jsonInfo" hidden>Versão JSON para scripts: <a href="/api/export.json" download>baixar avaliacao-efeitos.json</a>.</p>
+    <p>O botão <b>Exportar CSV</b> baixa uma cópia no próprio celular; o arquivo do computador é atualizado sozinho a cada veredito.</p>
+
+    <h3>Atalhos (teclado)</h3>
+    <p><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> dão o veredito · <kbd>←</kbd> <kbd>→</kbd> navegam.</p>
+
+    <div class="modal-close"><button class="btn primary" id="btnCloseHelp" type="button">Entendi</button></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>

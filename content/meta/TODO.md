@@ -27,7 +27,15 @@ Task list for the DDW review/rewrite. Keep in sync with the session todo list.
 - [x] Fix lore contradiction: replace removed deity Rihla in the combat example with a canon deity (Maisha)
 - [x] Restructure the vault: hub/MOC (`DDW.md`), YAML frontmatter on all notes, wikilinks between notes, and `Índice de Raças.md`
 - [x] Design the questing system: `sistema/Aventuras.md` (Grau/Barra de progresso/Relógio, crafting rewards, and the Saga's 7 Atos); removed the min-post requirement from progression
+- [x] Consolidate the twin effect modules from the vampire round: E102 → variant inside E80 and E107 → variant inside E51, with the IDs back to **Fundido**; E106 kept as its own meta-rule (different family).
 
 ## Pending
 
-- [ ] Draft missing content: optional dice rule, character sheet template, worked play example, economy, and remaining races
+- [ ] Draft missing content: optional dice rule, character sheet template, worked play example, and remaining races
+- [ ] Give every race a **racial talent pool** like the vampire's (16 single-effect talents, caste-filtered, mechanics written in the note). `racas/Vampiro.md` is done; the next race note needs the same treatment.
+- [ ] Keep racial **attribute modifiers** retired: races grant abilities and talents at +0, never attribute points at creation.
+- [ ] Turn `meta/Criando Raças.md` into a **skill** (once the guide settles), so writing the next race note follows the checklist instead of re-deriving it.
+- [ ] Especificar melhor como obter materiais de crafting através do sistema de aventuras.
+- [ ] Checar no sistema se tem alguma regra especificando não poder compor tipos de ações diferentes da mesma ação, por exemplo juntar um talento de ataque com um talento de debuff nos mesmos PA's pra gerar um ataque que dá dano e debuff. Ou talvez analizar uma forma de regularizar esse tipo de ação composta, talvez pagando estresse ou algo do tipo.
+- [ ] Definir a política de **defeitos de raça**: se ativar um defeito dá algum benefício ou só atrapalha, e se o vampiro ganha um defeito de **fome/sangue** (hoje é só ficção, sem mecânica).
+- [ ] Especificar melhor que é possível utilizar o fator narrativo de talentos sem suas partes mecânicas, por exemplo utilizar a telecinese do vampiro para atacar com um equipamento sem ser feito pelo talento.

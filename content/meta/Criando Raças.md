@@ -1,0 +1,166 @@
+---
+title: Criando Raças
+aliases:
+  - Como Criar Raças
+  - Guia de Raças
+  - Nota de Raça
+type: meta
+status: ativo
+tags:
+  - ddw
+  - meta
+  - guia
+---
+
+# Criando Raças
+
+> [!warning] Nota interna
+> Este é o **manual de escrita** das notas de raça. O jogador nunca lê esta nota: ele lê a nota da raça, que deve conter **só regra jogável**. Justificativa de design fica em [[decisions|Decisões de Design]]; chassi de efeito fica em `meta/efeitos/`.
+
+## Princípios
+
+- **A nota da raça é regra, não bastidor.** Nada de explicar por que a regra existe, nem de lembrar o autor de como escrever. Se a informação não serve para jogar, ela não entra.
+- **Tudo que o jogador precisa está na nota.** Custo, jogada, alvo, duração, limites e contras de cada talento são escritos por extenso. A nota não pode depender de `meta/`.
+- **Raça é identidade, não pacote de poder.** Ela dá capacidades e uma fraqueza clara, não um bônus numérico genérico.
+- **Ficção primeiro.** Cada raça tem uma frase de abertura, um parágrafo de lore e, se houver, as linhagens. O tom é o do mundo, não o do manual.
+- **Vocabulário do sistema.** **PA comprometido**, **ação segurada**, **Estresse**, **Defesa**, **Nível**. Não invente sinônimo para termo que a ficha já usa.
+
+## Anatomia da nota
+
+Na ordem, com `##` para as seções e `###` para os talentos:
+
+1. **Abertura** — citação ou gancho, seguido de um parágrafo de lore.
+2. **Linhagens** — subdivisões internas da raça (castas, clãs, origens), em lista.
+3. **Habilidades** — tabela das habilidades raciais, por linhagem.
+4. **Dificuldade** — a fraqueza da raça, em callout `[!warning]`.
+5. **Talentos** — o pool racial, com a tabela de escolha e um `###` por talento.
+6. **Notas relacionadas** — links de lore e do hub.
+
+## O que a raça concede
+
+| Concede | Regra |
+| --- | --- |
+| **Habilidades raciais** | Gratuitas, começam em **+0** e não gastam os pontos de criação nem contam no limite de 6 habilidades iniciais. |
+| **Talentos raciais** | Pré-montados, **opcionais**, escolhidos na criação (até 3). Nível = nível da Habilidade Base. |
+| **Dificuldade** | Uma fraqueza permanente e incondicional, que a ficção e a mecânica cobram sempre. |
+
+> [!warning] O que a raça não concede
+> **Pontos de Atributo.** A especialização inicial vem só dos formatos de distribuição (`1/0/0/0`, `1/1/0/-1`, `2/0/0/-1`) — ver [[Atributos e Habilidades]]. Raça não mexe em Atributo na criação.
+
+## Escrevendo os Talentos Raciais
+
+Cada talento é um bloco com quatro partes, nesta ordem: **Habilidades Base**, **Efeito**, **Mecânica** e a tabela de **Potência**.
+
+### Habilidades Base
+
+Toda linhagem que pode escolher o talento precisa ter a habilidade que o habilita. Se a habilidade é exclusiva de uma casta, o talento é exclusivo dela — o pool é filtrado, não universal.
+
+### Efeito e Mecânica
+
+- **Efeito:** uma frase. É o que o talento faz, e nada mais.
+- **Mecânica:** a regra completa — quanto custa (ação, PA, Estresse), o que se rola, contra o que se rola, quem é o alvo, quanto dura, o que encerra o efeito.
+- **Contras:** o que o talento **não** faz. Vento, sol, metal, testemunhas, velocidade — o contra é o que dá sabor e evita discussão na mesa.
+- **Efeito é fantasia; Mecânica é aplicação.** O Efeito descreve o poder pelo que ele **é** na ficção ("você move o cenário com a mente"), não pelo que ele faz mecanicamente ("forja uma arma"). A arma, a maldição, o bônus são **como** a mecânica entrega a fantasia. E a frase de efeito **não explica a consequência**: "e o mundo físico deixa de alcançar você" já é mecânica. Diga o que acontece na cena e pare.
+- **Corte o que o efeito já diz.** Se a mecânica já implica que o alvo não escapa, não escreva "isso não é fuga"; se a tabela já mostra o Nível, não repita no texto. E se a primeira frase já traz a condição ("seu golpe mata..."), não escreva um segundo parágrafo listando "só por sua mão, só essa caixa, só uma vez" — é a mesma frase dita três vezes. Texto curto é regra clara.
+- **O efeito também é ficção.** Quando o poder tem uso óbvio fora da mecânica (parar um projétil, segurar uma porta), diga numa nota que ele pode compor uma ação normal **sem bônus** — mesma jogada, mesmo custo. O talento muda *como* a ação acontece, não *quanto* ela vale.
+- **Sem travessão de enfeite.** O travessão serve para um aparte por parágrafo, não para toda frase. Se a frase pede dois, corte um: use ponto, vírgula ou dois-pontos. E não diga a mesma coisa duas vezes na mesma frase ("o corpo impuro não repõe partes perdidas: membro arrancado continua arrancado").
+- **Talento se escreve em prosa, não em checklist.** A mecânica de um talento é um parágrafo (no máximo dois), não uma lista de bullets. Bullet só para **opções reais** — formas de um talento, categorias, linhagens —, nunca para fatiar a regra em "custo / alvo / limite". Se você sentiu vontade de usar bullet, é sinal de que a mecânica está se decompondo em duas regras.
+- **A ação segurada é uma só.** Escreva "segure **1 ação** e comprometa **N PA**" e faça a jogada **dessa** ação. "Gaste 1 ação para aplicar e depois faça uma jogada de ação" lê como duas ações — e o jogador vai cobrar duas.
+- **Custo com degraus vira tabela.** Três ou mais faixas de custo (comando simples / composto / contra o instinto) entram em tabela, não em prosa.
+- **Duração é a ação segurada, não um contador.** Enquanto você segurar, dura; soltar encerra. Não cobre **+1 PA por turno** nem "turnos máximos por Nível": manter não gasta ação nem PA novo, e o preço já está no custo inicial. Duração por Nível é aluguel disfarçado de escada.
+
+### Escalas
+
+- **Alcance canônico:** **Toque → Curto → Médio → Longo → Extremo**, definido em [[Aprofundando Talentos#Alcance|Aprofundando Talentos]]. **Médio é a cena; Longo é o horizonte.** Não invente metros.
+- **Sem quilos.** Não escreva "até 10 kg" nem "até 500 kg". Use metas narrativas: o que uma pessoa ergue, o que uma equipe ou carroça move, o que só uma máquina de guerra move.
+- **Área é comprada, não é degrau.** O sistema já cobra área com **1 caixa de Estresse** ([[Combate#Ataques em Área|Ataques em Área]]). Um talento racial não ganha área de graça no Nv 5: se a área for o ponto, ela é paga como qualquer ataque em área.
+
+### A escada de potência
+**Um talento, um efeito.** O nível nunca acrescenta uma capacidade nova: ele aumenta a **potência** da mesma capacidade.
+
+| Pode escalar | Não pode escalar |
+| --- | --- |
+| Alcance, distância | Ganhar uma regra que o talento não tinha |
+| Duração, número de turnos | Trocar de tipo de efeito no meio da escada |
+| Escala, volume, quantidade (em metas narrativas) | Virar imunidade onde era resistência |
+| Quantidade / o que você afeta | Resolver sozinho o que a Habilidade deveria resolver |
+| Bônus numérico | Ignorar um custo que a nota estabeleceu |
+| Facilidade (Obstáculo menor) | Escalar a **penalidade** de um debuff |
+
+> [!example] Teste rápido
+> Se para o Nível 5 funcionar você precisa **explicar uma regra nova**, aquilo não é uma escada: é **outro talento**. Separe.
+
+**Debuff tem teto, não escada.** Penalidade que escala com o Nível vira stun. Use um valor fixo (ex.: **−2**) e escale **o alcance** e **o que/o quem** o talento afeta. O nível não transforma "atrapalha" em "impede".
+
+### Imunidades e resistências
+
+- **Escreva o efeito, não a explicação.** Se a imunidade vale, a mecânica diz "o efeito não acontece: sem jogada, sem caixa". O porquê fica fora da nota.
+- **Escalone pela origem da fonte, não pelo formato do debuff.** Mundana/alquímica → mágica → divina. **Maldição é formato, não fonte**: uma praga que seca o sangue pode vir de um veneno, de uma magia ou de um deus, e é a origem que decide se a imunidade cobre.
+- **Delimite o escopo.** Diga o que a imunidade cobre e o que continua normal — em especial que **dano de outra origem** segue valendo. Imunidade a veneno bloqueia o dano do veneno, não o corte da lâmina.
+- **Inato não tem "antes".** Não escreva "não limpa efeito já ativo": o corpo sempre foi assim. Essa frase só faz sentido para imunidade adquirida.
+- **Imunidade não é resistência.** Se a intenção é "resiste, mas pode vencer", use Defesa/Obstáculo e diga isso — não chame de imune.
+
+### Controle e debuffs
+
+- **Penalidade fixa, não Nível.** Ver "A escada de potência": debuff que escala vira stun.
+- **Saída custa recurso.** O alvo não pode sair só gastando **1 ação** — isso é imposto de tempo, não Maldição. A saída deve custar algo limitado: **1 caixa de Estresse** (ação livre) ou purificação. O alvo escolhe pagar, ou agir com a penalidade e manter o slot ocupado.
+- **O slot é o dente.** A maldição ocupa uma caixa de Consequência; alvo sem caixa livre cai nocauteado. É aí que o controle morde, não na penalidade.
+- **Quem prende fica exposto.** O controle cessa se o autor sofrer dano, soltar a ação ou for nocauteado. Escreva isso na mecânica.
+- **Catalisador trivial tem teto.** Se o gatilho é banal (um olhar, um toque, uma palavra), escreva na mecânica que ele não alcança **Causalidade maior que a do autor** — é o que impede o controle barato de dobrar chefes. Gatilhos caros (nome verdadeiro, sangue, objeto pessoal) compram o direito de tentar qualquer Causalidade; ver [[Aprofundando Talentos#Selos de Controle|Selos de Controle]].
+
+### Nível 0
+
+Habilidade racial começa em +0, então **todo talento racial nasce em Nível 0**. O Nv 0 pode ser de dois tipos:
+
+- **Piso narrativo:** o poder já existe na ficção, mas a mecânica tática começa no **Nv 1**. É o caso de talentos de arma/controle: a Hemocinese move o próprio sangue, a Telecinese move objetos — sem forjar arma, sem prender ninguém.
+- **Versão mínima:** o efeito já funciona mecanicamente, fraco (curar 1 ponto, ver no escuro).
+
+O que não vale é **Nv 0 vazio de ficção**: "você sente o poder" sem nada acontecer na cena.
+
+### O que fica fora da nota
+
+- Nome de módulo de efeito (`E41`, `E80`…) e qualquer link para `meta/`.
+- Justificativa, placar de revisão, comparação com a 1ª edição.
+- Instruções para quem escreve a nota.
+
+## Checklist
+
+- [ ] A nota tem abertura, linhagens (se houver), habilidades, dificuldade, talentos e notas relacionadas.
+- [ ] Nenhuma habilidade racial concede bônus de Atributo.
+- [ ] Todo talento tem Habilidades Base explícitas por linhagem e um pool filtrado por casta.
+- [ ] Todo talento tem **Efeito** de uma linha e **Mecânica** completa e autossuficiente.
+- [ ] O **Efeito** descreve a fantasia; a **Mecânica** descreve a aplicação.
+- [ ] A escada de potência não introduz regra nova em nenhum nível.
+- [ ] O Nível 0 entrega piso narrativo ou versão mínima — nunca ficção vazia.
+- [ ] O alcance usa a escala canônica; não há quilos.
+- [ ] Nenhum degrau ganha **área** de graça; área é paga com Estresse.
+- [ ] A duração é a **ação segurada** — sem +1 PA por turno e sem turnos máximos por Nível.
+- [ ] Debuff tem penalidade fixa, não escalada por Nível.
+- [ ] Controle tem saída que custa **Estresse** ou purificação, não só 1 ação.
+- [ ] Os contras estão escritos (o que o talento não faz).
+- [ ] Nenhum link para `meta/` no texto público.
+
+## Erros comuns
+
+- **Escada que troca de efeito.** Nv 1 dá PA, Nv 3 dá resistência, Nv 5 fura Guarda: são três talentos, não um.
+- **Mecânica terceirizada.** "Funciona como o efeito X" — o jogador não tem X.
+- **Talento que substitui a Habilidade.** O talento é peça de quebra-cabeça; a Habilidade é o ofício.
+- **Bônus sem preço.** Toda potência tem custo (PA, ação, Estresse, duração, contra).
+- **Nível 0 vazio de ficção.** "Você sente o poder" sem nada acontecer não é piso. Um Nv 0 narrativo (mover objetos, mover o próprio sangue) vale; um Nv 0 que não muda nada na cena, não.
+- **Debuff que escala até virar stun.** Penalidade = Nível no Nv 5 prende o alvo de vez. Fixe o valor (ex.: **−2**) e escale o alcance e o que/o quem o talento afeta.
+- **Saída de graça.** "Gasta 1 ação e sai" é imposto de tempo, não Maldição. A saída precisa custar **Estresse** ou purificação.
+- **Área como degrau.** O sistema já vende área por Estresse; não dê área no Nv 5 de graça.
+- **Duração alugada.** "+1 PA por turno" e "turnos máximos por Nível" cobram manutenção de uma ação segurada, que a regra já diz que não se reinveste. O preço é o custo inicial; a duração é o quanto você segura.
+- **Conversão com reembolso.** Estresse → PA somado a Cura, regeneração ou lifesteal é PA de graça: qualquer acerto fecha um `[1]`. Trave a caixa marcada até o fim da cena, ou não cobre só o gatilho.
+- **Número de peso.** "Até 500 kg" não é escala do sistema; use metas narrativas.
+- **Raça que dá Atributo.** Já foi removido; não reintroduza por tabela de modificadores.
+
+## Notas relacionadas
+
+- [[Talentos]] — como talentos funcionam na mesa.
+- [[Aprofundando Talentos]] — categorias de efeito, selos, cura, invocação.
+- [[Categorias de Talentos]] — o que cada tipo de talento pode fazer.
+- [[Atributos e Habilidades]] — habilidades raciais e formatos de distribuição.
+- [[Vampiro]] — nota de raça tomada como modelo.
+- [[decisions|Decisões de Design]] — o porquê de cada decisão.
+- [[index|Mapa de Conteúdo]] — hub do vault.

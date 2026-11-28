@@ -21,7 +21,7 @@ tags:
 | 1 | Humano | Placeholder | — |
 | 2 | Elfo | Placeholder | — |
 | 3 | Automato | Placeholder | — |
-| 4 | Vampiro | Em desenvolvimento | [[Vampiro]] |
+| 4 | Vampiro | Pronto | [[Vampiro]] |
 | 5 | Lycan | Placeholder | — |
 | 6 | Merfolk | Placeholder | — |
 | 7 | Undead | Placeholder | — |
@@ -31,5 +31,5 @@ tags:
 
 ## Notas relacionadas
 
-- [[Índice de Raças]]
+- [[Criando Raças]] — como uma nota de raça é escrita.
 - [[index|Mapa de Conteúdo]]
