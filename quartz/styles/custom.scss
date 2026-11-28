@@ -1,6 +1,18 @@
 @use "./variables.scss" as *;
 
 // put your custom CSS here!
+
+// Callout aninhado dentro de um callout recolhido: o tema aplica padding
+// próprio em .callout, e por estar numa @layer ele vence a regra de
+// recolhimento do Quartz (que vive em quartz-base). Sem isto, o callout
+// interno mantém ~24px de padding e deixa um filete visível embaixo do título.
+.callout.is-collapsed > .callout-content > * {
+  padding-top: 0;
+  padding-bottom: 0;
+  border-top-width: 0;
+  border-bottom-width: 0;
+}
+
 a.internal {
     background: none !important;
     background-color: transparent !important;

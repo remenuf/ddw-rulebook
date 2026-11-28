@@ -71,7 +71,9 @@ plugins:
       parseBlockReferences: true
       enableInHtmlEmbed: false
       enableYouTubeEmbed: true
+      enableTweetEmbed: true
       enableVideoEmbed: true
+      enableObsidianUri: true
       enableCheckbox: true
     order: 30
   - source: "@quartz-community/github-flavored-markdown"
@@ -273,23 +275,6 @@ plugins:
       darkMode: auto
       exportPadding: 20
     order: 50
-  - source: github:quartz-community/obsidian-flavored-markdown
-    enabled: true
-    options:
-      comments: true
-      highlight: true
-      wikilinks: true
-      callouts: true
-      mermaid: true
-      parseTags: true
-      parseBlockReferences: true
-      enableInHtmlEmbed: false
-      enableYouTubeEmbed: true
-      enableTweetEmbed: true
-      enableVideoEmbed: true
-      enableCheckbox: false
-      enableObsidianUri: true
-    order: 30
 layout:
   groups:
     toolbar:
