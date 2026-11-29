@@ -62,6 +62,8 @@ Traço copiado vale **enquanto o PA dele estiver preso**. Soltou, perdeu o corpo
 
 **Pele Roubada (Slime).** A forma exige **devorar** a criatura antes: fora de combate é tempo, em combate exige o talento Devorar. Em vez do polimorfismo do Nv 5, o slime escala o **porte** da forma copiada (humano → cavalo → gigante). O **Nv 0** copia só cor e textura: camuflagem, não disfarce.
 
+**Pele de Cordeiro (Lycan).** Não copia uma criatura: veste uma **identidade humana ou élfica fixa**, escolhida na criação, com aparência, voz e cheiro. Segura **1 ação** e compromete **1 PA**; dá **+Nível em ações sociais com a espécie da identidade**. Não é a de outra pessoa. Enquanto durar, **Mordida Amaldiçoada** não funciona; soltar a ação, cair, ser nocauteado ou usar um talento que exija a forma bestial devolve o Lycan à forma bestial. O **Nv 0** é a pele com os tells à mostra, sem bônus.
+
 ## Sinergias e conflitos
 
 - **A forma não muda a ficha.** Nada de Habilidades, Talentos ou Causalidade: o módulo reduz a personagem a **uma boa mentira** — e é exatamente esse o ponto.

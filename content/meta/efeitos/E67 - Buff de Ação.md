@@ -47,7 +47,7 @@ Gaste **1 ação** e comprometa **1 PA**. O alvo recebe uma **bolsa de Nível PA
 | 4 | 4 PA |
 | 5 | 5 PA |
 
-## Variações
+## Tipos de Ação
 
 O mesmo molde, verbos diferentes — o que muda é **só o tipo de ação**:
 
@@ -56,6 +56,10 @@ O mesmo molde, verbos diferentes — o que muda é **só o tipo de ação**:
 - **Social** — banca convencer, barganhar, intimidar: o orador que não cansa.
 - **Cura** — banca as ações de cura, inclusive o **mínimo de 1 PA** que a Cura exige.
 - **Furtividade, pilotagem, artesanato** — qualquer verbo que o sistema já saiba cobrar em PA.
+
+## Variantes
+
+**Uivo de Guerra (Lycan).** O buff é para a **matilha**: **1× por cena**, 1 ação e **1 PA por criatura** (o autor incluído), até **Nível** criaturas que ouçam. Cada uma recebe uma **bolsa de Nível PA** para **ações físicas**, no máximo **2 PA por ação**; não acumula. Aliados NPC, sem PA, recebem **+Nível de Ofensiva** no lugar da bolsa.
 
 ## Sinergias e conflitos
 

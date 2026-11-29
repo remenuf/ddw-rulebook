@@ -22,7 +22,7 @@ tags:
 | 2 | Elfo | Placeholder | — |
 | 3 | Automato | Placeholder | — |
 | 4 | Vampiro | Pronto | [[Vampiro]] |
-| 5 | Lycan | Placeholder | — |
+| 5 | Lycan | Pronto | [[Lycan]] |
 | 6 | Merfolk | Placeholder | — |
 | 7 | Undead | Placeholder | — |
 | 8 | Dragão | Placeholder | — |

@@ -54,6 +54,10 @@ tags:
 
 O Narrador arbitra se a criatura reconhece a autoridade — e o bom senso é o limite: um soldado reconhece o general; um lobo não reconhece um rei humano.
 
+## Variantes
+
+**Autoridade de Alfa (Lycan).** A "linhagem" é a **matilha**: lobos, Lycans e quem jurou servir à alcateia. O personagem recebe **+Nível** para comandar ou intimidar; para atacar o autor pela primeira vez na cena, a criatura marca **1 caixa de Estresse**; se o autor atacar primeiro, o efeito acaba. **Causalidade maior** e **alfa superior** ignoram.
+
 ## Sinergias e conflitos
 
 - **Estresse cobra em carne.** Quem insiste em te atacar soma caixas: o terceiro ataque contra a autoridade já encontra a criatura em Consequência. A hierarquia não pede licença, ela **cobra**.

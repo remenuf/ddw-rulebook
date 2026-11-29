@@ -71,7 +71,7 @@ Escolha **três** talentos dentre os disponíveis para a sua casta. Como todo Ta
 >
 > **Efeito:** sua visão não se apaga.
 >
-> **Mecânica:** passivo. Escuridão, natural ou mágica, não impõe penalidade a você, e você vê em preto e branco. Não atravessa obstáculos, fumaça densa nem ilusão.
+> **Mecânica:** passivo. Escuridão, natural ou mágica, não impõe penalidade a você, e você vê em preto e branco.
 >
 > Contra **Maldições** que atacam a visão (cegueira, escuridão imposta, ilusão), sua **Defesa** (Causalidade + Guarda) vale **+2**. Não é imunidade: encarece a cegueira, não a impede.
 

@@ -41,6 +41,10 @@ Você recebe **+Nível** para detectar mentiras, ouvir através de paredes e per
 | 4 | Através de paredes finas | +4 |
 | 5 | Um quarteirão inteiro, com foco em um ponto | +5 |
 
+## Variantes
+
+**Audição Aguçada (Lycan).** O canal é **audição**. A partir do **Nv 1**, o personagem ouve batimentos, respirações e conversas com precisão sobre-humana e recebe **+Nível** para detectar mentiras, ouvir através de paredes finas e perceber emboscadas. Pode **focar em um ponto** e ignorar o ruído de fundo, e percebe apitos e alarmes de baixa frequência. Sem tabela de alcance e sem contra de som alto.
+
 ## Sinergias e conflitos
 
 - **Sons altos causam 1 Estresse e anulam o bônus por um turno.** Um grito, uma explosão, um trovão: o sentido é potente e frágil.

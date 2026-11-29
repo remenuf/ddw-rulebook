@@ -29,11 +29,13 @@ Task list for the DDW review/rewrite. Keep in sync with the session todo list.
 - [x] Design the questing system: `sistema/Aventuras.md` (Grau/Barra de progresso/Relógio, crafting rewards, and the Saga's 7 Atos); removed the min-post requirement from progression
 - [x] Consolidate the twin effect modules from the vampire round: E102 → variant inside E80 and E107 → variant inside E51, with the IDs back to **Fundido**; E106 kept as its own meta-rule (different family).
 - [x] Write `racas/Slime.md`: 8 racial talents, three base abilities, climate drawback, and the effect variants.
+- [x] Write `racas/Lycan.md`: 8 racial talents, three base abilities, silver drawback, and the effect variants.
+- [x] Write `sistema/Ficha de Personagem.md`: the character sheet template (formatting/structure first, rules reminders linked to the source notes).
 
 ## Pending
 
-- [ ] Draft missing content: optional dice rule, character sheet template, worked play example, and remaining races
-- [ ] Give every remaining race a **racial talent pool** like the vampire's and the slime's (single-effect talents, mechanics written in the note). `racas/Vampiro.md` and `racas/Slime.md` are done; the next race note needs the same treatment.
+- [ ] Draft missing content: optional dice rule, worked play example, and remaining races
+- [ ] Give every remaining race a **racial talent pool** like the vampire's and the slime's (single-effect talents, mechanics written in the note). `racas/Vampiro.md`, `racas/Slime.md` and `racas/Lycan.md` are done; the next race note needs the same treatment.
 - [ ] Keep racial **attribute modifiers** retired: races grant abilities and talents at +0, never attribute points at creation.
 - [ ] Turn `meta/Criando Raças.md` into a **skill** (once the guide settles), so writing the next race note follows the checklist instead of re-deriving it.
 - [ ] Especificar melhor como obter materiais de crafting através do sistema de aventuras.

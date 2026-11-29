@@ -23,12 +23,17 @@ tags:
 > Resumo das mudanças desta edição para quem já conhece as versões anteriores. Detalhes nas notas ligadas.
 > 
 > ---
+> (29/11/2026)
+> - **Ficha de Personagem:** novo modelo de ficha, organizado na ordem de montagem da personagem — identidade, atributos, habilidades, talentos, recursos, equipamentos, títulos e história — com checklist de criação. Veja [[Ficha de Personagem]].
+> 
+> ---
 > (28/11/2026)
 > - Criado um banco de efeitos para futura referência na criação de talentos: [[Índice de Efeitos]]
 > - **Alcance:** nova escala única de distância — **Toque → Curto → Médio → Longo → Extremo** — ancorada na cena, em [[Aprofundando Talentos#Alcance|Aprofundando Talentos]]. Talentos, sentidos e módulos de efeito passam a usar esses termos.
 > - **Controle mental (Selos de Controle):** Talentos de domínio — como o **Nome Verdadeiro** — agora funcionam por **catalisador + selo**. O catalisador (nome, sangue, olhar, marca) apenas permite a tentativa; o selo tem **nível e durabilidade** como um equipamento, e o alvo o quebra marcando Estresse. Veja [[Aprofundando Talentos]].
 > - **Vampiro:** a raça está pronta — **16 talentos** filtrados por casta, com mecânica completa e agora em cards colapsáveis. Veja [[Vampiro]].
 > - **Slime:** nova raça jogável, com **8 talentos** raciais e a desvantagem **Fora d'Água**. Veja [[Slime]].
+> - **Lycan:** nova raça jogável, com **8 talentos** raciais e a desvantagem **Prata**. Veja [[Lycan]].
 > 
 > ---
 > - **Defesa (Guarda):** a proteção ativa agora é a **Guarda** — postura mantida com PA comprometido que defende contra **todos** os ataques. Sem Guarda, sobra só a defesa passiva da Causalidade. Veja [[Combate]].
@@ -42,6 +47,7 @@ tags:
 ## Sistema
 
 - [[Introdução]] — por onde começar.
+- [[Ficha de Personagem]] — o modelo para montar sua personagem.
 - [[Atributos e Habilidades]]
 - [[Iniciando Ações]]
 - [[Talentos]]
@@ -64,6 +70,7 @@ tags:
 - [[Índice de Raças]]
 - [[Vampiro]]
 - [[Slime]]
+- [[Lycan]]
 
 ## Meta
 

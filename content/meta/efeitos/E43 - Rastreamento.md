@@ -49,6 +49,10 @@ Você recebe **+PA comprometido** para seguir o rastro e identificar o alvo.
 
 O Nível define **até quanto** você consegue investir, não o que você vê. Um Nv 5 pode rastrear com 1 PA (rastro de agora) ou com 5 PA (rastro de uma semana atrás, com nome).
 
+## Variantes
+
+**Faro de Caçador (Lycan).** O rastro é **cheiro** e o talento é um **habilitador**: não cobra ação nem PA, e a perseguição segue as regras normais da cena. O personagem reconhece pelo cheiro **indivíduos e raças** que já encontrou e segue rastros antigos. **Chuva, odores fortes e magias de ocultamento** impõem Obstáculo, e o **acônito** empata o faro: o personagem sabe que é a planta, mas não distingue raças nem segue rastro enquanto o cheiro estiver no ar.
+
 ## Sinergias e conflitos
 
 - **Chuva, odores mascarados ou magia de ocultamento** impõem penalidade — e é o bônus do PA comprometido que a compensa.

@@ -187,6 +187,50 @@ Um talento que cria clones, sombras, servos ou corpos extras não cria **turnos 
 - **Bloqueio de clone como parte do clone.** Um clone que anula qualquer ataque é uma segunda defesa, não uma consequência de "estar em dois lugares". Separe em talento complementar ou remova.
 - **Tabela que não diz o que mede.** "Teto" sem dizer se é por turno ou total gera a pergunta errada. Nomeie a coluna.
 
+## Lições de design, formatação e estilo
+
+> [!info] O que fica desta sessão
+> O Lycan foi o teste. O que interessa para a próxima raça não é o lobo: são as decisões que se repetem. [[Lycan]] fica como exemplo; esta seção é a régua.
+
+### Design
+
+| Princípio | O que evitar | O que fazer |
+| --- | --- | --- |
+| A forma é identidade | Dar a forma central de graça | O talento que libera a forma é o centro da nota |
+| Disfarce é identidade | Rosto novo a cada cena | Uma face fixa, escolhida na criação |
+| Custo fixo, potência escalada | Custo que sobe com o Nível | 1 ação + 1 PA; o Nível muda alcance, quantidade ou bônus |
+| Sem penalidade gratuita | −1 nível "porque sim" | Se a ficção permite, o talento funciona igual |
+| Maldição tem dente e saída | Condição sem slot e sem fim | Slot + purificação/Estresse + Obstáculo que escala com o agressor |
+| Alvo é ficção | "Qualquer humanoide" por conveniência | Só o que o lore justifica |
+| Transformação de PJ é mudança de raça | "Compra talentos com pontos de progressão" | Habilidades raciais + Slots de Talento |
+| Fraqueza clara | "Não pode ser curado" sem escopo | "Caixas de prata não desmarcam na cena, não importa a fonte" |
+| Cena social sem regeneração | Bolsa ou custo de 5 PA | Bônus fixo e custo fixo |
+
+### Formatação
+
+- **Um termo por forma.** Escolha "forma bestial" e não alterne com "híbrida" e "meio-lobo".
+- **Vocabulário da ficha.** "Ações sociais", não "Carisma"; "Slots de Talento", não "pontos de progressão".
+- **Tabela mede uma coisa.** A coluna diz "PA reservado" ou "Disfarce +Nível"; não misture as duas.
+- **Card padrão.** Efeito em uma linha; Mecânica em prosa; tabela só para escala.
+- **Nv 0 com piso.** Se o talento não faz nada no Nv 0, ele não existe.
+- **Autossuficiência com link.** Regra de equipamento se linka ([[Equipamentos]]), não se repete.
+- **Três lugares, uma regra.** Nota da raça = regra publicada; variantes do banco = chassi; `decisions` = só sistema. Talento racial não se duplica no design log.
+
+### Estilo de escrita
+
+- **Ficção primeiro.** O Efeito descreve a fantasia; a Mecânica descreve a aplicação.
+- **Corte o que o sistema já diz.** Se a tabela mostra o número, o texto diz o ritmo. Se a regra está em outra nota, linkie.
+- **Contra é sabor, não pegadinha.** O jogador precisa ver o preço antes de pagar.
+- **Nome carrega significado.** "Pele de Cordeiro", "Garras de Predador", "Audição Aguçada".
+- **Lore dá lugar, não poder.** A raça precisa de um lugar no mundo; o talento não precisa de uma segunda explicação.
+- **Simplificar é design.** Se um detalhe não muda a cena, corte.
+
+> [!example] Teste rápido
+> - A regra muda a cena? Se não, é lore.
+> - O contra é previsível? Se o jogador só descobre depois, é pegadinha.
+> - A forma é a identidade? Se o talento dá a forma de graça, o conflito evapora.
+> - A tabela mede uma coisa? Se mede duas, separe.
+
 ## Notas relacionadas
 
 - [[Talentos]] — como talentos funcionam na mesa.
@@ -195,5 +239,6 @@ Um talento que cria clones, sombras, servos ou corpos extras não cria **turnos 
 - [[Atributos e Habilidades]] — habilidades raciais e formatos de distribuição.
 - [[Vampiro]] — nota de raça com castas, tomada como modelo.
 - [[Slime]] — nota de raça sem castas, tomada como modelo para raças sem linhagens.
+- [[Lycan]] — raça portada da 1ª edição; caso de estudo das lições acima.
 - [[decisions|Decisões de Design]] — o porquê de cada decisão.
 - [[index|Mapa de Conteúdo]] — hub do vault.

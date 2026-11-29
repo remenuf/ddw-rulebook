@@ -53,6 +53,8 @@ A arma funciona como **equipamento**: ela **substitui o seu PA** na ação, soma
 
 **Arma de força (Telecinese Ofensiva).** A lâmina não é mana, é **força**: ar comprimido, pedra arrancada do chão, pura pressão. Mesmo custo e mesma durabilidade (**PA × 2**), e continua impossível de desarmar — não é um objeto na mão. O que muda é o eixo: ela golpeia **à distância do nível**, desde que você veja o alvo — Nv 1–2 Nv 1/Curto, Nv 3–4 Nv 2/Médio, Nv 5 Nv 3/Longo. No **Nv 0** não há arma: o talento só move objetos simples.
 
+**Garras de Predador (Lycan).** A arma é o **corpo**: garras e presas, na forma bestial ou humana, sem ação nem PA para invocar. Funcionam como equipamento de **Nv 1** (Nv 1–2), **Nv 2** (Nv 3–4) ou **Nv 3** (Nv 5), com durabilidade e desgaste conforme [[Equipamentos]]. Não podem ser desarmadas. Quando a durabilidade zera, quebram e só voltam na **noite seguinte**. O **Nv 0** são unhas endurecidas, sem bônus.
+
 ## Sinergias e conflitos
 
 - **O preço é fôlego, não peso.** Cada ponto de durabilidade foi pago em PA preso: uma arma de 8 de durabilidade custa 4 PA do seu teto enquanto existir.

@@ -24,6 +24,7 @@ The system is inspired by *Fate*, *Chuubo’s Marvelous Wish-Granting Engine*, a
 ### Sistema (`sistema/`)
 - **`Introdução.md`**: The abstract/cover — purpose of the system and its inspirations.
 - **`Atributos e Habilidades.md`**: Causalidade, Arcanismo, Proeza Marcial, Fé, Genialidade, and player-created skills.
+- **`Ficha de Personagem.md`**: the character sheet template — identity, attributes, skills, talents, resources, gear, titles, adventure/Saga, and a creation checklist; rules reminders link back to the system notes.
 - **`Iniciando Ações.md`**: Action Points (PA), per-turn regeneration, held actions (action cost to start), obstacles, mitigation, scene definitions, and cooldown ticks/clearing.
 - **`Talentos.md`**: Types, creation, and usage of specialized abilities (combination cooldowns: 1 tick per post, cleared by time passing; Exaustão shaves by box value).
 - **`Combate.md`**: 2-action economy, Guarda (defense via committed PA), ally guard, initiative, offense, damage, stress, consequences, Nocaute, death (Golpe de Misericórdia), rest/recovery, and area attacks.
@@ -43,6 +44,7 @@ The system is inspired by *Fate*, *Chuubo’s Marvelous Wish-Granting Engine*, a
 - **`Índice de Raças.md`**: Index of the 11 playable races, with links to the race notes.
 - **`Vampiro.md`**: The Vampiro race note (Old Blood, Blue Blood, Pure Blood, Thrall, Half-Blood), including its pool of 16 caste-filtered racial talents with full mechanics written in the note.
 - **`Slime.md`**: The Slime race note (Corpo Amorfo, Núcleo Ácido, Massa Devoradora), with 8 racial talents and the **Fora d'Água** drawback.
+- **`Lycan.md`**: The Lycan race note (Duas Peles, Sentidos da Alcateia, Voz da Matilha), with 8 racial talents and the **Prata** drawback.
 
 ### Meta (`meta/`)
 - **`Índice de Efeitos.md`**: Porta de entrada da biblioteca de efeitos finais — os módulos que servem de referência para criar Talentos. Cada efeito ganha uma nota própria em `meta/efeitos/`, nomeada `<ID> - <Nome>.md`. A lista é um retrato do catálogo atual; efeitos podem sair e novos IDs podem entrar.

@@ -20,7 +20,7 @@ Slimes conscientes são a exceção que o mundo prefere esquecer. A maioria da e
 ## Habilidades
 
 > [!note]
-> As habilidades de raça abaixo são gratuitas e iniciam em +0. Elas não consomem seus pontos de criação iniciais. Slime não tem castas: todo slime começa com as três.
+> As habilidades de raça abaixo são gratuitas e iniciam em +0. Elas não consomem seus pontos de criação iniciais.
 
 | **Habilidade**   |                  |                      |
 | :--------------- | :--------------- | :------------------- |

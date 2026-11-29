@@ -52,6 +52,10 @@ Não é imunidade: quem investiu no debuff ainda pode vencer a sua Defesa.
 
 No Nv 5 você também **identifica a forma exata** do que percebe.
 
+## Variantes
+
+**Olhos da Noite (Lycan).** A visão é passiva e flat: escuridão, natural ou mágica, não impõe penalidade, e o personagem vê em preto e branco. Contra Maldições de visão, a Defesa vale **+2**. Sem escada de nível e sem contra de luz.
+
 ## Sinergias e conflitos
 
 - **Condição de cena é ignorada; debuff aplicado é resistido.** Escuridão não rola; cegueira rola contra a sua Defesa.

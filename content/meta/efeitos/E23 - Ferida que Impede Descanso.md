@@ -43,6 +43,10 @@ O Estresse causado por este ataque é uma **ferida que não fecha com repouso**.
 | 3 | Uma caixa não limpa nem em Descanso Longo; Cura +2 |
 | 5 | O mesmo, e a Leve do ataque também custa Cura +2 |
 
+## Variantes
+
+**Mordida Amaldiçoada (Lycan).** A mordida em um humano ou elfo planta a **Lycantropia**: a marca ocupa **uma caixa de Consequência** e não exige PA comprometido. Na primeira cena após a mordida, o alvo marca **1 caixa de Estresse** no início de cada turno; na segunda, **2**; na terceira, **3**; e assim por diante, e essas caixas não limpam em Descanso Curto nem Longo. Se o alvo cair nocauteado, vira um **ômega**. A marca só termina com **Purificação** por habilidade ou produto alquímico específico, com **Obstáculo = Nível do talento + Causalidade de quem mordeu**.
+
 ## Sinergias e conflitos
 
 - **Ferida, não Maldição:** não ocupa slot de Consequência, não exige PA preso e não cessa se o autor cair.
