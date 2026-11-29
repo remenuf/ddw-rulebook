@@ -61,7 +61,7 @@ Uma ação segurada também pode ser sustentada por um equipamento em vez de PA 
 Nos dois casos o desgaste é **linear**: segurar é um uso contínuo e **não** entra na multiplicação do *Uso Consecutivo*.
 
 > [!note]
-> Sustentar com **PA** apenas mantém os pontos comprometidos; sustentar com **equipamento** consome o item. Guardar-se com PA é o caminho sustentável; guardar-se com escudo é para picos.
+> Sustentar com **PA** apenas mantém os pontos comprometidos; sustentar com **equipamento** consome o item.
 
 ### Manutenção e Quebra
 

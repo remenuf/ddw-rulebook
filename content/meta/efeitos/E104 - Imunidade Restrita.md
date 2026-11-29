@@ -46,6 +46,10 @@ Contra essa categoria, você é **imune na forma mundana**: não rola, não marc
 | 4 | mágicas potentes, maldições menores |
 | 5 | **divinas e lendárias** — o que ainda restar, resiste com Defesa +5 |
 
+## Variantes
+
+**Estômago Químico (Slime).** A imunidade cobre **veneno e doença** — não sono, fome ou definhamento. A escada é por origem da fonte (mundana/alquímica → mágica → divina), e dano de outra origem continua normal. Guardar a toxina na massa é ficção, não uma segunda arma.
+
 ## O que a imunidade nunca faz
 
 > [!warning] Imunidade não é invulnerabilidade

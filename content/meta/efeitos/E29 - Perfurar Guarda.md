@@ -55,6 +55,10 @@ Escolha **uma** fonte bem estreita de Guarda. Exemplos do tamanho certo:
 
 O teste é simples: o Narrador precisa conseguir dizer "contra este inimigo, não se aplica" na maioria dos combates. Se o efeito vale contra quase todo mundo, a categoria está larga demais.
 
+## Variantes
+
+**Dissolver Armadura (Slime).** A ficção é ácido comendo o material. A Guarda sustentada por **equipamento** (armadura, escudo, etc.) é reduzida em Nível; no Nv 5, é ignorada. **Itens mágicos** de nível superior ao Talento não são corroídos. O **Nv 0** mancha e enfraquece, mas não reduz a Guarda.
+
 ## Sinergias e conflitos
 
 - **Nicho é o preço.** Contra um inimigo que não usa a categoria escolhida, o Talento não faz nada.

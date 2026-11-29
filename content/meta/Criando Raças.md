@@ -27,13 +27,13 @@ tags:
 
 ## Anatomia da nota
 
-Na ordem, com `##` para as seções e `###` para os talentos:
+Na ordem, com `##` para as seções e um card colapsável (`> [!note]-`) por talento, como em [[Vampiro]]:
 
-1. **Abertura** — citação ou gancho, seguido de um parágrafo de lore.
-2. **Linhagens** — subdivisões internas da raça (castas, clãs, origens), em lista.
-3. **Habilidades** — tabela das habilidades raciais, por linhagem.
+1. **Abertura** — arte da raça (se houver), citação ou gancho e um parágrafo de lore.
+2. **Linhagens** — subdivisões internas da raça (castas, clãs, origens), em lista. Se não houver, pule a seção.
+3. **Habilidades** — tabela das habilidades raciais, por linhagem. Sem linhagens, use uma linha com as habilidades lado a lado; o nome da habilidade já carrega o significado, sem coluna de "Domínio".
 4. **Dificuldade** — a fraqueza da raça, em callout `[!warning]`.
-5. **Talentos** — o pool racial, com a tabela de escolha e um `###` por talento.
+5. **Talentos** — o pool racial, com a tabela de escolha e um card `> [!note]-` por talento.
 6. **Notas relacionadas** — links de lore e do hub.
 
 ## O que a raça concede
@@ -43,6 +43,9 @@ Na ordem, com `##` para as seções e `###` para os talentos:
 | **Habilidades raciais** | Gratuitas, começam em **+0** e não gastam os pontos de criação nem contam no limite de 6 habilidades iniciais. |
 | **Talentos raciais** | Pré-montados, **opcionais**, escolhidos na criação (até 3). Nível = nível da Habilidade Base. |
 | **Dificuldade** | Uma fraqueza permanente e incondicional, que a ficção e a mecânica cobram sempre. |
+
+> [!info] Uma fraqueza, não todas
+> A ficção pode listar vários preconceitos, climas ruins e limitações. A nota escolhe **uma** para a mecânica; as outras viram lore. Escolha a que a mesa vai cobrar em jogo, não a mais bonita de escrever.
 
 > [!warning] O que a raça não concede
 > **Pontos de Atributo.** A especialização inicial vem só dos formatos de distribuição (`1/0/0/0`, `1/1/0/-1`, `2/0/0/-1`) — ver [[Atributos e Habilidades]]. Raça não mexe em Atributo na criação.
@@ -55,6 +58,14 @@ Cada talento é um bloco com quatro partes, nesta ordem: **Habilidades Base**, *
 
 Toda linhagem que pode escolher o talento precisa ter a habilidade que o habilita. Se a habilidade é exclusiva de uma casta, o talento é exclusivo dela — o pool é filtrado, não universal.
 
+### Exceções raciais e chassis genéricos
+
+A versão racial pode ser **mais forte** que o chassi genérico do mesmo efeito, porque a raça é a identidade da personagem. O que não pode é a força ser um bônus numérico solto: ela precisa vir da ficção da raça e manter um **contra** que a mesa possa usar.
+
+- **A versão genérica mantém a restrição; a racial compra a exceção.** Se o chassi comum de uma forma intangível diz "não ataca", a versão racial pode atacar **se o corpo da raça justifica** (um slime que golpeia com a própria massa, por exemplo). O módulo registra a variante e o [[decisions|Decisões de Design]] registra o porquê; a nota pública só escreve a regra.
+- **A exceção paga em outro lugar.** A versão racial que ataca na forma ainda tem os contras do chassi (energia, magia, espírito, fogo/frio) e um custo próprio (equipamento instável, PA comprometido, ação). Não remova o contra para "compensar" a força.
+- **Não copie a exceção para o chassi.** O talento genérico continua valendo para outras raças; a exceção é da raça. Se a mesa quiser a versão forte em outra raça, ela paga o preço narrativo de ter aquele corpo.
+
 ### Efeito e Mecânica
 
 - **Efeito:** uma frase. É o que o talento faz, e nada mais.
@@ -62,6 +73,8 @@ Toda linhagem que pode escolher o talento precisa ter a habilidade que o habilit
 - **Contras:** o que o talento **não** faz. Vento, sol, metal, testemunhas, velocidade — o contra é o que dá sabor e evita discussão na mesa.
 - **Efeito é fantasia; Mecânica é aplicação.** O Efeito descreve o poder pelo que ele **é** na ficção ("você move o cenário com a mente"), não pelo que ele faz mecanicamente ("forja uma arma"). A arma, a maldição, o bônus são **como** a mecânica entrega a fantasia. E a frase de efeito **não explica a consequência**: "e o mundo físico deixa de alcançar você" já é mecânica. Diga o que acontece na cena e pare.
 - **Corte o que o efeito já diz.** Se a mecânica já implica que o alvo não escapa, não escreva "isso não é fuga"; se a tabela já mostra o Nível, não repita no texto. E se a primeira frase já traz a condição ("seu golpe mata..."), não escreva um segundo parágrafo listando "só por sua mão, só essa caixa, só uma vez" — é a mesma frase dita três vezes. Texto curto é regra clara.
+- **Não explique a não-interação óbvia.** Se o talento só mexe na Guarda de equipamento, não escreva "a Causalidade continua inteira" nem "se o alvo não usa equipamento, não funciona". A ausência de regra já é a regra; o texto só delimita o que **não** é óbvio.
+- **A tabela é a fonte dos números.** Se a coluna já mostra o total, o texto diz o **ritmo** ("1 caixa por turno") e as **condições de término** ("purificação ou total atingido"), não repete "Nível caixas". Nomeie a coluna pelo que ela mede: "Total de caixas" quando é total, "Por turno" quando é ritmo. "Teto" é vago.
 - **O efeito também é ficção.** Quando o poder tem uso óbvio fora da mecânica (parar um projétil, segurar uma porta), diga numa nota que ele pode compor uma ação normal **sem bônus** — mesma jogada, mesmo custo. O talento muda *como* a ação acontece, não *quanto* ela vale.
 - **Sem travessão de enfeite.** O travessão serve para um aparte por parágrafo, não para toda frase. Se a frase pede dois, corte um: use ponto, vírgula ou dois-pontos. E não diga a mesma coisa duas vezes na mesma frase ("o corpo impuro não repõe partes perdidas: membro arrancado continua arrancado").
 - **Talento se escreve em prosa, não em checklist.** A mecânica de um talento é um parágrafo (no máximo dois), não uma lista de bullets. Bullet só para **opções reais** — formas de um talento, categorias, linhagens —, nunca para fatiar a regra em "custo / alvo / limite". Se você sentiu vontade de usar bullet, é sinal de que a mecânica está se decompondo em duas regras.
@@ -97,6 +110,7 @@ Toda linhagem que pode escolher o talento precisa ter a habilidade que o habilit
 - **Escreva o efeito, não a explicação.** Se a imunidade vale, a mecânica diz "o efeito não acontece: sem jogada, sem caixa". O porquê fica fora da nota.
 - **Escalone pela origem da fonte, não pelo formato do debuff.** Mundana/alquímica → mágica → divina. **Maldição é formato, não fonte**: uma praga que seca o sangue pode vir de um veneno, de uma magia ou de um deus, e é a origem que decide se a imunidade cobre.
 - **Delimite o escopo.** Diga o que a imunidade cobre e o que continua normal — em especial que **dano de outra origem** segue valendo. Imunidade a veneno bloqueia o dano do veneno, não o corte da lâmina.
+- **Não contradiga o corpo da raça.** Se o slime é feito de ácido, ácido não é a exceção que fura a imunidade; se o corpo é de pedra, queda não é o contra. A imunidade pode ter limites, mas eles precisam fazer sentido com a ficção que a raça já estabeleceu.
 - **Inato não tem "antes".** Não escreva "não limpa efeito já ativo": o corpo sempre foi assim. Essa frase só faz sentido para imunidade adquirida.
 - **Imunidade não é resistência.** Se a intenção é "resiste, mas pode vencer", use Defesa/Obstáculo e diga isso — não chame de imune.
 
@@ -117,6 +131,16 @@ Habilidade racial começa em +0, então **todo talento racial nasce em Nível 0*
 
 O que não vale é **Nv 0 vazio de ficção**: "você sente o poder" sem nada acontecer na cena.
 
+### Clones, corpos extras e servos
+
+Um talento que cria clones, sombras, servos ou corpos extras não cria **turnos extras**. A regra base é: cada ação do corpo extra é uma ação sua; você gasta a ação e os recursos que ela exigir (PA, Estresse), e o corpo só muda o ponto de origem.
+
+- **Durabilidade, não ficha.** O clone tem durabilidade (1 ou Nível) e qualquer dano o desfaz. Ele não tem Estresse, Consequências nem turno próprio.
+- **Pode usar suas Habilidades e Talentos?** Se sim, ele é um **ponto de origem**, não um ator novo: usa os seus níveis, gasta os seus recursos e sofre os seus custos. Se não, ele é só isca e olho. Escolha e escreva.
+- **Recursão tem teto.** Se o clone pode usar o talento que o criou, o limite de corpos ativos vale para todos. Sem um teto global, a corrente não tem fim.
+- **Bloqueio é um segundo efeito.** "O clone se joga na frente e anula o ataque" transforma qualquer ataque em 1 de dano e trivializa a Guarda. Ou o clone é só um corpo que pode ser atacado, ou o bloqueio vira um **talento complementar**. Não embuta os dois no mesmo talento.
+- **Área é o contra natural.** Um ataque em área atinge todos os clones na área e o original. Escreva isso.
+
 ### O que fica fora da nota
 
 - Nome de módulo de efeito (`E41`, `E80`…) e qualquer link para `meta/`.
@@ -132,6 +156,10 @@ O que não vale é **Nv 0 vazio de ficção**: "você sente o poder" sem nada ac
 - [ ] O **Efeito** descreve a fantasia; a **Mecânica** descreve a aplicação.
 - [ ] A escada de potência não introduz regra nova em nenhum nível.
 - [ ] O Nível 0 entrega piso narrativo ou versão mínima — nunca ficção vazia.
+- [ ] Nenhum talento racial pede escolha de categoria na criação.
+- [ ] Clones e corpos extras não têm turno próprio; cada ação deles é a do personagem.
+- [ ] A tabela nomeia o que mede: total é total, por turno é por turno.
+- [ ] A imunidade não contradiz o corpo da raça.
 - [ ] O alcance usa a escala canônica; não há quilos.
 - [ ] Nenhum degrau ganha **área** de graça; área é paga com Estresse.
 - [ ] A duração é a **ação segurada** — sem +1 PA por turno e sem turnos máximos por Nível.
@@ -154,6 +182,10 @@ O que não vale é **Nv 0 vazio de ficção**: "você sente o poder" sem nada ac
 - **Conversão com reembolso.** Estresse → PA somado a Cura, regeneração ou lifesteal é PA de graça: qualquer acerto fecha um `[1]`. Trave a caixa marcada até o fim da cena, ou não cobre só o gatilho.
 - **Número de peso.** "Até 500 kg" não é escala do sistema; use metas narrativas.
 - **Raça que dá Atributo.** Já foi removido; não reintroduza por tabela de modificadores.
+- **Talento que é só um adjetivo.** "Não sente dor" ou "não fica doente" sem uma mecânica que mude a cena não é talento; é lore. Se for para ser talento, dê escopo, origem de fonte e contra.
+- **Escolha de categoria na criação.** Talento racial é pré-montado; não peça ao jogador para escolher "armadura ou escudo" na criação. Fixe a categoria na receita (ex.: **equipamento**) e deixe a ficção decidir o resto.
+- **Bloqueio de clone como parte do clone.** Um clone que anula qualquer ataque é uma segunda defesa, não uma consequência de "estar em dois lugares". Separe em talento complementar ou remova.
+- **Tabela que não diz o que mede.** "Teto" sem dizer se é por turno ou total gera a pergunta errada. Nomeie a coluna.
 
 ## Notas relacionadas
 
@@ -161,6 +193,7 @@ O que não vale é **Nv 0 vazio de ficção**: "você sente o poder" sem nada ac
 - [[Aprofundando Talentos]] — categorias de efeito, selos, cura, invocação.
 - [[Categorias de Talentos]] — o que cada tipo de talento pode fazer.
 - [[Atributos e Habilidades]] — habilidades raciais e formatos de distribuição.
-- [[Vampiro]] — nota de raça tomada como modelo.
+- [[Vampiro]] — nota de raça com castas, tomada como modelo.
+- [[Slime]] — nota de raça sem castas, tomada como modelo para raças sem linhagens.
 - [[decisions|Decisões de Design]] — o porquê de cada decisão.
 - [[index|Mapa de Conteúdo]] — hub do vault.

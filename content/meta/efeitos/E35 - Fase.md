@@ -57,6 +57,7 @@ O mesmo chassi serve para formas diferentes. Escolha os contras de acordo com a 
 - **Fantasma** — **luz solar direta** força o retorno; atravessa qualquer fresta.
 - **Sombra** — **luz mágica intensa** dissipa a forma; some no escuro sem custo extra.
 - **Elemental** — só atravessa matéria do próprio elemento (água, terra, chama).
+- **Gosma (slime)** — a versão racial é mais forte que o chassi comum: a forma é líquida, escorre por qualquer fresta, permite falar, **atacar com a própria massa ou ácido e usar equipamento**, sem suspender a imunidade física. A aderência é instável: contra ações de desarmar, a **Defesa** sofre **−2**. Um talento não racial construído sobre este chassi mantém a restrição padrão: não ataca e não usa equipamento. É rompida por **fogo** ou **frio extremo**. O **Nv 0** é piso narrativo: escorre, mas ainda leva golpe físico; do Nv 1 em diante, a forma é completa.
 
 Um Talento pode declarar **um** contra obrigatório além de energia e magia. Dois contras é o teto — mais que isso, a forma deixa de valer a pena.
 

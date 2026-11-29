@@ -58,6 +58,10 @@ Traço copiado vale **enquanto o PA dele estiver preso**. Soltou, perdeu o corpo
 | 1–4 | — |
 | 5 | polimorfismo: traços biológicos por **+1 PA** cada |
 
+## Variantes
+
+**Pele Roubada (Slime).** A forma exige **devorar** a criatura antes: fora de combate é tempo, em combate exige o talento Devorar. Em vez do polimorfismo do Nv 5, o slime escala o **porte** da forma copiada (humano → cavalo → gigante). O **Nv 0** copia só cor e textura: camuflagem, não disfarce.
+
 ## Sinergias e conflitos
 
 - **A forma não muda a ficha.** Nada de Habilidades, Talentos ou Causalidade: o módulo reduz a personagem a **uma boa mentira** — e é exatamente esse o ponto.

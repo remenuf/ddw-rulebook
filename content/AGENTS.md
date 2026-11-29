@@ -40,8 +40,9 @@ The system is inspired by *Fate*, *Chuubo’s Marvelous Wish-Granting Engine*, a
 - **`Deuses e Cosmologia.md`**: The 4 Bruxas, Panteão, Inferno, Achityas, Tremere Umbra, and the deity roster.
 
 ### Raças (`racas/`)
-- **`Índice de Raças.md`**: Index of the 10 playable races, with links to the race notes.
+- **`Índice de Raças.md`**: Index of the 11 playable races, with links to the race notes.
 - **`Vampiro.md`**: The Vampiro race note (Old Blood, Blue Blood, Pure Blood, Thrall, Half-Blood), including its pool of 16 caste-filtered racial talents with full mechanics written in the note.
+- **`Slime.md`**: The Slime race note (Corpo Amorfo, Núcleo Ácido, Massa Devoradora), with 8 racial talents and the **Fora d'Água** drawback.
 
 ### Meta (`meta/`)
 - **`Índice de Efeitos.md`**: Porta de entrada da biblioteca de efeitos finais — os módulos que servem de referência para criar Talentos. Cada efeito ganha uma nota própria em `meta/efeitos/`, nomeada `<ID> - <Nome>.md`. A lista é um retrato do catálogo atual; efeitos podem sair e novos IDs podem entrar.

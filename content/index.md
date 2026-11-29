@@ -28,6 +28,7 @@ tags:
 > - **Alcance:** nova escala única de distância — **Toque → Curto → Médio → Longo → Extremo** — ancorada na cena, em [[Aprofundando Talentos#Alcance|Aprofundando Talentos]]. Talentos, sentidos e módulos de efeito passam a usar esses termos.
 > - **Controle mental (Selos de Controle):** Talentos de domínio — como o **Nome Verdadeiro** — agora funcionam por **catalisador + selo**. O catalisador (nome, sangue, olhar, marca) apenas permite a tentativa; o selo tem **nível e durabilidade** como um equipamento, e o alvo o quebra marcando Estresse. Veja [[Aprofundando Talentos]].
 > - **Vampiro:** a raça está pronta — **16 talentos** filtrados por casta, com mecânica completa e agora em cards colapsáveis. Veja [[Vampiro]].
+> - **Slime:** nova raça jogável, com **8 talentos** raciais e a desvantagem **Fora d'Água**. Veja [[Slime]].
 > 
 > ---
 > - **Defesa (Guarda):** a proteção ativa agora é a **Guarda** — postura mantida com PA comprometido que defende contra **todos** os ataques. Sem Guarda, sobra só a defesa passiva da Causalidade. Veja [[Combate]].
@@ -62,6 +63,7 @@ tags:
 
 - [[Índice de Raças]]
 - [[Vampiro]]
+- [[Slime]]
 
 ## Meta
 

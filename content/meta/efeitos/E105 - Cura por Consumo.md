@@ -48,6 +48,10 @@ Ao **acertar** um ataque com arma natural (presas, garras, tentáculos) ou com u
 
 O teto importa porque o dano no sistema é baixo: contra uma Defesa competente (6–7), um ataque de 6–8 PA causa **1 a 3** de dano. O limite só é atingido contra alvos frágeis — e contra esses a luta já estava ganha.
 
+## Variantes
+
+**Devorar (Slime).** A cura exige que o alvo esteja **engolfado, agarrado ou imobilizado**: é o combo com o controle, não um lifesteal genérico. O ataque é feito com a própria massa ácida, e o **Nv 0** dissolve corpos fora de combate sem recuperar Estresse. O resto do chassi continua: só Estresse, só criatura viva, −1 na regeneração do turno seguinte.
+
 ## Sinergias e conflitos
 
 - **O preço real é o PA.** Ataque com arma natural gasta PA em vez de durabilidade de equipamento: quem morde paga fôlego, quem usa aço não. Some a isso a regeneração reduzida e a conta fica honesta.

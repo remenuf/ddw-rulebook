@@ -41,6 +41,10 @@ No início de cada **turno do alvo**, ele marca **1 caixa de Estresse**. A condi
 | 4 | 4 caixas |
 | 5 | 5 caixas |
 
+## Variantes
+
+**Ácido Corrosivo (Slime).** O ataque pode ser um jato à distância: o nível escala o **teto** e o **alcance** (Curto → Médio → Longo). O ácido fica em um alvo por vez e não corrói espíritos, sombras nem criaturas sem corpo físico. O **Nv 0** só corrói objetos pequenos, sem condição de combate.
+
 ## Sinergias e conflitos
 
 - **Um alvo por vez** sob este efeito.

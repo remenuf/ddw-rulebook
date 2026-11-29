@@ -260,6 +260,7 @@ tags:
 | E99 | Custo Alternativo | Descartado | — |
 | E100 | Efeito Adiado | Ativo | [[E100 - Efeito Adiado\|E100]] |
 | E106 | Herança | Ativo | [[E106 - Herança\|E106]] |
+| E108 | Ignorar Penalidade de Consequência | Descartado | — |
 
 ## Notas relacionadas
 

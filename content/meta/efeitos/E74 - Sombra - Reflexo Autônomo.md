@@ -49,6 +49,10 @@ Gaste **1 ação** e comprometa o **PA da invocação** para destacar sua sombra
 
 No **Nv 5**, um ataque da sombra gasta durabilidade igual à **Dificuldade Final** da ação — com 5 de durabilidade, ela aguenta poucos golpes antes de se desfazer.
 
+## Variantes
+
+**Replicação (Slime).** Em vez de um segundo corpo, o talento cria até **Nível clones** (1 a 5) de **durabilidade 1**, 1 PA comprometido cada. Eles não têm turno próprio: cada ação deles é a ação do original, e eles usam as Habilidades e Talentos do original, inclusive Replicação. Clones podem ser atacados e qualquer dano os desfaz; um ataque em área atinge todos os clones na área e o original. Quando um clone se desfaz, o PA reservado dele é liberado, mesmo que a ação continue segurada para manter outros clones; o original não marca Estresse. O **Nv 0** é um globo de gosma que se move e volta, sem uso em combate.
+
 ## Sinergias e conflitos
 
 - **Não é um segundo ator.** A economia de ações da mesa continua a mesma: cada coisa que a sombra faz é uma coisa que **você** não fez.
