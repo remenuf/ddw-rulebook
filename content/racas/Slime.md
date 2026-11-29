@@ -15,7 +15,7 @@ tags:
 
 "Você me chama de gosma. Eu chamo isso de liberdade. Não tenho ossos para quebrar, nem rosto para perder."
 
-Slimes conscientes são a exceção que o mundo prefere esquecer. A maioria da espécie vive em bandos irracionais, devorando o que encontra nas cavernas e nos esgotos, e é essa imagem que chega às cidades antes deles. Mas há os que pensam, falam e escolhem: mercenários, alquimistas, cortesãos, espiões que atravessam a fechadura. Não têm pulmões nem órgãos internos: o corpo é todo superfície e vontade. Em Erwood, um slime inteligente é sempre uma surpresa, e, para muita gente, uma ameaça que não deveria existir. Poucos esperam que um deles saiba ler, quanto mais governar.
+Slimes conscientes são a exceção que o mundo prefere esquecer. A maioria da espécie vive em bandos irracionais, devorando o que encontra nas cavernas e nos esgotos, e é essa imagem que chega às cidades antes deles. Mas há os que pensam, falam e escolhem: mercenários, alquimistas, cortesãos, espiões que atravessam a fechadura. Em Erwood, um slime inteligente é sempre uma surpresa, e, para muita gente, uma ameaça que não deveria existir. Poucos esperam que um deles saiba ler, quanto mais governar.
 
 ## Habilidades
 
