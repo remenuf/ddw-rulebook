@@ -32,11 +32,11 @@ São conhecidos por serem muito convencidos de sua superioridade como raça, ter
 > [!note]
 > As habilidades de raça abaixo são gratuitas e iniciam em +0. Elas não consomem seus pontos de criação iniciais.
 
-| **Old Blood** | **Blue Blood** e **Pure Blood** | **Thrall** | **Half-Blood** |
-| --- | --- | --- | --- |
-| Tão antigo quanto os Deuses | Forma de Vida Superior | Maldição da Imortalidade | Juventude Eterna |
-| Em minha presença tudo controlo | Manipulação Sanguínea | Criatura da Noite | Manipulação Sanguínea |
-| Forma da Noite | Forma Quiróptera | Sua ordem é um comando | **Uma habilidade da raça de sua segunda origem** |
+| **Old Blood**                   | **Blue Blood** e **Pure Blood** | **Thrall**               | **Half-Blood**                                   |
+| ------------------------------- | ------------------------------- | ------------------------ | ------------------------------------------------ |
+| Tão antigo quanto os Deuses     | Forma de Vida Superior          | Maldição da Imortalidade | Juventude Eterna                                 |
+| Em minha presença tudo controlo | Manipulação Sanguínea           | Criatura da Noite        | Manipulação Sanguínea                            |
+| Forma da Noite                  | Forma Quiróptera                | Serviçal                 | **Uma habilidade da raça de sua segunda origem** |
 
 ## Dificuldade
 
@@ -47,27 +47,28 @@ São conhecidos por serem muito convencidos de sua superioridade como raça, ter
 
 Escolha **três** talentos dentre os disponíveis para a sua casta. Como todo Talento Racial, eles são pré-montados, **opcionais** e crescem com o nível da **Habilidade Base**, que, sendo habilidade de raça, começa em **+0**. Um vampiro recém-criado tem, portanto, talentos de **Nível 0**.
 
-| Talento | Efeito | Castas |
-| --- | --- | --- |
-| Visão Noturna | Enxergar sem luz e resistir a maldições que cegam | todas |
-| Ecolocalização | Perceber o ambiente por som | Old, Blue, Pure, Thrall |
-| Visão de Fluxo | Ver tudo que é vivo através da matéria | Old Blood |
-| Sangue Eterno | O corpo não se deteriora | todas |
-| Sede Vital | Curar-se ao ferir e sugar sangue | Old, Blue, Pure, Thrall |
-| Hemocinese | Forjar uma arma de sangue | Blue, Pure, Half |
-| Telecinese Ofensiva | Forjar armas de força e golpear à distância | Old Blood |
-| Telecinese Restritiva | Prender o corpo do alvo com a mente | Old Blood |
-| Forma Alada | Virar morcego ou criar asas e voar | Old, Blue, Pure, Thrall |
-| Corpo de Névoa | Virar névoa intangível | Old, Blue, Pure |
-| Domínio do Olhar | Selo de comando pelo olhar | Old, Blue, Pure, Thrall |
-| Frenesi de Sangue | Trocar Estresse por PA violento | todas |
-| Banho de Sangue | Limpar a caixa do frenesi ao matar | todas |
-| Regeneração Acelerada | Fechar Estresse ao trocar de cena | Half-Blood |
-| Torpor | Dormir cura uma Grave | Half-Blood |
-| Herança de Sangue | Portar um talento de outra raça | Half-Blood |
+| Talento               | Efeito                                            | Castas                  |
+| --------------------- | ------------------------------------------------- | ----------------------- |
+| Visão Noturna         | Enxergar sem luz e resistir a maldições que cegam | Old, Blue, Pure, Thrall |
+| Ecolocalização        | Perceber o ambiente por som                       | Old, Blue, Pure, Thrall |
+| Visão de Fluxo        | Ver tudo que é vivo através da matéria            | Old Blood               |
+| Sangue Eterno         | O corpo não se deteriora                          | todas                   |
+| Sede Vital            | Curar-se ao ferir e sugar sangue                  | todas                   |
+| Hemocinese            | Forjar uma arma de sangue                         | Blue, Pure, Half        |
+| Telecinese Ofensiva   | Forjar armas de força e golpear à distância       | Old Blood               |
+| Telecinese Restritiva | Prender o corpo do alvo com a mente               | Old Blood               |
+| Forma Alada           | Virar morcego ou criar asas e voar                | Old, Blue, Pure, Thrall |
+| Corpo de Névoa        | Virar névoa intangível                            | Old, Blue, Pure         |
+| Domínio do Olhar      | Selo de comando pelo olhar                        | Old, Blue, Pure         |
+| Frenesi de Sangue     | Trocar Estresse por PA violento                   | todas                   |
+| Banho de Sangue       | Limpar a caixa do frenesi ao matar                | todas                   |
+| Regeneração Acelerada | Fechar Estresse ao trocar de cena                 | todas                   |
+| Torpor                | Dormir cura uma Grave                             | todas                   |
+| Servo Competente     | Bônus ao cumprir ordem de outra criatura          | Thrall                  |
+| Herança de Sangue     | Portar um talento de outra raça                   | Half-Blood              |
 
 > [!note]- Visão Noturna
-> **Habilidades Base:** *Tão antigo quanto os Deuses* (Old Blood) · *Forma de Vida Superior* (Blue e Pure) · *Maldição da Imortalidade* (Thrall) · *Juventude Eterna* (Half-Blood).
+> **Habilidades Base:** *Forma da Noite* (Old Blood) · *Forma Quiróptera* (Blue e Pure) · *Criatura da Noite* (Thrall).
 >
 > **Efeito:** sua visão não se apaga.
 >
@@ -76,7 +77,7 @@ Escolha **três** talentos dentre os disponíveis para a sua casta. Como todo Ta
 > Contra **Maldições** que atacam a visão (cegueira, escuridão imposta, ilusão), sua **Defesa** (Causalidade + Guarda) vale **+2**. Não é imunidade: encarece a cegueira, não a impede.
 
 > [!note]- Ecolocalização
-> **Habilidades Base:** *Tão antigo quanto os Deuses* (Old Blood) · *Forma de Vida Superior* (Blue e Pure) · *Maldição da Imortalidade* (Thrall).
+> **Habilidades Base:** *Forma da Noite* (Old Blood) · *Forma Quiróptera* (Blue e Pure) · *Criatura da Noite* (Thrall).
 >
 > **Efeito:** você percebe o ambiente pelo som.
 >
@@ -108,7 +109,7 @@ Escolha **três** talentos dentre os disponíveis para a sua casta. Como todo Ta
 >
 > **Efeito:** seu corpo não se deteriora.
 >
-> **Mecânica:** passivo. Você não envelhece, não adoece, não se intoxica e não sente sono, fome ou fadiga. Dano cuja **fonte** seja veneno, contágio ou decaimento **não acontece**.
+> **Mecânica:** Você não adoece, não se intoxica e não sente sono, fome ou fadiga. Dano cuja **fonte** seja veneno, contágio ou decaimento **não acontece**.
 >
 > > [!warning] A sede continua sendo sede
 > > Imunidade a definhamento impede morrer de fome, não impede a fome de existir. Sangue é o que o corpo não produz.
@@ -120,7 +121,7 @@ Escolha **três** talentos dentre os disponíveis para a sua casta. Como todo Ta
 > | 5     | Fontes divinas.               |
 
 > [!note]- Sede Vital
-> **Habilidades Base:** *Manipulação Sanguínea* (Blue e Pure) · *Maldição da Imortalidade* (Thrall) · *Tão antigo quanto os Deuses* (Old Blood).
+> **Habilidades Base:** *Manipulação Sanguínea* (Blue, Pure e Half) · *Maldição da Imortalidade* (Thrall) · *Tão antigo quanto os Deuses* (Old Blood).
 >
 > **Efeito:** você se cura ao ferir e sugar o sangue do alvo.
 >
@@ -157,7 +158,7 @@ Escolha **três** talentos dentre os disponíveis para a sua casta. Como todo Ta
 > | 5 | Arma **Nv 3**. | Longo |
 
 > [!note]- Telecinese Ofensiva
-> **Habilidades Base:** *Tão antigo quanto os Deuses*.
+> **Habilidades Base:** *Em minha presença tudo controlo*.
 >
 > **Efeito:** você move o cenário ao seu redor com a mente.
 >
@@ -175,7 +176,7 @@ Escolha **três** talentos dentre os disponíveis para a sua casta. Como todo Ta
 > | 5 | Arma **Nv 3**. | Longo |
 
 > [!note]- Telecinese Restritiva
-> **Habilidades Base:** *Tão antigo quanto os Deuses*.
+> **Habilidades Base:** *Em minha presença tudo controlo*.
 >
 > **Efeito:** você prende o corpo do alvo com a mente.
 >
@@ -217,7 +218,7 @@ Escolha **três** talentos dentre os disponíveis para a sua casta. Como todo Ta
 > Dano de energia e magia ainda atinge você; armas mágicas ou divinas ferem mesmo na forma. **Vento forte** dispersa a névoa e força o retorno, sem cobrar Estresse. Você não pode terminar dentro de um objeto sólido: se a forma acabar com você dentro de uma parede, a ficção decide o estrago.
 
 > [!note]- Domínio do Olhar
-> **Habilidades Base:** *Em minha presença tudo controlo* (Old Blood) · *Forma de Vida Superior* (Blue e Pure) · *Sua ordem é um comando* (Thrall).
+> **Habilidades Base:** *Em minha presença tudo controlo* (Old Blood) · *Forma de Vida Superior* (Blue e Pure).
 >
 > **Efeito:** seu olhar crava uma ordem na mente de quem te encara.
 >
@@ -253,18 +254,35 @@ Escolha **três** talentos dentre os disponíveis para a sua casta. Como todo Ta
 > **Mecânica:** passivo. Quando o seu golpe **mata** um inimigo com a caixa do frenesi marcada, essa caixa **destrava e é desmarcada** na hora, voltando a absorver dano no mesmo turno.
 
 > [!note]- Regeneração Acelerada
-> **Habilidades Base:** *Juventude Eterna*.
+> **Habilidades Base:** *Tão antigo quanto os Deuses* (Old Blood) · *Forma de Vida Superior* (Blue e Pure) · *Maldição da Imortalidade* (Thrall) · *Juventude Eterna* (Half-Blood).
 >
 > **Efeito:** seu corpo se remenda sozinho, mesmo quando não há tempo para parar.
 >
 > **Mecânica:** ao trocar de cena, mesmo sem ter descansado, desmarque **duas caixas de Estresse**, sempre as de menor valor. Não acumula com outros efeitos parecidos: a troca de cena desmarca **uma vez**, não uma por efeito.
 
 > [!note]- Torpor
-> **Habilidades Base:** *Juventude Eterna*.
+> **Habilidades Base:** *Tão antigo quanto os Deuses* (Old Blood) · *Forma de Vida Superior* (Blue e Pure) · *Maldição da Imortalidade* (Thrall) · *Juventude Eterna* (Half-Blood).
 >
 > **Efeito:** você dorme como um cadáver e acorda com a ferida fechada.
 >
 > **Mecânica:** em um lugar seguro e tranquilo, você dorme por horas ou dias. Ao acordar, conta como **Descanso Longo** e cura **1 Consequência Grave**, inclusive membro perdido. Quem te atacar ou sacudir acorda você antes da hora, sem o benefício. **1× por aventura.**
+
+> [!note]- Servo Competente
+> **Habilidades Base:** *Serviçal* (Thrall).
+>
+> **Efeito:** uma ordem dita em voz alta encontra seu corpo já em movimento.
+>
+> **Mecânica:** passivo. Quando você age cumprindo uma **ordem explícita** de outra criatura, a jogada dessa ação ganha **+2**. A ordem precisa chegar até você antes da ação, dita, escrita ou gesticulada, e nomear o que você deve fazer: plano combinado antes da cena, intenção deduzida ou sugestão sua não contam. Sem ordem, em silêncio, o talento não acende.
+>
+> A procedência não importa. Aliado, superior ou inimigo que o comande, o corpo obedece do mesmo jeito.
+>
+> | Nível | Usos por cena |
+> | ----- | ------------- |
+> | 0–1   | 1             |
+> | 2     | 2             |
+> | 3     | 3             |
+> | 4     | 4             |
+> | 5     | 5             |
 
 > [!note]- Herança de Sangue
 > **Habilidades Base:** a habilidade da sua **segunda origem**.

@@ -23,10 +23,6 @@ tags:
 > Resumo das mudanças desta edição para quem já conhece as versões anteriores. Detalhes nas notas ligadas.
 > 
 > ---
-> (29/11/2026)
-> - **Ficha de Personagem:** novo modelo de ficha, organizado na ordem de montagem da personagem — identidade, atributos, habilidades, talentos, recursos, equipamentos, títulos e história — com checklist de criação. Veja [[Ficha de Personagem]].
-> 
-> ---
 > (28/11/2026)
 > - Criado um banco de efeitos para futura referência na criação de talentos: [[Índice de Efeitos]]
 > - **Alcance:** nova escala única de distância — **Toque → Curto → Médio → Longo → Extremo** — ancorada na cena, em [[Aprofundando Talentos#Alcance|Aprofundando Talentos]]. Talentos, sentidos e módulos de efeito passam a usar esses termos.
@@ -47,7 +43,6 @@ tags:
 ## Sistema
 
 - [[Introdução]] — por onde começar.
-- [[Ficha de Personagem]] — o modelo para montar sua personagem.
 - [[Atributos e Habilidades]]
 - [[Iniciando Ações]]
 - [[Talentos]]
@@ -77,5 +72,6 @@ tags:
 - [[Índice de Efeitos]] — o catálogo, as convenções e o método de manutenção da biblioteca.
 - `meta/efeitos/` — as notas de módulo, uma por efeito (`E01`, `E02`…), com as variantes dentro do módulo pai.
 - [[Criando Raças]] — como escrever as notas de raça e seus talentos.
+- [[Modelo de Raça]] — esqueleto vazio para copiar ao escrever uma raça.
 - [[decisions|Decisões de Design]]
 - [[TODO]]

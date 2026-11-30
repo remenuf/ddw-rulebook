@@ -36,6 +36,9 @@ Na ordem, com `##` para as seções e um card colapsável (`> [!note]-`) por tal
 5. **Talentos** — o pool racial, com a tabela de escolha e um card `> [!note]-` por talento.
 6. **Notas relacionadas** — links de lore e do hub.
 
+> [!tip] Esqueleto pronto
+> Para não remontar a estrutura, copie [[Modelo de Raça]] e preencha. O modelo já traz o frontmatter, as seções na ordem acima e um card de talento vazio.
+
 ## O que a raça concede
 
 | Concede | Regra |
@@ -240,5 +243,6 @@ Um talento que cria clones, sombras, servos ou corpos extras não cria **turnos 
 - [[Vampiro]] — nota de raça com castas, tomada como modelo.
 - [[Slime]] — nota de raça sem castas, tomada como modelo para raças sem linhagens.
 - [[Lycan]] — raça portada da 1ª edição; caso de estudo das lições acima.
+- [[Modelo de Raça]] — esqueleto vazio para copiar ao escrever a próxima raça.
 - [[decisions|Decisões de Design]] — o porquê de cada decisão.
 - [[index|Mapa de Conteúdo]] — hub do vault.

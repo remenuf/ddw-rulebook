@@ -24,7 +24,6 @@ The system is inspired by *Fate*, *Chuubo’s Marvelous Wish-Granting Engine*, a
 ### Sistema (`sistema/`)
 - **`Introdução.md`**: The abstract/cover — purpose of the system and its inspirations.
 - **`Atributos e Habilidades.md`**: Causalidade, Arcanismo, Proeza Marcial, Fé, Genialidade, and player-created skills.
-- **`Ficha de Personagem.md`**: the character sheet template — identity, attributes, skills, talents, resources, gear, titles, adventure/Saga, and a creation checklist; rules reminders link back to the system notes.
 - **`Iniciando Ações.md`**: Action Points (PA), per-turn regeneration, held actions (action cost to start), obstacles, mitigation, scene definitions, and cooldown ticks/clearing.
 - **`Talentos.md`**: Types, creation, and usage of specialized abilities (combination cooldowns: 1 tick per post, cleared by time passing; Exaustão shaves by box value).
 - **`Combate.md`**: 2-action economy, Guarda (defense via committed PA), ally guard, initiative, offense, damage, stress, consequences, Nocaute, death (Golpe de Misericórdia), rest/recovery, and area attacks.
@@ -50,6 +49,7 @@ The system is inspired by *Fate*, *Chuubo’s Marvelous Wish-Granting Engine*, a
 - **`Índice de Efeitos.md`**: Porta de entrada da biblioteca de efeitos finais — os módulos que servem de referência para criar Talentos. Cada efeito ganha uma nota própria em `meta/efeitos/`, nomeada `<ID> - <Nome>.md`. A lista é um retrato do catálogo atual; efeitos podem sair e novos IDs podem entrar.
 - **`decisions.md`**: Design log recording the **why** behind mechanics — decisions, rationale, and removed/on-hold rules. Consult it alongside the `sistema/` notes (the source of truth) when changing mechanics.
 - **`Criando Raças.md`**: Internal guide for writing race notes — the note's anatomy, what a race grants (abilities at +0, racial talents, a drawback; never attribute points), and the rules for racial talents: one effect per talent, levels scale potency only, mechanics written inline, and no `meta/` links in player-facing text.
+- **`Modelo de Raça.md`**: Blank race-note skeleton to copy when drafting a new race — race frontmatter instructions, opening/lineages/abilities/difficulty sections, the talent pool table, and one empty talent card.
 - **`TODO.md`**: Persistent task list for the DDW review/rewrite. Keep it in sync with the session todo list and check off items as they finish.
 
 ### Assets
