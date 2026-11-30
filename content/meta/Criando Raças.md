@@ -244,5 +244,6 @@ Um talento que cria clones, sombras, servos ou corpos extras não cria **turnos 
 - [[Slime]] — nota de raça sem castas, tomada como modelo para raças sem linhagens.
 - [[Lycan]] — raça portada da 1ª edição; caso de estudo das lições acima.
 - [[Modelo de Raça]] — esqueleto vazio para copiar ao escrever a próxima raça.
+- Skill `criando-racas` (`.opencode/skills/criando-racas/`) — o fluxo executável deste guia: entrevista, escrita, revisão e validador automático.
 - [[decisions|Decisões de Design]] — o porquê de cada decisão.
 - [[index|Mapa de Conteúdo]] — hub do vault.

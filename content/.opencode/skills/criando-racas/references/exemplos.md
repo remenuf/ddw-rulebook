@@ -83,7 +83,7 @@ Regras práticas:
 ## Erros que já apareceram no vault
 
 - **Tabela-resumo que não bate com os cards.** O índice do Vampiro fala em 16 talentos, mas o pool tem 17. O validador compara tabela e cards, não o texto do índice; confira o número à mão ao editar.
-- **Callout aninhado com `>>` solto.** Em `Uivo de Guerra`, uma linha começa com `>>` fora de um callout interno. Renderiza torto; o validador avisa.
+- **Callout aninhado com `>>` solto.** Uma linha `>>` fora de um callout interno renderiza torto; o validador avisa.
 - **Tabela de talento sem Nv 0.** Alguns passivos (Faro de Caçador, Audição Aguçada) vivem sem tabela; tudo bem, mas a decisão precisa ser consciente.
 - **Talento que escala a penalidade.** Se a coluna de um debuff mostra −1, −2, −3 por nível, está errado: fixe a penalidade e escale alcance/afetados.
 - **Duração alugada.** "+1 PA por turno" e "turnos máximos por Nível" cobram manutenção de uma ação segurada. O preço é o custo inicial.

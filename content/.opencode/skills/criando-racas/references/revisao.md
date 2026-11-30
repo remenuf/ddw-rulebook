@@ -33,6 +33,7 @@ Para cada card, responda sim/não. Um "não" é uma correção, não um gosto.
 - [ ] A **Habilidade Base** existe em toda linhagem que pode escolher o talento?
 - [ ] Se a habilidade é exclusiva de casta, o talento também está filtrado?
 - [ ] O talento é uma peça de quebra-cabeça, não o ofício inteiro? Ele não substitui a Habilidade.
+- [ ] O talento muda a cena com uma mecânica, não é só um adjetivo ("não sente dor" sem escopo, origem e contra é lore).
 
 **Efeito**
 
@@ -69,7 +70,7 @@ Para cada card, responda sim/não. Um "não" é uma correção, não um gosto.
 
 ## Passo 3 — linguagem
 
-Procure e resolva:
+Procure e resolva (use a busca do ambiente, `rg` ou `grep`):
 
 ```bash
 rg -n 'kg\b|metros?\b|\+1 PA por turno|turnos? máximos?|Teto|E[0-9]{2,3}\b|meta/|pontos de progressão|Carisma|stun' racas/<Nome>.md

@@ -154,3 +154,13 @@ Registro de design das mecânicas nas notas de `sistema/`. As notas de regra sã
 - **Abuso corrompe o catalisador** — a chave usada como coleira fecha.
 - **O selo atravessa a cena, mas decai:** depois da primeira cena ele perde **1 de durabilidade por turno**. O vínculo persiste enquanto o PA continuar preso; o que o desfaz é o tempo, não o fim do combate.
 - **O antigo "vínculo permanente" do E90** virou **recompensa de Aventura**, não módulo: servidão duradoura não se compra com 2 PA.
+
+## Autômato — Porte da 1ª Edição
+
+- **Uma fraqueza, não quatro.** A 1ª edição listava núcleo atacável, corpo que não recebe cura, modificação permanente e preconceito. A nota cobra só **Corpo de Empréstimo** (cura não funciona; Reparação sim), porque é a que a mesa paga em toda cena de combate. O núcleo atacável virou ficção alinhada ao **Golpe de Misericórdia** (matar é contra o núcleo); permanência e preconceito ficaram na lore.
+- **Sem linhagens.** Legião, encomenda e luto são origens, e não mudam habilidade, pool nem lugar social. A diferença de carcaça é o talento **Segunda Pele**, que se compra; transformá-la em casta travaria o jogador no corpo da criação.
+- **Multinucleado virou núcleos de reserva, não troca de build.** Cada núcleo da 1ª edição concedia um conjunto de atributos. Raça não concede Atributo, então os núcleos extras passaram a absorver o dano que iria para as Consequências e a ficar inertes, preservando a ficção ("um núcleo danificado fica inoperante") com preço real: são material raro, precisam ser instalados e voltam por Reparação.
+- **A troca de corpo não empresta ficha.** Segunda Pele muda forma, voz e altura, e nada mais: um corpo de cavaleiro não traz Proeza Marcial nem Talentos. Sem isso, a carcaça viraria um pacote de atributos disfarçado.
+- **Segunda Pele não é ação segurada.** Não há manutenção a cobrar: a troca é um estado, e Consequências viajam com o núcleo para que um corpo novo não lave ferida. O padrão "segure 1 ação + 2 PA" existe para transformações que precisam ser sustentadas.
+- **Palavra de Comando é uma ordem, não um selo.** O construto cumpre uma ação e volta à ordem antiga; o chassi completo de controle (catalisador + durabilidade) fica reservado aos talentos de domínio. Assim o automato comanda a máquina sem ganhar um servo permanente por 2 PA.
+- **Último Núcleo pede consentimento do PJ**, como a Mordida Amaldiçoada: morte de jogador não é reescrita sem o jogador decidir.

@@ -20,7 +20,7 @@ tags:
 | --- | --- | --- | --- |
 | 1 | Humano | Placeholder | — |
 | 2 | Elfo | Placeholder | — |
-| 3 | Automato | Placeholder | — |
+| 3 | Autômato | Rascunho | [[Autômato]] |
 | 4 | Vampiro | Pronto | [[Vampiro]] |
 | 5 | Lycan | Pronto | [[Lycan]] |
 | 6 | Merfolk | Placeholder | — |

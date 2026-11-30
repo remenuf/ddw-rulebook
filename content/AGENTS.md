@@ -44,6 +44,7 @@ The system is inspired by *Fate*, *Chuubo’s Marvelous Wish-Granting Engine*, a
 - **`Vampiro.md`**: The Vampiro race note (Old Blood, Blue Blood, Pure Blood, Thrall, Half-Blood), including its pool of 16 caste-filtered racial talents with full mechanics written in the note.
 - **`Slime.md`**: The Slime race note (Corpo Amorfo, Núcleo Ácido, Massa Devoradora), with 8 racial talents and the **Fora d'Água** drawback.
 - **`Lycan.md`**: The Lycan race note (Duas Peles, Sentidos da Alcateia, Voz da Matilha), with 8 racial talents and the **Prata** drawback.
+- **`Autômato.md`**: The Autômato race note (Núcleo Preso, Troca-Peles, Corpo de Guerra), with 8 racial talents and the **Corpo de Empréstimo** drawback — a soul bound to a magic core, wearing bodies as shells.
 
 ### Meta (`meta/`)
 - **`Índice de Efeitos.md`**: Porta de entrada da biblioteca de efeitos finais — os módulos que servem de referência para criar Talentos. Cada efeito ganha uma nota própria em `meta/efeitos/`, nomeada `<ID> - <Nome>.md`. A lista é um retrato do catálogo atual; efeitos podem sair e novos IDs podem entrar.
@@ -51,6 +52,7 @@ The system is inspired by *Fate*, *Chuubo’s Marvelous Wish-Granting Engine*, a
 - **`Criando Raças.md`**: Internal guide for writing race notes — the note's anatomy, what a race grants (abilities at +0, racial talents, a drawback; never attribute points), and the rules for racial talents: one effect per talent, levels scale potency only, mechanics written inline, and no `meta/` links in player-facing text.
 - **`Modelo de Raça.md`**: Blank race-note skeleton to copy when drafting a new race — race frontmatter instructions, opening/lineages/abilities/difficulty sections, the talent pool table, and one empty talent card.
 - **`TODO.md`**: Persistent task list for the DDW review/rewrite. Keep it in sync with the session todo list and check off items as they finish.
+- **`.opencode/skills/criando-racas/`**: Skill for writing and reviewing race notes — workflow, examples from the three finished races, review protocol, the race template as an asset, and `scripts/validar_nota.py`. Load it by ID `criando-racas` instead of re-deriving the checklist.
 
 ### Assets
 - **`images/`**: Directory containing all the image assets (PNG, SVG) referenced by the notes.
@@ -68,6 +70,7 @@ The system is inspired by *Fate*, *Chuubo’s Marvelous Wish-Granting Engine*, a
 - **Keep the Hub in Sync:** Whenever a note is added, renamed, moved, or removed, update the links in `DDW.md` and the **Key Files** list above.
 - **Keep Notes Linked:** New rules go into the matching `sistema/` note (create one if needed). Add YAML frontmatter and cross-link related notes with wikilinks instead of duplicating content.
 - **Effect modules are recipes, not copies:** before opening a new `E##` in `meta/efeitos/`, check whether the chassis exists. An adjustment (penalty, escape, range axis, material) becomes a **Variantes** section inside the parent module, never a near-duplicate ID. A merged effect keeps its ID as **Fundido** pointing to the parent. Full method: `meta/Índice de Efeitos.md#Como manter a biblioteca`.
+- **Keep the race skill in sync:** when `meta/Criando Raças.md` or `meta/Modelo de Raça.md` changes, update `.opencode/skills/criando-racas/` (SKILL.md, `assets/Modelo de Raça.md`, references) in the same pass. If a race note adds a new pattern, add it to `references/exemplos.md` only when it should be imitated.
 
 ## Usage
 This directory serves as the central repository for the DDW 2ª Edição ruleset. Use the `sistema/` notes as the source of truth for all game mechanics, character creation, and world-building guidelines. When interacting with this project, ensure that any additions or modifications to the rules remain consistent with the established narrative-first philosophy.

@@ -23,6 +23,10 @@ tags:
 > Resumo das mudanças desta edição para quem já conhece as versões anteriores. Detalhes nas notas ligadas.
 > 
 > ---
+> (29/11/2026)
+> - **Autômato:** raça portada da 1ª edição — **8 talentos** raciais, as habilidades **Núcleo Preso**, **Troca-Peles** e **Corpo de Guerra**, e a dificuldade **Corpo de Empréstimo**. Veja [[Autômato]].
+> 
+> ---
 > (28/11/2026)
 > - Criado um banco de efeitos para futura referência na criação de talentos: [[Índice de Efeitos]]
 > - **Alcance:** nova escala única de distância — **Toque → Curto → Médio → Longo → Extremo** — ancorada na cena, em [[Aprofundando Talentos#Alcance|Aprofundando Talentos]]. Talentos, sentidos e módulos de efeito passam a usar esses termos.
@@ -66,6 +70,7 @@ tags:
 - [[Vampiro]]
 - [[Slime]]
 - [[Lycan]]
+- [[Autômato]]
 
 ## Meta
 
@@ -73,5 +78,6 @@ tags:
 - `meta/efeitos/` — as notas de módulo, uma por efeito (`E01`, `E02`…), com as variantes dentro do módulo pai.
 - [[Criando Raças]] — como escrever as notas de raça e seus talentos.
 - [[Modelo de Raça]] — esqueleto vazio para copiar ao escrever uma raça.
+- Skill `criando-racas` (`.opencode/skills/`) — fluxo de escrita, exemplos, revisão e validador automático.
 - [[decisions|Decisões de Design]]
 - [[TODO]]

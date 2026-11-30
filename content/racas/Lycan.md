@@ -141,7 +141,7 @@ Escolha **três** talentos dentre os oito. Como todo Talento Racial, eles são p
 > **Efeito:** seu uivo revigora e fortalece a matilha.
 >
 > **Mecânica:** Uma vez por cena, segure **1 ação** e comprometa **1 PA por criatura** (você incluído), até o limite da tabela, entre os aliados que possam ouvir você. Cada um recebe uma **bolsa de PA** para **ações físicas**, no máximo **2 PA por ação**. Este talento não acumula com efeitos similares.
->>
+>
 > Aliados NPC não têm PA: no lugar da bolsa, recebem **+Nível de Ofensiva** enquanto o uivo durar.
 >
 > | Nível | Criaturas | Bolsa por criatura |

@@ -45,15 +45,16 @@ Se o usuário pediu só um talento ou uma linhagem, não reescreva a raça intei
 ## Fluxo de escrita
 
 1. **Fixe a ficção em duas frases.** Uma para o corpo/identidade, uma para a fraqueza. Se não conseguir, a raça ainda não está pronta.
-2. **Escolha a anatomia.** Com linhagens: tabela de habilidades por coluna e pool filtrado. Sem linhagens: uma linha com três habilidades e pool aberto.
+2. **Escolha a anatomia.** Com linhagens: tabela de habilidades por coluna e pool filtrado. Sem linhagens: uma linha com três habilidades e pool aberto. Linhagem só existe se mudar **habilidade, pool ou lugar social**; se for só estética, é lore e não vira coluna.
 3. **Escreva as habilidades.** Gratuitas, começam em **+0**, não gastam pontos de criação. Três é o tamanho da casa. O nome carrega o significado; não crie coluna de "Domínio".
 4. **Escreva a dificuldade.** Um callout `[!warning]`, uma fraqueza permanente e incondicional, com escopo e o que a suspende (se algo suspender). O resto vira lore.
-5. **Monte o pool.** Oito talentos é o tamanho da casa; 6–10 é aceitável. Para cada um:
+5. **Monte o pool.** Sem linhagens, oito talentos é o tamanho da casa (Slime, Lycan); com linhagens, o pool total pode ser maior, porque cada casta enxerga um subconjunto (Vampiro), mas cada personagem ainda escolhe três. Para cada talento:
    - Nome que carrega significado ("Pele de Cordeiro", "Estômago Químico").
    - **Habilidades Base** explícitas por linhagem, separadas por `·`.
    - **Efeito** de uma frase: a fantasia, não a consequência.
    - **Mecânica** em prosa: custo (ação, PA ou Estresse), jogada, defesa, alvo, duração, o que encerra e os contras.
-   - Tabela de **Nível 0–5** com **um** eixo que escala (alcance, quantidade, bônus, duração). Nv 0 tem piso narrativo ou versão mínima.
+   - Tabela de **Nível 0–5** com **um** eixo que escala (alcance, quantidade, bônus, duração). Nv 0 tem piso narrativo ou versão mínima. Passivo puro (um sentido, uma imunidade) pode viver sem tabela, mas a Mecânica precisa dizer o que o Nível muda — ou que nada muda.
+   - Se o talento usa equipamento, **fixe a categoria na receita** (ex.: escudo, arma) em vez de pedir ao jogador para escolher na criação.
 6. **Copie o modelo** e preencha. Não invente seções nem reordene.
 7. **Rode o validador** e corrija todo erro. Avisos são pontos de revisão, não ruído.
 8. **Peça a revisão humana** antes de promover `status` para `ativo`.
@@ -65,10 +66,10 @@ Se o usuário pediu só um talento ou uma linhagem, não reescreva a raça intei
 - **Efeito é fantasia; Mecânica é aplicação.** O Efeito diz o que o poder **é** na cena ("você veste a noite"); a Mecânica diz como se rola, quanto custa e o que encerra.
 - **A ação segurada é uma só.** "Segure **1 ação** e comprometa **N PA**" e faça a jogada **dessa** ação. Manter não gasta ação nem PA novo; a duração é enquanto você segurar. Nada de "+1 PA por turno" nem "turnos máximos por Nível".
 - **Debuff tem penalidade fixa** (ex.: **−2**). O nível escala alcance e quem/o que é afetado, não a penalidade. Penalidade que escala vira stun.
-- **Controle tem dente e saída.** Ocupa uma caixa de Consequência; a saída custa **1 caixa de Estresse** (ação livre) ou purificação, nunca só 1 ação. O efeito cessa se o autor sofrer dano, soltar a ação ou for nocauteado.
+- **Controle tem dente e saída.** Ocupa uma caixa de Consequência; a saída custa **1 caixa de Estresse** (ação livre) ou purificação, nunca só 1 ação. O efeito cessa se o autor sofrer dano, soltar a ação ou for nocauteado. Catalisador trivial (olhar, toque, palavra) não alcança **Causalidade maior** que a do autor; gatilhos caros (nome verdadeiro, sangue, objeto pessoal) compram o direito de tentar.
 - **Área não é degrau.** O sistema cobra área com **1 caixa de Estresse** (`sistema/Combate.md#Ataques em Área`). Nenhum talento racial ganha área de graça no Nv 5.
 - **Alcance canônico:** Toque → Curto → Médio → Longo → Extremo. **Médio é a cena; Longo é o horizonte.** Não invente metros nem quilos; use metas narrativas.
-- **Imunidade se escreve pelo efeito e pela origem:** mundana/alquímica → mágica → divina. Diga o que continua valendo (dano de outra origem). Não contradiga o corpo da raça.
+- **Imunidade se escreve pelo efeito e pela origem:** mundana/alquímica → mágica → divina. Diga o que continua valendo (dano de outra origem). Não contradiga o corpo da raça. Imunidade inata não tem "antes": não escreva que ela "não limpa efeito já ativo".
 - **Clone não tem turno próprio.** Cada ação do clone é uma ação sua, com seus recursos. Durabilidade 1 ou Nível; dano o desfaz; área atinge todos.
 - **A nota pública não fala de `meta/`.** Sem IDs de módulo (`E41`), sem link para `meta/`, sem justificativa de design, sem instrução para o autor. Isso fica em `meta/decisions.md` e nos módulos.
 - **Prosa, não checklist.** A Mecânica é um parágrafo (no máximo dois). Bullet só para opções reais (formas, categorias, linhagens). Custo com três ou mais degraus vira tabela.
