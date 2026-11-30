@@ -10,7 +10,7 @@ tags:
   - raça
   - lycan
 ---
-
+![](images/dcf0bced60b862bda6de89f58c7f1133.jpg)
 # Lycan
 
 > "Vira, vira, vira homem; vira, vira, Lobisomem." — canção de ninar humana, cantada para crianças que ainda não sabem o que mora na floresta.
