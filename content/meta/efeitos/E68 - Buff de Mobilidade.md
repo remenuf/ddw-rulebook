@@ -42,6 +42,10 @@ Não há variáveis de nível. Um Talento Nv 1 e um Nv 5 concedem o **mesmo** mo
 
 > O limite não é o nível do Talento — é o vento, o teto, a parede, a distância que o grupo precisa cobrir.
 
+## Variantes
+
+**Nado Relâmpago (Merfolk — Predadores).** Não é um reforço concedido a um aliado: é o **corpo do autor** na água. Passivo, sem ação nem PA, e ao contrário do chassi **tem escada de nível**: **+Nível** para perseguir, fugir e se esconder em água, e travessia pela escala do talento (rio → lago → baía → mar aberto). Fora da água, nada; água rasa demais para nadar também não vale.
+
 ## Sinergias e conflitos
 
 - **Muda o problema, não o número.** O grupo atravessa o rio, sobe a muralha, escapa pelo telhado — a cena se resolve por ficção, não por bônus.

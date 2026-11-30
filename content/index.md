@@ -24,6 +24,8 @@ tags:
 > 
 > ---
 > (29/11/2026)
+> - **Kitsune:** raça portada da 1ª edição — **8 talentos** raciais, as habilidades **Ligação Espiritual**, **Metamorfose** e **Fogo Fátuo**, e a dificuldade **Hoshi no Tama**, a esfera que guarda a alma. Veja [[Kitsune]].
+> - **Merfolk:** raça portada da 1ª edição — quatro castas (**Cardume**, **Manto**, **Predadores** e **Leviatãs**), **15 talentos** raciais e a dificuldade **Pele de Sal**. Veja [[Merfolk]].
 > - **Autômato:** raça portada da 1ª edição — **8 talentos** raciais, as habilidades **Núcleo Preso**, **Troca-Peles** e **Corpo de Guerra**, e a dificuldade **Corpo de Empréstimo**. Veja [[Autômato]].
 > 
 > ---
@@ -71,6 +73,8 @@ tags:
 - [[Slime]]
 - [[Lycan]]
 - [[Autômato]]
+- [[Merfolk]]
+- [[Kitsune]]
 
 ## Meta
 

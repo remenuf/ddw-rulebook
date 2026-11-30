@@ -25,9 +25,6 @@ Cada carcaça sai de uma forja com uma função: lâmina no antebraço, fogo no 
 > [!info] O núcleo
 > Seu corpo não é você. Uma carcaça destruída te deixa **nocauteado**; o que mata é o núcleo, e o golpe de misericórdia é contra ele. Por isso autômatos escondem o núcleo sob placas, e por isso quem os caça aprende a mirar no peito.
 
-> [!info] De onde vêm
-> Legião, encomenda e luto não são linhagens: não mudam suas habilidades nem o que você pode aprender. Um autômato é o que o núcleo carrega, não quem pagou por ele. O que muda é a carcaça, e carcaça se troca.
-
 ## Habilidades
 
 > [!note]
@@ -50,16 +47,16 @@ Cada carcaça sai de uma forja com uma função: lâmina no antebraço, fogo no 
 
 Escolha **três** talentos dentre os oito. Como todo Talento Racial, eles são pré-montados, **opcionais** e crescem com o nível da **Habilidade Base**, que, sendo habilidade de raça, começa em **+0**. Um autômato recém-criado tem, portanto, talentos de **Nível 0**.
 
-| Talento | Efeito | Habilidade Base |
-| --- | --- | --- |
-| Marcha Eterna | Viver sem comer, dormir ou respirar | Núcleo Preso |
-| Oficina de Si | Consertar-se com o que houver à mão | Núcleo Preso |
-| Núcleos de Reserva | Carregar núcleos que absorvem o golpe que passaria da carne | Núcleo Preso |
-| Palavra de Comando | Comandar construtos com a voz do núcleo | Núcleo Preso |
-| Segunda Pele | Vestir o corpo de outro | Troca-Peles |
-| Último Núcleo | Prender a alma de um morto a um núcleo | Troca-Peles |
-| Arma Soldada | Abrir o corpo numa arma que ninguém precisa empunhar | Corpo de Guerra |
-| Carcaça Blindada | Ser a própria armadura | Corpo de Guerra |
+| Talento            | Efeito                                                      | Habilidade Base |
+| ------------------ | ----------------------------------------------------------- | --------------- |
+| Marcha Eterna      | Viver sem comer, dormir ou respirar                         | Núcleo Preso    |
+| Oficina de Si      | Consertar-se com o que houver à mão                         | Núcleo Preso    |
+| Núcleos de Reserva | Carregar núcleos que absorvem o golpe que passaria da carne | Núcleo Preso    |
+| Palavra de Comando | Comandar construtos com a voz do núcleo                     | Núcleo Preso    |
+| Segunda Pele       | Vestir o corpo de outro                                     | Troca-Peles     |
+| Último Núcleo      | Prender a alma de um morto a um núcleo                      | Troca-Peles     |
+| Arma Soldada       | Abrir o corpo numa arma que ninguém precisa empunhar        | Corpo de Guerra |
+| Carcaça Blindada   | Ser a própria armadura                                      | Corpo de Guerra |
 
 > [!note]- Marcha Eterna
 > **Habilidades Base:** *Núcleo Preso*.

@@ -32,11 +32,13 @@ Task list for the DDW review/rewrite. Keep in sync with the session todo list.
 - [x] Write `racas/Lycan.md`: 8 racial talents, three base abilities, silver drawback, and the effect variants.
 - [x] Turn `meta/Criando Raças.md` into a skill: `.opencode/skills/criando-racas/` with workflow, examples, review protocol, the race template as an asset, and `scripts/validar_nota.py`.
 - [x] Write `racas/Autômato.md`: 8 racial talents, three base abilities (Núcleo Preso, Troca-Peles, Corpo de Guerra), the **Corpo de Empréstimo** drawback (no healing, repair only), and the soul/core lore.
+- [x] Write `racas/Merfolk.md`: 15 racial talents across four castes (Cardume, Manto, Predadores, Leviatãs), the **Pele de Sal** drawback (dry scenes lock a stress box), and the Redemoinho sea-kingdom lore.
+- [x] Write `racas/Kitsune.md`: 8 racial talents, three base abilities (Ligação Espiritual, Metamorfose, Fogo Fátuo), the **Hoshi no Tama** drawback (the soul-pearl can be stolen; separation forces the fox form and locks every racial talent), and the Mu/Yokai lore.
 
 ## Pending
 
 - [ ] Draft missing content: optional dice rule, character sheet template, worked play example, and remaining races
-- [ ] Give every remaining race a **racial talent pool** like the vampire's and the slime's (single-effect talents, mechanics written in the note). `racas/Vampiro.md`, `racas/Slime.md` and `racas/Lycan.md` are done; the next race note needs the same treatment.
+- [ ] Give every remaining race a **racial talent pool** like the vampire's and the slime's (single-effect talents, mechanics written in the note). `racas/Vampiro.md`, `racas/Slime.md`, `racas/Lycan.md`, `racas/Autômato.md`, `racas/Merfolk.md` and `racas/Kitsune.md` are done; the remaining races need the same treatment.
 - [ ] Keep racial **attribute modifiers** retired: races grant abilities and talents at +0, never attribute points at creation.
 - [ ] Especificar melhor como obter materiais de crafting através do sistema de aventuras.
 - [ ] Checar no sistema se tem alguma regra especificando não poder compor tipos de ações diferentes da mesma ação, por exemplo juntar um talento de ataque com um talento de debuff nos mesmos PA's pra gerar um ataque que dá dano e debuff. Ou talvez analizar uma forma de regularizar esse tipo de ação composta, talvez pagando estresse ou algo do tipo.

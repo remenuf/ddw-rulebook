@@ -61,6 +61,8 @@ O mesmo molde, verbos diferentes — o que muda é **só o tipo de ação**:
 
 **Uivo de Guerra (Lycan).** O buff é para a **matilha**: **1× por cena**, 1 ação e **1 PA por criatura** (o autor incluído), até **Nível** criaturas que ouçam. Cada uma recebe uma **bolsa de Nível PA** para **ações físicas**, no máximo **2 PA por ação**; não acumula. Aliados NPC, sem PA, recebem **+Nível de Ofensiva** no lugar da bolsa.
 
+**Chamado do Cardume (Merfolk — Cardume).** O buff é para o **cardume**: **1× por cena**, 1 ação e **1 PA por criatura** (o autor incluído), até **Nível** criaturas que vejam ou ouçam. Cada uma recebe uma **bolsa de PA** (1, 3 ou 5, pela tabela do talento) só para **ações de apoio** — ajudar, guardar, curar, aplicar um buff —, nunca para atacar, no máximo **2 PA por ação**; não acumula. Aliados NPC, sem PA, recebem **+Nível de Defesa** no lugar da bolsa.
+
 ## Sinergias e conflitos
 
 - **Não é poder, é fôlego.** A bolsa não soma no resultado: ela deixa o alvo **gastar mais PA** do que o bolso permitiria — e no sistema, mais PA **é** mais resultado.

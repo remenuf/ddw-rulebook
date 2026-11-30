@@ -55,6 +55,10 @@ A arma funciona como **equipamento**: ela **substitui o seu PA** na ação, soma
 
 **Garras de Predador (Lycan).** A arma é o **corpo**: garras e presas, na forma bestial ou humana, sem ação nem PA para invocar. Funcionam como equipamento de **Nv 1** (Nv 1–2), **Nv 2** (Nv 3–4) ou **Nv 3** (Nv 5), com durabilidade e desgaste conforme [[Equipamentos]]. Não podem ser desarmadas. Quando a durabilidade zera, quebram e só voltam na **noite seguinte**. O **Nv 0** são unhas endurecidas, sem bônus.
 
+**Lança de Maré (Merfolk — todas as castas).** A arma é **água condensada**: mesmo custo (**1 ação + PA comprometido**) e mesma durabilidade (**PA × 2**), e continua impossível de desarmar. O eixo é o **alcance** — a arma golpeia à distância do nível: Nv 1–2 **Nv 1/Curto**, Nv 3–4 **Nv 2/Médio**, Nv 5 **Nv 3/Longo**. O contra é elemental: **fogo extremo** evapora a arma, **gelo** a congela e a desfaz. O **Nv 0** move a água de um copo, sem arma.
+
+**Mandíbula do Abismo (Merfolk — Predadores).** A arma é o **corpo**: dentes ou espinhos, sem ação nem PA para invocar. Funcionam como equipamento de **Nv 1** (Nv 1–2), **Nv 2** (Nv 3–4) ou **Nv 3** (Nv 5), com durabilidade e desgaste conforme [[Equipamentos]]. Não podem ser desarmadas; quando a durabilidade zera, quebram e só voltam depois de um **Descanso Longo**. O **Nv 0** são dentes afiados, sem bônus.
+
 ## Sinergias e conflitos
 
 - **O preço é fôlego, não peso.** Cada ponto de durabilidade foi pago em PA preso: uma arma de 8 de durabilidade custa 4 PA do seu teto enquanto existir.

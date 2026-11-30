@@ -23,10 +23,10 @@ tags:
 | 3 | Autômato | Rascunho | [[Autômato]] |
 | 4 | Vampiro | Pronto | [[Vampiro]] |
 | 5 | Lycan | Pronto | [[Lycan]] |
-| 6 | Merfolk | Placeholder | — |
+| 6 | Merfolk | Rascunho | [[Merfolk]] |
 | 7 | Undead | Placeholder | — |
 | 8 | Dragão | Placeholder | — |
-| 9 | Kitsune | Placeholder | — |
+| 9 | Kitsune | Rascunho | [[Kitsune]] |
 | 10 | Oni | Placeholder | — |
 | 11 | Slime | Pronto | [[Slime]] |
 

@@ -47,6 +47,10 @@ Causalidade **igual ou maior** ignora a aura por completo.
 | 4 | Grupo |
 | 5 | Área, e os afetados **não se aproximam sem teste** |
 
+## Variantes
+
+**Canto de Maré (Merfolk — Cardume).** A aura é de **hesitação**, não de medo: mesmo custo (**1 ação + 1 PA comprometido**) e mesmo filtro de **Causalidade**, mas a moeda é **Obstáculo −2 para atacar o autor**, fixo em vez de −Nível, e o autor recebe **+Nível em ações sociais** com quem ouviu. O nível escala **quem o canto alcança** (uma pessoa → grupo → cena). Cessa no primeiro golpe que acertar alguém, além das condições padrão.
+
 ## Sinergias e conflitos
 
 - **Este é o módulo do medo por presença.** Cobrar do inimigo por estar diante de você é o que ele faz — qualquer ideia de "pavor", "olhar que paralisa" ou "presença do predador" parte daqui, e não de um efeito novo.

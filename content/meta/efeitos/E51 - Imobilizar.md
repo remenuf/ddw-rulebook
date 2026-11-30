@@ -53,6 +53,8 @@ A maldição **cessa** se você **sofrer dano**, se soltar a ação, se for noca
 
 **Engolfar (Slime).** O corpo do autor é a prisão. A penalidade também é **fixa em −2** e a saída custa **1 caixa de Estresse** (ação livre), mas o nível escala **o que se engolfa** (objetos → humano → cavalo → gigante) e o **alcance** (Toque → Curto → Médio). **Fogo** e **frio extremo** forçam o autor a soltar. Sem o extra de área no Nv 5.
 
+**Vórtice (Merfolk — todas as castas).** A prisão é **água**: mesmo custo (**1 ação + 2 PA comprometidos**) e mesma saída (**1 caixa de Estresse**, ação livre), com a penalidade **fixa em −2**. O nível escala **o que prende** (objetos → humano → cavalo → gigante) e o **alcance** (Toque → Curto → Médio). Não prende espíritos, sombras nem corpos gasosos; **gelo** que congela a água força o autor a soltar.
+
 ## Sinergias e conflitos
 
 - **O preço do controle é tempo do alvo, não sorte.** Ele escolhe: gasta 1 ação para sair, ou age com −Nível.

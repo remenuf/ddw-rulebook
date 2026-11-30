@@ -45,6 +45,8 @@ No início de cada **turno do alvo**, ele marca **1 caixa de Estresse**. A condi
 
 **Ácido Corrosivo (Slime).** O ataque pode ser um jato à distância: o nível escala o **teto** e o **alcance** (Curto → Médio → Longo). O ácido fica em um alvo por vez e não corrói espíritos, sombras nem criaturas sem corpo físico. O **Nv 0** só corrói objetos pequenos, sem condição de combate.
 
+**Tinta Amarga (Merfolk — Manto).** A ferida é **tinta**: ataque à distância do nível (Curto → Médio → Longo), **1 caixa por turno** até o teto de Nível caixas. A saída extra é **água corrente**: mergulhar nela leva a tinta e encerra a condição, além da purificação. Não pega criaturas sem sangue — mortos-vivos, construtos e elementais. O **Nv 0** só mancha a pele, sem condição de combate.
+
 ## Sinergias e conflitos
 
 - **Um alvo por vez** sob este efeito.

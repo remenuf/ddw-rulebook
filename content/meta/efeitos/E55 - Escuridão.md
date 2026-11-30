@@ -38,6 +38,12 @@ O custo é 2 PA comprometidos em uma ação segurada, e o efeito dura enquanto v
 | 3 | Casa |
 | 5 | Vila, mas afeta todos |
 
+## Variantes
+
+**Maré Perene (Merfolk — todas as castas).** A área é **água**, não escuridão: mesmo custo (**1 ação + 2 PA comprometidos**) e mesma duração segurada, mas a penalidade é **fixa em −2** em ações físicas de quem não tem corpo aquático, não −Nível — o nível escala **o volume alagado**. A água permanece até o fim da cena depois de solta; **fogo extremo** a reduz um degrau por cena de calor, **gelo** a congela e a toma do autor. Aliados sem corpo aquático também sofrem.
+
+**Nuvem de Tinta (Merfolk — Manto).** A área é **tinta**, não escuridão: mesmo custo (**1 ação + 2 PA comprometidos**) e mesma duração segurada, mas a penalidade é **fixa em −2** para ataques para dentro e para fora (não −Nível), e quem está dentro não vê além da tinta sem um sentido não visual. O nível escala **o volume**; a nuvem fica onde foi solta e uma corrente forte a dispersa. Aliados também são afetados.
+
 ## Sinergias e conflitos
 
 - É simétrica: aliados sem visão no escuro também sofrem a penalidade.

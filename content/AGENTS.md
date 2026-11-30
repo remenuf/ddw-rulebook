@@ -45,6 +45,8 @@ The system is inspired by *Fate*, *Chuubo’s Marvelous Wish-Granting Engine*, a
 - **`Slime.md`**: The Slime race note (Corpo Amorfo, Núcleo Ácido, Massa Devoradora), with 8 racial talents and the **Fora d'Água** drawback.
 - **`Lycan.md`**: The Lycan race note (Duas Peles, Sentidos da Alcateia, Voz da Matilha), with 8 racial talents and the **Prata** drawback.
 - **`Autômato.md`**: The Autômato race note (Núcleo Preso, Troca-Peles, Corpo de Guerra), with 8 racial talents and the **Corpo de Empréstimo** drawback — a soul bound to a magic core, wearing bodies as shells.
+- **`Merfolk.md`**: The Merfolk race note — four castes (Cardume, Manto, Predadores, Leviatãs), **15 racial talents** and the **Pele de Sal** drawback — the sea kingdom of the Redemoinho, its water core and its caste roles.
+- **`Kitsune.md`**: The Kitsune race note (Ligação Espiritual, Metamorfose, Fogo Fátuo), with 8 racial talents and the **Hoshi no Tama** drawback — fox-spirits of Mu whose soul lives in a crystal pearl; registered under the Yokai umbrella, with no lineages (tails are fiction).
 
 ### Meta (`meta/`)
 - **`Índice de Efeitos.md`**: Porta de entrada da biblioteca de efeitos finais — os módulos que servem de referência para criar Talentos. Cada efeito ganha uma nota própria em `meta/efeitos/`, nomeada `<ID> - <Nome>.md`. A lista é um retrato do catálogo atual; efeitos podem sair e novos IDs podem entrar.
