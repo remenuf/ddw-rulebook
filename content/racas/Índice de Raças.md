@@ -14,7 +14,7 @@ tags:
 # Índice de Raças
 
 > [!info] Como usar
-> Lista das **11 raças jogáveis** de Erwood. Apenas as raças com nota própria estão linkadas; as demais aguardam desenvolvimento.
+> Lista das **12 raças jogáveis** de Erwood. Apenas as raças com nota própria estão linkadas; as demais aguardam desenvolvimento.
 
 | # | Raça | Status | Nota |
 | --- | --- | --- | --- |
@@ -27,8 +27,9 @@ tags:
 | 7 | Undead | Placeholder | — |
 | 8 | Dragão | Placeholder | — |
 | 9 | Kitsune | Rascunho | [[Kitsune]] |
-| 10 | Oni | Placeholder | — |
-| 11 | Slime | Pronto | [[Slime]] |
+| 10 | Umamimi | Rascunho | [[Umamimi]] |
+| 11 | Oni | Rascunho | [[Oni]] |
+| 12 | Slime | Pronto | [[Slime]] |
 
 ## Notas relacionadas
 

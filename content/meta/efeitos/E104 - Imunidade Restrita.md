@@ -50,6 +50,8 @@ Contra essa categoria, você é **imune na forma mundana**: não rola, não marc
 
 **Estômago Químico (Slime).** A imunidade cobre **veneno e doença** — não sono, fome ou definhamento. A escada é por origem da fonte (mundana/alquímica → mágica → divina), e dano de outra origem continua normal. Guardar a toxina na massa é ficção, não uma segunda arma.
 
+**Corpo de Fornalha (Oni).** A imunidade cobre três categorias de uma vez — **veneno, ácido e fogo** —, com a mesma escada de origem. É **inata**, então não há efeito ativo anterior para limpar. O dano físico que carrega o elemento continua valendo, e a imunidade é do corpo: equipamento e cenário ainda queimam e corroem. Beber veneno é ficção, não uma segunda arma.
+
 ## O que a imunidade nunca faz
 
 > [!warning] Imunidade não é invulnerabilidade

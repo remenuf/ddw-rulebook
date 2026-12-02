@@ -43,6 +43,10 @@ A reserva **atravessa cenas** e só esvazia se você for **nocauteado**. Ela nã
 
 O teto é igual ao Nível do Talento; 1, 3 e 5 são os marcos usuais.
 
+## Variantes
+
+**Fôlego de Continente (Umamimi).** A reserva não vem do excedente de regeneração: é **comida**. O talento tem uma reserva de **Nível PA** que só paga **correr, perseguir, fugir e resistir a cansaço, fome ou sono**; ela enche com uma refeição (1 ação), atravessa cenas e esvazia no nocaute. O **Nv 0** não tem reserva, mas a personagem aguenta um dia de viagem sem comer. A reserva não cria ações e não paga ataque, cura nem talentos fora de movimento e resistência.
+
 ## Sinergias e conflitos
 
 - [[E01 - Conversão de Estresse em PA|E01]] não alimenta o banco: o PA convertido respeita o teto, então não gera excedente.

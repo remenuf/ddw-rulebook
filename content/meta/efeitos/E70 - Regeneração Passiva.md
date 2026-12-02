@@ -37,7 +37,7 @@ Ao fim de **qualquer cena** — inclusive numa sequência emendada, sem Descanso
 
 ## Sem escalonamento
 
-Não há variáveis de nível. É sempre **1 caixa**. Nível 1 e Nível 5 regeneram o mesmo — o que muda entre personagens é **quanto elas apanham**, não o tamanho do alívio.
+Não há variáveis de nível no chassi base. É sempre **1 caixa**; o que muda entre personagens é **quanto elas apanham**, não o tamanho do alívio. A variante **Carne que Volta** é a exceção declarada: ela escala **o ritmo e a condição** da regeneração (fora de combate → em combate → com Consequência), nunca o tamanho da caixa.
 
 ## A exceção declarada
 
@@ -50,6 +50,8 @@ O E70 existe **exatamente aí** — e é por isso que ele tem que ser pequeno. U
 ## Variantes
 
 **Sangue que se refaz (Regeneração vampírica).** Fecha **duas caixas** em vez de uma, sempre as de menor valor. O vampiro atravessa cenas emendadas melhor que qualquer outro corpo — mas continua sem tocar em Consequências, e uma sequência longa ainda cobra a conta.
+
+**Carne que Volta (Oni).** A regeneração é **racial e cresce**: fora de combate, 1 caixa por cena; em combate, 1 caixa por turno se o personagem não tiver Consequência (Nv 1–2), mesmo com uma Leve (Nv 3–4), ou com qualquer Consequência (Nv 5). Continua sem tocar em Consequências, sem acordar nocauteado e sem abrir sob dano recorrente de uma fonte que não seja veneno, ácido ou fogo.
 
 ## Sinergias e conflitos
 

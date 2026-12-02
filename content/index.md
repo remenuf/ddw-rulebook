@@ -24,7 +24,9 @@ tags:
 > 
 > ---
 > (29/11/2026)
+> - **Oni:** raça portada da 1ª edição — **8 talentos** raciais, as habilidades **Força Desmedida**, **Corpo Inabalável** e **Carne que Volta**, e a dificuldade **Chifres Preciosos**, os chifres que sustentam o corpo. Veja [[Oni]].
 > - **Kitsune:** raça portada da 1ª edição — **8 talentos** raciais, as habilidades **Ligação Espiritual**, **Metamorfose** e **Fogo Fátuo**, e a dificuldade **Hoshi no Tama**, a esfera que guarda a alma. Veja [[Kitsune]].
+> - **Umamimi:** raça portada da 1ª edição — **8 talentos** raciais, as habilidades **Passo de Corrida**, **Casco de Guerra** e **Ouvido de Palco**, e a dificuldade **Comer por Impulso**, o corpo que guarda comida e come sem pedir licença. Veja [[Umamimi]].
 > - **Merfolk:** raça portada da 1ª edição — quatro castas (**Cardume**, **Manto**, **Predadores** e **Leviatãs**), **15 talentos** raciais e a dificuldade **Pele de Sal**. Veja [[Merfolk]].
 > - **Autômato:** raça portada da 1ª edição — **8 talentos** raciais, as habilidades **Núcleo Preso**, **Troca-Peles** e **Corpo de Guerra**, e a dificuldade **Corpo de Empréstimo**. Veja [[Autômato]].
 > 
@@ -49,6 +51,7 @@ tags:
 ## Sistema
 
 - [[Introdução]] — por onde começar.
+- [[Modelo de Ficha]] — ficha em BBCode e passo a passo de criação de personagem.
 - [[Atributos e Habilidades]]
 - [[Iniciando Ações]]
 - [[Talentos]]
@@ -75,6 +78,8 @@ tags:
 - [[Autômato]]
 - [[Merfolk]]
 - [[Kitsune]]
+- [[Umamimi]]
+- [[Oni]]
 
 ## Meta
 

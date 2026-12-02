@@ -46,13 +46,15 @@ O módulo não fura o Combate — ele diz que **existe um corpo** para o qual o 
 
 ## Sem escalonamento
 
-Não há variáveis de nível. O efeito tem dois eixos fortes o suficiente — **a gravidade curada** e **o tempo fora de jogo** — e nenhum deles precisa de escada.
+Não há variáveis de nível no chassi base. O efeito tem dois eixos fortes o suficiente — **a gravidade curada** e **o tempo fora de jogo** — e nenhum deles precisa de escada.
 
-Nível 1 e Nível 5 hibernam igual. O que muda entre personagens é **o quanto eles precisam** do transe, não o tamanho dele.
+Nível 1 e Nível 5 hibernam igual. O que muda entre personagens é **o quanto eles precisam** do transe, não o tamanho dele. A variante **Banquete** é a exceção: ela escala a gravidade curada e troca o transe por uma refeição.
 
 ## Variantes
 
 **Torpor de passagem (vampírico).** Em vez de **1 cena de inação**, o transe consome a **passagem de tempo entre cenas**, num lugar tranquilo: o corpo desliga, o mundo segue, e nenhuma cena jogada é perdida. Cura **1 Grave** fixa, inclusive membro perdido; acordar cedo cancela a cura, **sem** cobrar Estresse.
+
+**Banquete (Oni).** O transe é uma **refeição**: mesma cena de inação, mas o corpo precisa de carne para dez pessoas (o dobro para um membro) e a gravidade curada sobe com o Nível — **Leve** (Nv 1–2), **Média** (Nv 3–4), **Grave** (Nv 5). No Nv 0, só limpa o Estresse. Sem o limite de 1× por aventura: o preço é a carne e a cena. Continua sem combate e sem acordar nocauteado.
 
 ## Sinergias e conflitos
 

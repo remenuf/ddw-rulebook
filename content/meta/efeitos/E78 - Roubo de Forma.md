@@ -64,6 +64,8 @@ Traço copiado vale **enquanto o PA dele estiver preso**. Soltou, perdeu o corpo
 
 **Pele de Cordeiro (Lycan).** Não copia uma criatura: veste uma **identidade humana ou élfica fixa**, escolhida na criação, com aparência, voz e cheiro. Segura **1 ação** e compromete **1 PA**; dá **+Nível em ações sociais com a espécie da identidade**. Não é a de outra pessoa. Enquanto durar, **Mordida Amaldiçoada** não funciona; soltar a ação, cair, ser nocauteado ou usar um talento que exija a forma bestial devolve o Lycan à forma bestial. O **Nv 0** é a pele com os tells à mostra, sem bônus.
 
+**Três Corpos (Umamimi).** Não copia uma criatura: veste **duas formas fixas** — a centaura (corpo de cavalo, mãos e fala) e a égua (sem mãos, sem fala, sem equipamento que exija dedos). Custa **1 ação + 2 PA comprometidos**, dura enquanto a ação for segurada e dá **+Nível** para correr, perseguir e fugir. O nível escala **o que a forma carrega** (nada → um humano → dois ou carga → carroça/grupo); o **Nv 0** é disfarce, sem bônus. A forma não empresta Habilidades, Talentos nem Causalidade.
+
 ## Sinergias e conflitos
 
 - **A forma não muda a ficha.** Nada de Habilidades, Talentos ou Causalidade: o módulo reduz a personagem a **uma boa mentira** — e é exatamente esse o ponto.

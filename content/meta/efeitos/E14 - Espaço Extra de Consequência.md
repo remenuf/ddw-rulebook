@@ -33,14 +33,18 @@ O espaço **conta para a lotação**: é mais um slot ocupado, não um slot livr
 
 ## Variáveis de nível
 
-Sem escalonamento. O efeito é idêntico em qualquer nível do Talento.
+Sem escalonamento no chassi base. O efeito é idêntico em qualquer nível do Talento.
+
+## Variantes
+
+**Morre de Pé (Oni).** O espaço só abre quando o dano encheria o último slot, e a gravidade que ele aceita sobe com o Nível: **Leve** (Nv 0–2), **Média** (Nv 3–4), **Grave** (Nv 5). Ele conta para a lotação e segue a recuperação normal daquela gravidade; no Nv 0, a Leve é limpa ao fim da cena. É a tradução de "vive até 30% dos PVs negativos" sem criar uma segunda barra de vida.
 
 ## Sinergias e conflitos
 
-- Não aceita Consequências **Médias** ou **Graves**. Com os três espaços normais cheios, um golpe Médio ou Grave ainda causa **Nocaute** — o efeito adia o fim, não o cancela.
-- Uma Maldição Leve cabe no espaço; Maldição Média ou Grave, não.
+- No chassi base, não aceita Consequências **Médias** ou **Graves**. Com os três espaços normais cheios, um golpe Médio ou Grave ainda causa **Nocaute** — o efeito adia o fim, não o cancela. A variante **Morre de Pé** sobe até Grave no Nv 5, mas continua contando para a lotação.
+- No chassi base, uma Maldição Leve cabe no espaço; Maldição Média ou Grave, não.
 - Serve de destino para a **Regra Global de Custos**: quando uma ação de 0 PA exigir caixa de Estresse e você não tiver nenhuma, a Consequência forçada pode cair aqui.
-- Como a limpeza é no fim da cena, o espaço vale uma vez por cena — não é um sumidouro de dano leve.
+- No chassi base, como a limpeza é no fim da cena, o espaço vale uma vez por cena — não é um sumidouro de dano leve.
 - Não acumula com outros efeitos que concedem espaços de Consequência.
 
 ## Exemplo de talento

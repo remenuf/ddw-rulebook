@@ -59,6 +59,10 @@ O teste é simples: o Narrador precisa conseguir dizer "contra este inimigo, nã
 
 **Dissolver Armadura (Slime).** A ficção é ácido comendo o material. A Guarda sustentada por **equipamento** (armadura, escudo, etc.) é reduzida em Nível; no Nv 5, é ignorada. **Itens mágicos** de nível superior ao Talento não são corroídos. O **Nv 0** mancha e enfraquece, mas não reduz a Guarda.
 
+**Coice de Aço (Umamimi).** A categoria é **equipamento** (armadura, escudo, elmo), e o ataque é um **coice** com a habilidade Casco de Guerra, sem arma. A redução é −1/−2/−3/−4 e o Nv 5 ignora a Guarda de equipamento; a Causalidade continua inteira. O **Nv 0** amassa, mas não reduz. Fora de combate, o coice abre portas, grades e correntes que uma marreta abriria. O contra é o corpo: precisa de espaço, e um alvo voador ou agarrado não é atingido.
+
+**Chifres de Guerra (Oni).** A categoria é fixa: **Guarda sustentada por equipamento** (armadura, escudo), sem escolha na criação. A arma natural usa o perfil do E80 (Nv 1/2/3, durabilidade 2/4/6) e a penetração sobe **−1** (Nv 1–2), **−2** (Nv 3–4) e **ignora** (Nv 5). O contra é o próprio chifre: quebrado, o talento inteiro desliga até a haste voltar.
+
 ## Sinergias e conflitos
 
 - **Nicho é o preço.** Contra um inimigo que não usa a categoria escolhida, o Talento não faz nada.

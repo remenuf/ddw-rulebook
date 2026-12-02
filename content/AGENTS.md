@@ -32,6 +32,7 @@ The system is inspired by *Fate*, *Chuubo’s Marvelous Wish-Granting Engine*, a
 - **`Sistema de Títulos.md`**: Rules of use, conditional Causality titles, progression, and customization of titles.
 - **`Equipamentos.md`**: Equipment levels, durability/wear, consecutive use and overload, equipment in held actions, and maintenance.
 - **`Consumíveis.md`**: Consumables and their effects.
+- **`Modelo de Ficha.md`**: Character sheet template in BBCode plus the full creation walkthrough — attributes, skills, talents, race, combat block, equipment, titles, Saga and validation checklist.
 - **`Aprofundando Talentos.md`**: Summons, healing (beats the rest-gate), buffs, curses, the **range scale** (Toque → Curto → Médio → Longo → Extremo), area of effect, teleportation, and copying.
 - **`Categorias de Talentos.md`**: Magic, Martial, Miraculous, Contractual (Medium, Entities), and Craft.
 - **`Inimigos e NPCs.md`**: Companion rules for antagonists — fixed statblocks (no PA economy), Causalidade boxes, EC/tiers, boss phases, and encounter budget.
@@ -40,13 +41,15 @@ The system is inspired by *Fate*, *Chuubo’s Marvelous Wish-Granting Engine*, a
 - **`Deuses e Cosmologia.md`**: The 4 Bruxas, Panteão, Inferno, Achityas, Tremere Umbra, and the deity roster.
 
 ### Raças (`racas/`)
-- **`Índice de Raças.md`**: Index of the 11 playable races, with links to the race notes.
+- **`Índice de Raças.md`**: Index of the 12 playable races, with links to the race notes.
 - **`Vampiro.md`**: The Vampiro race note (Old Blood, Blue Blood, Pure Blood, Thrall, Half-Blood), including its pool of 16 caste-filtered racial talents with full mechanics written in the note.
 - **`Slime.md`**: The Slime race note (Corpo Amorfo, Núcleo Ácido, Massa Devoradora), with 8 racial talents and the **Fora d'Água** drawback.
 - **`Lycan.md`**: The Lycan race note (Duas Peles, Sentidos da Alcateia, Voz da Matilha), with 8 racial talents and the **Prata** drawback.
 - **`Autômato.md`**: The Autômato race note (Núcleo Preso, Troca-Peles, Corpo de Guerra), with 8 racial talents and the **Corpo de Empréstimo** drawback — a soul bound to a magic core, wearing bodies as shells.
 - **`Merfolk.md`**: The Merfolk race note — four castes (Cardume, Manto, Predadores, Leviatãs), **15 racial talents** and the **Pele de Sal** drawback — the sea kingdom of the Redemoinho, its water core and its caste roles.
 - **`Kitsune.md`**: The Kitsune race note (Ligação Espiritual, Metamorfose, Fogo Fátuo), with 8 racial talents and the **Hoshi no Tama** drawback — fox-spirits of Mu whose soul lives in a crystal pearl; registered under the Yokai umbrella, with no lineages (tails are fiction).
+- **`Oni.md`**: The Oni race note (Força Desmedida, Corpo Inabalável, Carne que Volta), with 8 racial talents and the **Chifres Preciosos** drawback — horned people of Mu whose strength, immunity and regeneration live in their horns; registered under the Yokai umbrella, with no lineages (skin colour and tails are fiction).
+- **`Umamimi.md`**: The Umamimi race note (Passo de Corrida, Casco de Guerra, Ouvido de Palco), with 8 racial talents and the **Comer por Impulso** drawback — horse-eared idol racers of Mu, registered under the Yokai umbrella, with no lineages (the centaur and horse bodies are a talent, not a caste).
 
 ### Meta (`meta/`)
 - **`Índice de Efeitos.md`**: Porta de entrada da biblioteca de efeitos finais — os módulos que servem de referência para criar Talentos. Cada efeito ganha uma nota própria em `meta/efeitos/`, nomeada `<ID> - <Nome>.md`. A lista é um retrato do catálogo atual; efeitos podem sair e novos IDs podem entrar.
