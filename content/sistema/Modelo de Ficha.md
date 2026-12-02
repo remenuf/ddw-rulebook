@@ -19,27 +19,6 @@ tags:
 > [!abstract] O que é esta nota
 > Modelo de ficha em **BBCode** para fórum e play-by-post, com todos os campos que a criação de personagem do DDW pede. A parte de cima é o guia de criação; o bloco da seção **O modelo em BBCode** é a ficha pronta para copiar.
 
-> [!info] A ficha nasce no Nível 1
-> Use os valores de criação: **8 pontos de Habilidade**, **até 6 Habilidades**, **até 3 Talentos** e **Causalidade 0**. Os ganhos da linha "Nível 1" da tabela de [[Progressão de Personagem#Ganhos por Nível|progressão]] **não** entram na criação — eles valem no reset da Convergência.
-
-## O que a criação define
-
-| Peça | Regra na criação | Onde entra na ficha |
-| --- | --- | --- |
-| **Nível** | Começa no **1**; sem os ganhos do Nível 1. | Cabeçalho |
-| **Causalidade** | **0**; só sobe na Convergência. | Atributos |
-| **Atributos** | Um dos três formatos entre Arcanismo, Proeza Marcial, Fé e Genialidade. | Atributos |
-| **Habilidades** | **8 pontos**, até **6**, máximo **+3**; bônus efetivo é o menor entre Habilidade e Atributo. | Habilidades |
-| **Habilidades raciais** | **3**, em **+0**, gratuitas e fora do limite de 6. | Habilidades raciais |
-| **Contrato** | Um único contrato pode ser Habilidade inicial; os demais começam em **-1**. | Contratos |
-| **Talentos** | Até **3**; quando houver Habilidade Base, ela já deve existir e define o Nível (maior base). | Talentos |
-| **Raça** | 3 habilidades, até 3 talentos do pool (em slots de Talento) e **1 dificuldade** permanente. | Raça |
-| **Combate** | **8 PA por cena**, **2 ações por turno**, Guarda, Estresse 1/2/3 e **3 consequências**. | Combate |
-| **Equipamento** | Nível 1 no comércio comum; durabilidade = **Nível × 2**. | Equipamento |
-| **Consumíveis** | Limite por cena = **Proeza Marcial + 1**. | Consumíveis |
-| **Títulos** | **5 slots**; normalmente vazios na criação. | Títulos |
-| **Saga** | Opcional na criação; **7 Atos**. | Saga e aventuras |
-
 ## Passo a passo
 
 ### 1. Conceito, raça e linhagem
@@ -81,9 +60,8 @@ O **Atributo limita o bônus efetivo**: a Habilidade soma o **menor valor** entr
 Regras adicionais:
 
 - **Habilidades raciais** são gratuitas, começam em **+0** e **não contam** no limite de 6.
-- Sem a Habilidade, dá para tentar mesmo assim com **-1** em circunstâncias que a ficção permita.
 - Se ainda não souber o que colocar, **deixe o slot em branco** e preencha jogando.
-- **Contrato:** na criação, **um único contrato** pode ser estabelecido como Habilidade inicial, pago com os 8 pontos e contando no limite de 6. Contratos firmados depois começam em **-1**.
+- **Contrato:** na criação, **um único contrato** pode ser estabelecido como Habilidade inicial.
 
 Anote o **Atributo** de cada Habilidade na ficha. Sem ele, não dá para saber o bônus efetivo nem qual Consequência morde quando o atributo é afetado.
 
@@ -93,7 +71,6 @@ Você começa com **até 3 Talentos**. Todo Talento comum nasce de uma **Habilid
 
 - **Um Talento, um efeito.** Talentos são peças simples; efeitos complexos vêm da combinação de vários.
 - **Com mais de uma base:** o Nível é o da **maior**; a **mitigação** usa a **menor**.
-- **Talento não é limitado por Atributo:** um Talento de Nível 3 soma 3, mesmo que a Habilidade que o gerou esteja capada em +1.
 - **Talento racial** é pré-montado, opcional e nasce em **Nível 0**, porque a Habilidade racial começa em +0. Seus slots de Talento podem ser preenchidos com talentos raciais, com talentos próprios ou com uma mistura.
 
 Os tipos e suas restrições:
@@ -107,10 +84,6 @@ Os tipos e suas restrições:
 - **Religioso:** pré-montado, concedido por um deus ou príncipe infernal, **temporário**.
 - **Fabricação:** Alquimia ou Artifício, com base em **Genialidade**; o Nível do Talento limita o Nível do item que você fabrica.
 
-**Cooldown é da combinação, não do Talento.** A lista de Talentos usada em uma ação vira uma combinação bloqueada por um número de turnos igual aos **PA gastos** (mínimo 1). Reduz **1 por post** (um turno é um post); marcar uma caixa de Estresse reduz pelo valor da caixa; a passagem de tempo limpa o que restar. Combinar Habilidades com Talentos também cria combinações, e um Talento usado em ação segurada fica em cooldown indeterminado até a ação ser liberada.
-
-Um Talento **auxiliar** reduz a dificuldade pelo próprio **Nível**. Uma Habilidade auxiliar usa a tabela de mitigação: **+1 a +2 → −1**, **+3 a +4 → −2**, **+5 → −3**. As duas posições podem compor a mesma ação, mas uma Habilidade **não pode** ser usada como auxiliar junto do Talento que nasceu dela.
-
 ### 5. Dificuldade racial
 
 Toda raça tem **uma dificuldade permanente e incondicional**. Registre o gatilho e o efeito mecânico — por exemplo, **Fora d'Água** do [[Slime]], **Prata** do [[Lycan]] ou **Hoshi no Tama** do [[Kitsune]].
@@ -119,30 +92,11 @@ A ficção pode listar vários preconceitos, climas ruins e limitações; a fich
 
 ### 6. Equipamento e consumíveis
 
-Não existe orçamento fechado de equipamento na criação: o ponto de partida combina com a ficção e o comércio disponível. O **Nível 1** é o que se compra em mercado comum; Níveis 2 a 5 são conquista de jogo.
-
-- **Durabilidade máxima:** `Nível × 2`.
-- **Item mágico:** ganha um escudo de durabilidade igual ao **Arcanismo** do usuário no início de cada cena.
-- **Uso consecutivo:** sem um turno de intervalo com gasto de PA, o desgaste **dobra** a cada uso (×1, ×2, ×4).
-- **Guarda com escudo:** o desgaste é **por impacto bloqueado**, não por turno.
-
-**Consumíveis** de Nível 1 podem ser comprados; os de Nível 2 a 5 exigem fabricação. O limite por cena é **Proeza Marcial + 1**; ultrapassar causa a Consequência Leve **Overdose** (-1 em todos os Atributos e Habilidades), que ocupa um slot de Consequência.
-
-Se a personagem tiver **Talento de Fabricação**, registre a escola e as receitas. O Nível do Talento é o teto do que ela consegue produzir, e os materiais vêm de coleta ou recompensa de Aventura.
+A personagem começa sem nada até a regra de recursos/provisões ser criada.
 
 ### 7. Bloco de combate
 
-Estes valores não são escolhidos na criação — eles vêm das regras e só mudam na progressão:
-
-- **PA:** 8 por cena; **+2 por turno** apenas em cenas com ordem de turnos.
-- **Ações:** 2 por turno; ação de **0 PA** consome uma caixa de Estresse.
-- **Defesa passiva:** igual à **Causalidade** (0 na criação).
-- **Guarda:** `PA comprometido + Habilidade ou Talento`; erguer gasta 1 ação e mantém o PA comprometido, que não regenera enquanto a Guarda durar. Sem Guarda, resta só a defesa passiva.
-- **Estresse:** caixas **[1]**, **[2]** e **[3]**.
-- **Consequências:** **3 slots**, preenchidos conforme a gravidade do dano (Leve, Média ou Grave).
-- **Dano:** `Ataque − Defesa`. Dano exatamente **1** também marca 1 de Estresse no atacante.
-
-No **Nível 4** entram **+1 Ponto de Atributo** (exceto Causalidade) e mais uma caixa de Estresse de valor `[Causalidade + 1]`; no **Nível 8**, entram **+1 Ponto de Atributo** (exceto Causalidade) e mais um slot de Consequência. Nada disso existe na criação.
+Estes valores não são escolhidos na criação — eles vêm das regras e só mudam na progressão.
 
 ### 8. Títulos, Saga e contatos
 
