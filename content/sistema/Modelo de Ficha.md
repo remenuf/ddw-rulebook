@@ -19,6 +19,25 @@ tags:
 > [!abstract] O que é esta nota
 > Modelo de ficha em **BBCode** para fórum e play-by-post, com todos os campos que a criação de personagem do DDW pede. A parte de cima é o guia de criação; o bloco da seção **O modelo em BBCode** é a ficha pronta para copiar.
 
+> [!info] A ficha nasce no Nível 1
+> Use os valores de criação: **8 pontos de Habilidade**, **até 6 Habilidades**, **até 3 Talentos** e **Causalidade 0**. Os ganhos da linha "Nível 1" da tabela de [[Progressão de Personagem#Ganhos por Nível|progressão]] **não** entram na criação — eles valem no reset da Convergência.
+
+## O que a criação define
+
+- **Nível:** começa no **1**, sem os ganhos do Nível 1. → cabeçalho.
+- **Causalidade:** **0**; só sobe na Convergência. → atributos.
+- **Atributos:** um dos três formatos entre Arcanismo, Proeza Marcial, Fé e Genialidade. → atributos.
+- **Habilidades:** **8 pontos**, até **6**, máximo **+3**; bônus efetivo é o menor entre Habilidade e Atributo. → habilidades.
+- **Habilidades raciais:** **3**, em **+0**, gratuitas e fora do limite de 6. → habilidades raciais.
+- **Contrato:** um único contrato pode ser Habilidade inicial; os demais começam em **-1**. → contratos.
+- **Talentos:** até **3**; quando houver Habilidade Base, ela já deve existir e define o Nível (maior base). → talentos.
+- **Raça:** 3 habilidades, até 3 talentos do pool (em slots de Talento) e **1 dificuldade** permanente. → raça.
+- **Combate:** **8 PA por cena**, **2 ações por turno**, Guarda, Estresse 1/2/3 e **3 consequências**. → combate.
+- **Equipamento:** Nível 1 no comércio comum; durabilidade = **Nível × 2**. → equipamento.
+- **Consumíveis:** limite por cena = **Proeza Marcial + 1**. → consumíveis.
+- **Títulos:** **5 slots**; normalmente vazios na criação. → títulos.
+- **Saga:** opcional na criação; **7 Atos**. → saga e aventuras.
+
 ## Passo a passo
 
 ### 1. Conceito, raça e linhagem
@@ -33,11 +52,9 @@ Se a raça tiver linhagens — castas do [[Vampiro]], do [[Merfolk]], etc. —, 
 
 **Causalidade começa em 0** e não entra na distribuição. Os outros quatro atributos recebem um dos três formatos:
 
-| Formato | Resultado |
-| --- | --- |
-| **1/0/0/0** | Um atributo em +1. |
-| **1/1/0/-1** | Dois atributos em +1 e um em -1. |
-| **2/0/0/-1** | Um atributo em +2 e um em -1. |
+- **1/0/0/0:** um atributo em +1.
+- **1/1/0/-1:** dois atributos em +1 e um em -1.
+- **2/0/0/-1:** um atributo em +2 e um em -1.
 
 Os valores são **permutáveis** entre Arcanismo, Proeza Marcial, Fé e Genialidade. O **-1 é uma fraqueza real**: ele limita todas as Habilidades ligadas àquele atributo. O teto da criação é **2**.
 
@@ -112,35 +129,21 @@ Passe o checklist ao final desta nota. Lembre que **nível vem de concluir Avent
 
 ## O modelo em BBCode
 
-Copie o bloco abaixo para o tópico da ficha. Os campos com `...` são para preencher; os que têm `☐` são caixas para marcar.
+Copie o bloco abaixo para o tópico da ficha. Os campos com `...` são para preencher; os que têm `☐` são caixas para marcar; e `URL_DA_IMAGEM` é o retrato da personagem.
 
 ```bbcode
-[center][size=6][b]NOME DA PERSONAGEM[/b][/size]
-[i]"Epíteto, provérbio ou frase que a define."[/i]
-[size=2]Raça · Linhagem · Nível 1 · Jogador(a)[/size][/center]
+[center][img]URL_DA_IMAGEM[/img]
+[size=24][b]NOME DA PERSONAGEM[/b][/size]
+[size=12]Raça · Linhagem · Nível 1 · Jogador(a)[/size][/center]
 
 [hr]
 
-[center][size=4][b]IDENTIDADE[/b][/size][/center]
+[center][size=16][b]IDENTIDADE[/b][/size][/center]
 
-[table]
-[tr]
-[td][b]Nome:[/b][/td][td]...[/td]
-[td][b]Idade:[/b][/td][td]...[/td]
-[/tr]
-[tr]
-[td][b]Raça:[/b][/td][td]...[/td]
-[td][b]Linhagem / Casta:[/b][/td][td]...[/td]
-[/tr]
-[tr]
-[td][b]Nível:[/b][/td][td]1[/td]
-[td][b]Jogador(a):[/b][/td][td]...[/td]
-[/tr]
-[tr]
-[td][b]Fé / Patrono:[/b][/td][td]...[/td]
-[td][b]Facção / Origem:[/b][/td][td]...[/td]
-[/tr]
-[/table]
+[b]Nome:[/b] ... · [b]Idade:[/b] ...
+[b]Raça:[/b] ... · [b]Linhagem / Casta:[/b] ...
+[b]Nível:[/b] 1 · [b]Jogador(a):[/b] ...
+[b]Fé / Patrono:[/b] ... · [b]Facção / Origem:[/b] ...
 
 [b]Aparência:[/b] ...
 [b]Personalidade:[/b] ...
@@ -150,213 +153,162 @@ Copie o bloco abaixo para o tópico da ficha. Os campos com `...` são para pree
 
 [hr]
 
-[center][size=4][b]ATRIBUTOS[/b][/size][/center]
+[center][size=16][b]ATRIBUTOS[/b][/size][/center]
 [i]Formato: 1/0/0/0 · 1/1/0/-1 · 2/0/0/-1[/i]
 
-[table]
-[tr]
-[td][b]Atributo[/b][/td][td][b]Valor[/b][/td][td][b]Cobre[/b][/td]
-[/tr]
-[tr]
-[td]Causalidade[/td][td]0[/td][td]Defesa passiva, mitigação e protagonismo[/td]
-[/tr]
-[tr]
-[td]Arcanismo[/td][td]...[/td][td]Magia e itens mágicos[/td]
-[/tr]
-[tr]
-[td]Proeza Marcial[/td][td]...[/td][td]Feitos físicos, corpo e limite de consumíveis[/td]
-[/tr]
-[tr]
-[td]Fé[/td][td]...[/td][td]Milagres e talentos divinos[/td]
-[/tr]
-[tr]
-[td]Genialidade[/td][td]...[/td][td]Interação, governo, criação e fabricação[/td]
-[/tr]
-[/table]
+• [b]Causalidade 0[/b] — defesa passiva, mitigação e protagonismo
+• [b]Arcanismo ...[/b] — magia e itens mágicos
+• [b]Proeza Marcial ...[/b] — feitos físicos, corpo e limite de consumíveis
+• [b]Fé ...[/b] — milagres e talentos divinos
+• [b]Genialidade ...[/b] — interação, governo, criação e fabricação
 
 [hr]
 
-[center][size=4][b]HABILIDADES[/b][/size][/center]
+[center][size=16][b]HABILIDADES[/b][/size][/center]
 [i]8 pontos · até 6 habilidades · máximo +3 na criação · efetivo = menor entre habilidade e atributo[/i]
 
-[table]
-[tr]
-[td][b]Habilidade[/b][/td][td][b]Bônus[/b][/td][td][b]Atributo[/b][/td][td][b]Efetivo[/b][/td][td][b]Propósito[/b][/td]
-[/tr]
-[tr][td]...[/td][td]+...[/td][td]...[/td][td]+...[/td][td]...[/td][/tr]
-[tr][td]...[/td][td]+...[/td][td]...[/td][td]+...[/td][td]...[/td][/tr]
-[tr][td]...[/td][td]+...[/td][td]...[/td][td]+...[/td][td]...[/td][/tr]
-[tr][td]...[/td][td]+...[/td][td]...[/td][td]+...[/td][td]...[/td][/tr]
-[tr][td]...[/td][td]+...[/td][td]...[/td][td]+...[/td][td]...[/td][/tr]
-[tr][td]...[/td][td]+...[/td][td]...[/td][td]+...[/td][td]...[/td][/tr]
-[/table]
+• [b]NOME DA HABILIDADE +...[/b] (Atributo ...) — propósito. [i]Efetivo: +...[/i]
+• [b]NOME DA HABILIDADE +...[/b] (Atributo ...) — propósito. [i]Efetivo: +...[/i]
+• [b]NOME DA HABILIDADE +...[/b] (Atributo ...) — propósito. [i]Efetivo: +...[/i]
+• [b]NOME DA HABILIDADE +...[/b] (Atributo ...) — propósito. [i]Efetivo: +...[/i]
+• [b]NOME DA HABILIDADE +...[/b] (Atributo ...) — propósito. [i]Efetivo: +...[/i]
+• [b]NOME DA HABILIDADE +...[/b] (Atributo ...) — propósito. [i]Efetivo: +...[/i]
 
-[center][size=4][b]HABILIDADES RACIAIS[/b][/size][/center]
+[center][size=16][b]HABILIDADES RACIAIS[/b][/size][/center]
 [i]Grátis, em +0 e fora do limite de 6.[/i]
 
-[table]
-[tr]
-[td][b]Habilidade[/b][/td][td][b]Bônus[/b][/td][td][b]Propósito[/b][/td]
-[/tr]
-[tr][td]...[/td][td]+0[/td][td]...[/td][/tr]
-[tr][td]...[/td][td]+0[/td][td]...[/td][/tr]
-[tr][td]...[/td][td]+0[/td][td]...[/td][/tr]
-[/table]
+• [b]HABILIDADE RACIAL +0[/b] — propósito.
+• [b]HABILIDADE RACIAL +0[/b] — propósito.
+• [b]HABILIDADE RACIAL +0[/b] — propósito.
 
 [hr]
 
-[center][size=4][b]TALENTOS[/b][/size][/center]
-[i]Até 3 na criação · nível = nível da habilidade base · mitigações usam a menor base[/i]
+[center][size=16][b]TALENTOS[/b][/size][/center]
+[i]Até 3 na criação · nível = maior habilidade base · mitigações usam a menor base[/i]
 
-[quote][b]NOME DO TALENTO[/b] [size=2](Tipo)[/size]
-[b]Habilidades Base:[/b] ... ([b]Nível[/b] ...)
+[spoiler=NOME DO TALENTO (Tipo)]
+[b]Habilidades Base:[/b] ... (Nível ...)
 [b]Mitigação:[/b] ...
 [b]Efeito:[/b] ...
-[/quote]
+[/spoiler]
 
-[quote][b]NOME DO TALENTO[/b] [size=2](Tipo)[/size]
-[b]Habilidades Base:[/b] ... ([b]Nível[/b] ...)
+[spoiler=NOME DO TALENTO (Tipo)]
+[b]Habilidades Base:[/b] ... (Nível ...)
 [b]Mitigação:[/b] ...
 [b]Efeito:[/b] ...
-[/quote]
+[/spoiler]
 
-[quote][b]NOME DO TALENTO[/b] [size=2](Tipo)[/size]
-[b]Habilidades Base:[/b] ... ([b]Nível[/b] ...)
+[spoiler=NOME DO TALENTO (Tipo)]
+[b]Habilidades Base:[/b] ... (Nível ...)
 [b]Mitigação:[/b] ...
 [b]Efeito:[/b] ...
-[/quote]
+[/spoiler]
 
 [hr]
 
-[center][size=4][b]RAÇA[/b][/size][/center]
+[center][size=16][b]RAÇA[/b][/size][/center]
 
 [b]Dificuldade racial:[/b] ...
 [b]Talentos raciais escolhidos:[/b] ... · ... · ...
 
-[center][size=4][b]CONTRATOS[/b][/size][/center]
+[spoiler=CONTRATOS]
 [i]Um contrato pode ser habilidade inicial; os demais começam em -1.[/i]
 
-[table]
-[tr]
-[td][b]Entidade[/b][/td][td][b]Causalidade[/b][/td][td][b]Habilidade[/b][/td][td][b]Invocação[/b][/td][td][b]Termos / Médium[/b][/td]
-[/tr]
-[tr][td]...[/td][td]...[/td][td]+...[/td][td]...[/td][td]...[/td][/tr]
-[tr][td]...[/td][td]...[/td][td]+...[/td][td]...[/td][td]...[/td][/tr]
-[/table]
+• [b]ENTIDADE[/b] · Causalidade ... · Habilidade ... · Invocação ... · Termos / Médium ...
+• [b]ENTIDADE[/b] · Causalidade ... · Habilidade ... · Invocação ... · Termos / Médium ...
+[/spoiler]
 
 [hr]
 
-[center][size=4][b]COMBATE[/b][/size][/center]
+[center][size=16][b]COMBATE[/b][/size][/center]
 
-[table]
-[tr]
-[td][b]PA por cena[/b][/td][td]8[/td]
-[td][b]Ações por turno[/b][/td][td]2[/td]
-[/tr]
-[tr]
-[td][b]Regeneração[/b][/td][td]+2 PA/turno em cena com ordem[/td]
-[td][b]Defesa passiva[/b][/td][td]Causalidade 0[/td]
-[/tr]
-[tr]
-[td][b]Guarda[/b][/td][td]___ PA + ___ = ___[/td]
-[td][b]Ataque[/b][/td][td]___ PA + ___ = ___[/td]
-[/tr]
-[/table]
-
+[b]PA por cena:[/b] 8 · [b]Ações por turno:[/b] 2
+[b]Regeneração:[/b] +2 PA/turno em cena com ordem · [b]Defesa passiva:[/b] Causalidade 0
+[b]Guarda:[/b] ___ PA + ___ = ___
+[b]Ataque:[/b] ___ PA + ___ = ___
 [b]Estresse:[/b] ☐ 1 · ☐ 2 · ☐ 3
-[b]Consequências:[/b] ☐ ___ · ☐ ___ · ☐ ___ [size=2](anote Leve / Média / Grave)[/size]
+[b]Consequências:[/b] ☐ ___ · ☐ ___ · ☐ ___ [i](anote Leve / Média / Grave)[/i]
 [b]Consumíveis nesta cena:[/b] 0 / ...
 [b]Dano:[/b] Ataque − Defesa. Dano exatamente 1 também marca 1 de Estresse no atacante.
 
 [hr]
 
-[center][size=4][b]EQUIPAMENTO[/b][/size][/center]
+[center][size=16][b]EQUIPAMENTO[/b][/size][/center]
 [i]Durabilidade máxima = Nível × 2; item mágico recebe um escudo de Arcanismo por cena.[/i]
 
-[table]
-[tr]
-[td][b]Item[/b][/td][td][b]Nível[/b][/td][td][b]Durabilidade[/b][/td][td][b]Notas[/b][/td]
-[/tr]
-[tr][td]...[/td][td]...[/td][td]... / ...[/td][td]...[/td][/tr]
-[tr][td]...[/td][td]...[/td][td]... / ...[/td][td]...[/td][/tr]
-[tr][td]...[/td][td]...[/td][td]... / ...[/td][td]...[/td][/tr]
-[/table]
+• [b]ITEM[/b] · Nível ... · Durabilidade ... / ... · ...
+• [b]ITEM[/b] · Nível ... · Durabilidade ... / ... · ...
+• [b]ITEM[/b] · Nível ... · Durabilidade ... / ... · ...
 
-[center][size=4][b]CONSUMÍVEIS[/b][/size][/center]
+[center][size=16][b]CONSUMÍVEIS[/b][/size][/center]
 [i]Limite por cena = Proeza Marcial + 1; exceder causa Overdose.[/i]
 
-[table]
-[tr]
-[td][b]Consumível[/b][/td][td][b]Nível[/b][/td][td][b]Qtd.[/b][/td][td][b]Efeito[/b][/td]
-[/tr]
-[tr][td]...[/td][td]...[/td][td]...[/td][td]...[/td][/tr]
-[tr][td]...[/td][td]...[/td][td]...[/td][td]...[/td][/tr]
-[/table]
+• [b]CONSUMÍVEL[/b] · Nível ... · Qtd. ... · ...
+• [b]CONSUMÍVEL[/b] · Nível ... · Qtd. ... · ...
 
-[center][size=4][b]OFÍCIO[/b][/size][/center]
+[spoiler=OFÍCIO]
 [i]Só para quem tem Talento de Fabricação: o Nível do Talento limita o Nível do item.[/i]
 
 [b]Escola / Ramo:[/b] ...
 [b]Receitas conhecidas:[/b] ...
 [b]Materiais:[/b] ...
+[/spoiler]
 
 [hr]
 
-[center][size=4][b]TÍTULOS[/b][/size][/center]
+[center][size=16][b]TÍTULOS[/b][/size][/center]
 [i]5 slots · troca entre aventuras · Causalidade condicional é +1 fixo.[/i]
 
-[table]
-[tr]
-[td][b]Slot[/b][/td][td][b]Título[/b][/td][td][b]Nível[/b][/td][td][b]Efeito[/b][/td]
-[/tr]
-[tr][td]1[/td][td]...[/td][td]...[/td][td]...[/td][/tr]
-[tr][td]2[/td][td]...[/td][td]...[/td][td]...[/td][/tr]
-[tr][td]3[/td][td]...[/td][td]...[/td][td]...[/td][/tr]
-[tr][td]4[/td][td]...[/td][td]...[/td][td]...[/td][/tr]
-[tr][td]5[/td][td]...[/td][td]...[/td][td]...[/td][/tr]
-[/table]
+• [b]Slot 1:[/b] ... (Nível ...) — ...
+• [b]Slot 2:[/b] ... (Nível ...) — ...
+• [b]Slot 3:[/b] ... (Nível ...) — ...
+• [b]Slot 4:[/b] ... (Nível ...) — ...
+• [b]Slot 5:[/b] ... (Nível ...) — ...
 
 [hr]
 
-[center][size=4][b]SAGA E AVENTURAS[/b][/size][/center]
+[center][size=16][b]SAGA E AVENTURAS[/b][/size][/center]
 
 [b]Saga:[/b] ...
 [b]Ato atual:[/b] ... / VII
-[b]Aventura atual:[/b] ... ([b]Grau:[/b] ...)
+[b]Aventura atual:[/b] ... (Grau: ...)
 [b]Barra de progresso:[/b] □□□□□□□□□□
-[b]Relógio:[/b] ○○○○○○○○○○○○ [size=2](use só os segmentos do Grau)[/size]
+[b]Relógio:[/b] ○○○○○○○○○○○○ [i](use só os segmentos do Grau)[/i]
 [b]Marcos:[/b] ...
 [b]Contatos:[/b] ...
 
-[b]Aventuras concluídas:[/b]
-
-[table]
-[tr]
-[td][b]Nível[/b][/td][td][b]Aventura[/b][/td][td][b]Grau[/b][/td][td][b]Desfecho[/b][/td]
-[/tr]
-[tr][td]1[/td][td]—[/td][td]—[/td][td]Criação[/td][/tr]
-[tr][td]...[/td][td]...[/td][td]...[/td][td]...[/td][/tr]
-[tr][td]...[/td][td]...[/td][td]...[/td][td]...[/td][/tr]
-[tr][td]...[/td][td]...[/td][td]...[/td][td]...[/td][/tr]
-[/table]
+[spoiler=AVENTURAS CONCLUÍDAS]
+• [b]Nível 1[/b] — Criação
+• [b]Nível ...[/b] — ... (Grau ...) — ...
+• [b]Nível ...[/b] — ... (Grau ...) — ...
+• [b]Nível ...[/b] — ... (Grau ...) — ...
+[/spoiler]
 
 [hr]
 
-[center][size=4][b]ANOTAÇÕES[/b][/size][/center]
-
+[spoiler=ANOTAÇÕES]
 ...
+[/spoiler]
 
 [hr]
 
-[quote][size=2][b]Lembretes:[/b] Resultado = PA + Habilidade/Talento + Obstáculo · Bônus efetivo = menor entre Habilidade e Atributo · Guarda = PA comprometido + Habilidade/Talento · Dano = Ataque − Defesa · Cooldown da combinação = PA gastos (mín. 1) · Durabilidade = Nível × 2 · Consumíveis por cena = Proeza Marcial + 1.[/size][/quote]
+[quote][b]Lembretes:[/b]
+Resultado = PA + Habilidade/Talento + Obstáculo
+Bônus efetivo = menor entre Habilidade e Atributo
+Guarda = PA comprometido + Habilidade/Talento
+Dano = Ataque − Defesa
+Cooldown da combinação = PA gastos (mín. 1)
+Durabilidade = Nível × 2
+Consumíveis por cena = Proeza Marcial + 1.[/quote]
 ```
 
 ## Como usar o modelo
 
 - **Copie o bloco inteiro** para o tópico da ficha no fórum. Não copie a nota em Markdown: o fórum só interpreta o BBCode.
-- **Preencha os `...`** e apague as seções que não se aplicam (Ofício, Contratos, Títulos vazios).
-- **Tabelas variam por fórum.** Se `[table]` não funcionar, troque cada tabela por linhas com `[b]Rótulo:[/b] valor`. Se `[quote]` não funcionar, use `[spoiler]` ou uma linha separadora.
-- **Outras tags variam.** Se `[center]` não funcionar, use `[align=center]`; se `[size=6]` for grande demais, use o tamanho máximo que o fórum aceita.
+- **Preencha os `...`** e apague os spoilers que não se aplicam (Ofício, Contratos, Anotações).
+- **Spoilers variam por fórum.** Se `[spoiler=Título]` não funcionar, use `[spoiler]` sem título ou `[collapse=Título]`. Se `[quote]` não funcionar, use uma linha separadora.
+- **Tamanhos variam por fórum.** O nome usa `[size=24]` e as seções `[size=16]`; se o fórum usa escala de 1 a 7, troque por `7` e `5`. Se `[center]` não funcionar, use `[align=center]`.
+- **Imagem:** troque `URL_DA_IMAGEM` pela URL do retrato. Se o fórum limitar imagens, apague a linha do `[img]`.
 - **Marque as caixas** trocando `☐` por `☒` ou `■`, e a barra de progresso trocando `□` por `■`. No Relógio, troque `○` por `●`.
 - **Atualize a ficha em jogo**, não só na criação: Estresse, Consequências, durabilidade, consumíveis e progresso de Aventura mudam toda cena.
 - O BBCode **não renderiza dentro do Obsidian**. O bloco acima é para copiar; se quiser uma prévia, cole em um fórum de teste.
@@ -388,17 +340,15 @@ Copie o bloco abaixo para o tópico da ficha. Os campos com `...` são para pree
 
 ## Referência rápida
 
-| Cálculo | Fórmula |
-| --- | --- |
-| Resultado de ação | `PA + Habilidade/Talento + Obstáculo` |
-| Bônus efetivo de Habilidade | `menor entre Habilidade e Atributo` |
-| Ataque | `PA ou Equipamento + Habilidade/Talento` |
-| Guarda | `PA comprometido + Habilidade/Talento` |
-| Dano | `Ofensiva − Defesa` |
-| Cooldown de combinação | `PA gastos na ação (mínimo 1)` |
-| Durabilidade máxima | `Nível do Equipamento × 2` |
-| Consumíveis por cena | `Proeza Marcial + 1` |
-| Invocação contratual | `Causalidade do jogador + Habilidade de Contrato − Causalidade da criatura` |
+- **Resultado de ação:** `PA + Habilidade/Talento + Obstáculo`.
+- **Bônus efetivo de Habilidade:** `menor entre Habilidade e Atributo`.
+- **Ataque:** `PA ou Equipamento + Habilidade/Talento`.
+- **Guarda:** `PA comprometido + Habilidade/Talento`.
+- **Dano:** `Ofensiva − Defesa`.
+- **Cooldown de combinação:** `PA gastos na ação (mínimo 1)`.
+- **Durabilidade máxima:** `Nível do Equipamento × 2`.
+- **Consumíveis por cena:** `Proeza Marcial + 1`.
+- **Invocação contratual:** `Causalidade do jogador + Habilidade de Contrato − Causalidade da criatura`.
 
 ## Notas relacionadas
 
