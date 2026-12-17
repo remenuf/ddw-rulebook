@@ -11,7 +11,7 @@ tags:
   - raça
   - kitsune
 ---
-
+![](images/fa0bb85e2f0738025b9fffe14371cbc9.jpg)
 # Kitsune
 
 > "Uma raposa não mente. Ela só não é obrigada a ser a mesma coisa duas vezes." — provérbio de Mu.
