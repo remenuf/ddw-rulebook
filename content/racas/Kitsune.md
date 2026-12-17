@@ -69,7 +69,7 @@ Escolha **três** talentos dentre os oito. Como todo Talento Racial, eles são p
 >
 > **Efeito:** seus golpes atingem coisas intangíveis.
 >
-> **Mecânica:** passivo. Os golpes físicos de uma Kitsune são também espirituais, e os espirituais também são físicos. A **Guarda** do alvo sustentada por proteção física — armadura, escudo, pele de pedra, carapaça — sofre **−1** contra o golpe. A **Guarda** sustentada por PA e a **Causalidade** continuam inteiras.
+> **Mecânica:** passivo. Os golpes físicos de uma Kitsune são também espirituais, e os espirituais também são físicos. A **Guarda** do alvo sofre **−1** contra o golpe, contanto que seja uma defesa física.
 
 > [!note]- Kitsunebi
 > **Habilidades Base:** *Fogo Fátuo*.
